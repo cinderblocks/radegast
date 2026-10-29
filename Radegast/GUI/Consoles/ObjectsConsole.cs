@@ -60,6 +60,9 @@ namespace Radegast
         private UUID selectedPrimID = UUID.Zero;
         private bool keepingSelection;
 
+        // Local ID of the object whose linked parts are listed, so parts arriving later can join the list
+        private volatile uint listedPartsOf;
+
         public ObjectsConsole(RadegastInstanceForms instance)
         {
             InitializeComponent();
@@ -525,7 +528,7 @@ namespace Radegast
                     if (lstChildren.Items[props.ObjectID.ToString()].Tag is Primitive prim)
                     {
                         prim.Properties = props;
-                        lstChildren.Items[props.ObjectID.ToString()].Text = prim.Properties.Name;
+                        lstChildren.Items[props.ObjectID.ToString()].Text = LinkedPartLabel(prim);
                     }
                 }
             }
@@ -1003,6 +1006,11 @@ namespace Radegast
                 }
             }
 
+            if (e.IsNew && e.Prim.ParentID != 0 && e.Prim.ParentID == listedPartsOf && IsHandleCreated)
+            {
+                BeginInvoke(new MethodInvoker(() => AddLinkedPart(e.Prim)));
+            }
+
             // Invalidate cache for this prim so display name will be recomputed with updated position/owner
             lock (displayNameCache) { displayNameCache.Remove(e.Prim.ID); }
             ScheduleUIRefresh();
@@ -1135,6 +1143,7 @@ namespace Radegast
             else
             {
                 selectedPrimID = UUID.Zero;
+                listedPartsOf = 0;
                 lstChildren.Visible = false;
                 gbxInworld.Enabled = false;
             }
@@ -1220,6 +1229,25 @@ namespace Radegast
             }
         }
 
+        /// <summary>
+        /// How a linked part is listed: its name, and whether it answers a touch itself (a script in that part has
+        /// a touch event), since parts are often all called "Object" and the one to touch can be any of them
+        /// </summary>
+        private static string LinkedPartLabel(Primitive prim)
+        {
+            string name;
+            if (prim.Properties == null)
+            {
+                name = "Loading...";
+            }
+            else
+            {
+                name = string.IsNullOrWhiteSpace(prim.Properties.Name) ? "(no name)" : prim.Properties.Name;
+            }
+
+            return (prim.Flags & PrimFlags.Touch) != 0 ? name + " (touchable)" : name;
+        }
+
         private void UpdateChildren()
         {
             if (CurrentPrim == null) { return; }
@@ -1227,7 +1255,7 @@ namespace Radegast
             var sim = instance.State.FindSimulatorForPrim(CurrentPrim.ID, CurrentPrim.LocalID);
             var prims = (from p in sim.ObjectsPrimitives
                 where p.Value != null where p.Value.ParentID == CurrentPrim.LocalID select p.Value).ToList();
-            if (!prims.Any()) { return; }
+            listedPartsOf = CurrentPrim.LocalID;
 
             List<uint> toGetNames = new List<uint>();
 
@@ -1237,28 +1265,48 @@ namespace Radegast
                 lstChildren.Items.Clear();
                 foreach (var prim in prims)
                 {
-                    var item = new ListViewItem();
-
-                    if (prim.Properties != null)
+                    if (prim.Properties == null)
                     {
-                        item.Text = prim.Properties.Name;
-                    }
-                    else
-                    {
-                        item.Text = "Loading...";
                         toGetNames.Add(prim.LocalID);
                     }
 
-                    item.Tag = prim;
-                    item.Name = prim.ID.ToString();
-                    lstChildren.Items.Add(item);
+                    lstChildren.Items.Add(LinkedPartItem(prim));
                 }
             }
             lstChildren.EndUpdate();
-            lstChildren.Visible = true;
+
+            // None known (yet): no list, rather than the parts of the object chosen before
+            lstChildren.Visible = prims.Count > 0;
             if (toGetNames.Count > 0)
             {
                 client.Objects.SelectObjects(sim, toGetNames.ToArray(), true);
+            }
+        }
+
+        private static ListViewItem LinkedPartItem(Primitive prim)
+        {
+            return new ListViewItem { Text = LinkedPartLabel(prim), Tag = prim, Name = prim.ID.ToString() };
+        }
+
+        /// <summary>
+        /// Adds a part of the object whose parts are listed that arrived after it was chosen (objects stream in
+        /// after you arrive somewhere, so its parts may not all be known yet)
+        /// </summary>
+        private void AddLinkedPart(Primitive prim)
+        {
+            if (prim.ParentID != listedPartsOf) return;
+
+            lock (lstChildren.Items)
+            {
+                if (lstChildren.Items.ContainsKey(prim.ID.ToString())) return;
+                lstChildren.Items.Add(LinkedPartItem(prim));
+            }
+            lstChildren.Visible = true;
+
+            if (prim.Properties == null)
+            {
+                client.Objects.SelectObjects(instance.State.FindSimulatorForPrim(prim.ID, prim.LocalID),
+                    new[] { prim.LocalID }, true);
             }
         }
 

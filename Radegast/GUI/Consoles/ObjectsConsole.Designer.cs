@@ -736,7 +736,7 @@ namespace Radegast
             // 
             // lstChildren
             // 
-            this.lstChildren.AccessibleName = "Objects";
+            this.lstChildren.AccessibleName = "Linked parts";
             this.lstChildren.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.columnHeader2});
             this.lstChildren.ContextMenuStrip = this.ctxMenuObjects;
