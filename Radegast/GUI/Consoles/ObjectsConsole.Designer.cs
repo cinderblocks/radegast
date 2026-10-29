@@ -756,6 +756,7 @@ namespace Radegast
             this.lstChildren.Visible = false;
             this.lstChildren.SelectedIndexChanged += new System.EventHandler(this.lstChildren_SelectedIndexChanged);
             this.lstChildren.Enter += new System.EventHandler(this.lstChildren_Enter);
+            this.lstChildren.KeyDown += new System.Windows.Forms.KeyEventHandler(this.lstChildren_KeyDown);
             // 
             // columnHeader2
             // 

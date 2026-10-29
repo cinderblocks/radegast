@@ -798,13 +798,17 @@ namespace Radegast
 
         private void UpdateCurrentObject(bool updateContents = true)
         {
-            if (CurrentPrim.Properties == null) { return; }
-
             if (InvokeRequired)
             {
                 BeginInvoke(new MethodInvoker(delegate() { UpdateCurrentObject(updateContents); }));
                 return;
             }
+
+            // What the buttons act on, for a screen reader arriving at them: a linked part or the whole object
+            // (going back to the object list makes the object the target again)
+            gbxInworld.AccessibleName = "In-world: " + LinkedPartLabel(CurrentPrim);
+
+            if (CurrentPrim.Properties == null) { return; }
 
             // currentItem.Text = GetObjectName(currentPrim);
 
@@ -1138,7 +1142,13 @@ namespace Radegast
                 }
 
                 UpdateCurrentObject();
-                UpdateChildren();
+
+                // Not when coming back to the same object (focus passing through this list on its way round),
+                // so a part chosen in the parts list stays chosen; parts arriving later are added as they come
+                if (listedPartsOf != CurrentPrim.LocalID)
+                {
+                    UpdateChildren();
+                }
             }
             else
             {
@@ -1681,6 +1691,17 @@ namespace Radegast
         private void lstChildren_Enter(object sender, EventArgs e)
         {
             lstChildren_SelectedIndexChanged(sender, EventArgs.Empty);
+        }
+
+        private void lstChildren_KeyDown(object sender, KeyEventArgs e)
+        {
+            // Enter touches the chosen part, without going round to the Touch button
+            if (e.KeyCode == Keys.Enter && e.Modifiers == Keys.None
+                && lstChildren.SelectedItems.Count == 1 && lstChildren.SelectedItems[0].Tag is Primitive part)
+            {
+                e.Handled = e.SuppressKeyPress = true;
+                client.Self.Touch(part.LocalID);
+            }
         }
 
         private void lstPrims_DoubleClick(object sender, EventArgs e)
