@@ -368,6 +368,7 @@ namespace Radegast
             // 
             // statusStrip1
             // 
+            this.statusStrip1.AccessibleName = "Status";
             this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.lblStatus});
             this.statusStrip1.Location = new System.Drawing.Point(0, 434);
@@ -483,6 +484,7 @@ namespace Radegast
             // 
             // txtPrims
             // 
+            this.txtPrims.AccessibleName = "Prims";
             this.txtPrims.BackColor = System.Drawing.SystemColors.Window;
             this.txtPrims.Location = new System.Drawing.Point(195, 116);
             this.txtPrims.Name = "txtPrims";
@@ -492,6 +494,7 @@ namespace Radegast
             // 
             // txtCreator
             // 
+            this.txtCreator.AccessibleName = "Creator";
             this.txtCreator.BackColor = System.Drawing.SystemColors.Window;
             this.txtCreator.Location = new System.Drawing.Point(61, 116);
             this.txtCreator.Name = "txtCreator";
@@ -501,6 +504,7 @@ namespace Radegast
             // 
             // txtOwner
             // 
+            this.txtOwner.AccessibleName = "Owner";
             this.txtOwner.BackColor = System.Drawing.SystemColors.Window;
             this.txtOwner.Location = new System.Drawing.Point(61, 91);
             this.txtOwner.Name = "txtOwner";
@@ -510,6 +514,7 @@ namespace Radegast
             // 
             // txtHover
             // 
+            this.txtHover.AccessibleName = "Hover text";
             this.txtHover.BackColor = System.Drawing.SystemColors.Window;
             this.txtHover.Location = new System.Drawing.Point(61, 66);
             this.txtHover.Name = "txtHover";
@@ -519,6 +524,7 @@ namespace Radegast
             // 
             // txtDescription
             // 
+            this.txtDescription.AccessibleName = "Description";
             this.txtDescription.BackColor = System.Drawing.SystemColors.Window;
             this.txtDescription.Location = new System.Drawing.Point(61, 41);
             this.txtDescription.Name = "txtDescription";
@@ -529,6 +535,7 @@ namespace Radegast
             // 
             // txtObjectName
             // 
+            this.txtObjectName.AccessibleName = "Name";
             this.txtObjectName.BackColor = System.Drawing.SystemColors.Window;
             this.txtObjectName.Location = new System.Drawing.Point(61, 16);
             this.txtObjectName.Name = "txtObjectName";

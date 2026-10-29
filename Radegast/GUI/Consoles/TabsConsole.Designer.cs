@@ -120,6 +120,7 @@ namespace Radegast
             // 
             // tstTabs
             // 
+            this.tstTabs.AccessibleName = "Tabs";
             this.tstTabs.ContextMenuStrip = this.ctxTabs;
             this.tstTabs.Dock = System.Windows.Forms.DockStyle.None;
             this.tstTabs.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;

@@ -382,6 +382,7 @@ namespace Radegast
             // 
             // tsFindReplace
             // 
+            this.tsFindReplace.AccessibleName = "Find and replace";
             this.tsFindReplace.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.tsFindReplace.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
             this.tsFindReplace.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
