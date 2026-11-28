@@ -433,6 +433,10 @@ public partial class IMViewModel : TabViewModelBase, IChatContext
                 HandleTypingNotification(e, false);
                 break;
 
+            case InstantMessageDialog.BusyAutoResponse:
+                HandleBusyAutoResponse(e);
+                break;
+
             // Other dialog types (teleport offers, friend requests, etc.) are not
             // IM-tab conversations; they are handled elsewhere.
         }
@@ -484,6 +488,19 @@ public partial class IMViewModel : TabViewModelBase, IChatContext
         var session = GetOrCreateSession(Client.Self.AgentID ^ e.IM.FromAgentID, fromName, IMSessionType.Personal, e.IM.FromAgentID);
         var (imText, imType) = ParseMessagePose(e.IM.Message);
         AddMessage(session, new ChatLine(DateTime.Now, fromName, imText, imType, e.IM.FromAgentID));
+        MarkUnreadIfNotSelected(session);
+        if (!IsActive)
+            VelesNotificationService.Show(fromName, e.IM.Message,
+                onClick: () => NavigateToSessionRequested?.Invoke(session));
+    }
+
+    // The other end has you set to busy/do-not-disturb; SL silently adds their automated
+    // reply to the conversation (gIMMgr::addMessage in llimprocessing.cpp), no popup.
+    private void HandleBusyAutoResponse(InstantMessageEventArgs e)
+    {
+        var fromName = _instance.Names.Get(e.IM.FromAgentID, e.IM.FromAgentName);
+        var session = GetOrCreateSession(Client.Self.AgentID ^ e.IM.FromAgentID, fromName, IMSessionType.Personal, e.IM.FromAgentID);
+        AddMessage(session, new ChatLine(DateTime.Now, fromName, e.IM.Message, ChatLineType.Normal, e.IM.FromAgentID));
         MarkUnreadIfNotSelected(session);
         if (!IsActive)
             VelesNotificationService.Show(fromName, e.IM.Message,

@@ -322,6 +322,23 @@ public class NotificationViewModel : ObservableObject
         return vm;
     }
 
+    /// <summary>Another resident (or the system) is suggesting a URL to open (GotoUrl).</summary>
+    public static NotificationViewModel ForGotoUrl(string fromName, string url, string message)
+    {
+        NotificationViewModel vm = null!;
+        var buttons = new List<NotificationButtonViewModel>
+        {
+            new("Open", () =>
+            {
+                Radegast.Veles.Core.WebLink.TryOpen(url);
+                vm.Dismiss();
+            }),
+            new("Ignore", () => vm.Dismiss())
+        };
+        vm = new NotificationViewModel("Open URL", $"From: {fromName}", $"{message}\n{url}", buttons);
+        return vm;
+    }
+
     /// <summary>Another agent is offering a teleport lure (RequestTeleport).</summary>
     public static NotificationViewModel ForTeleportOffer(GridClient client, InstantMessage msg)
     {

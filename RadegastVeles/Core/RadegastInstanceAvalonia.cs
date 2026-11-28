@@ -362,7 +362,14 @@ public sealed class RadegastInstanceAvalonia : RadegastInstance
         switch (msg.Dialog)
         {
             case InstantMessageDialog.FriendshipOffered:
-                if (msg.FromAgentName == "Second Life") return;
+                // The system account uses this same dialog type for plain text notices (it
+                // doesn't actually have anyone to friend) - show it as a chat line instead of
+                // a friendship-request popup, matching Legacy's HandleIMFromObject routing.
+                if (msg.FromAgentName == "Second Life")
+                {
+                    ShowNotificationInChat($"{msg.FromAgentName}: {msg.Message}");
+                    return;
+                }
                 NotificationReceived?.Invoke(this, NotificationViewModel.ForFriendshipOffer(Client, msg));
                 MediaManager.PlayUISound(UISounds.Alert);
                 break;
@@ -393,6 +400,13 @@ public sealed class RadegastInstanceAvalonia : RadegastInstance
                 break;
 
             case InstantMessageDialog.RequestTeleport:
+            case InstantMessageDialog.GodLikeRequestTeleport:
+                if (RLV.Enabled && RLV.Permissions.IsAutoAcceptTp(msg.FromAgentID.Guid))
+                {
+                    ShowNotificationInChat($"Automatically accepted a teleport request from {msg.FromAgentName}");
+                    Client.Self.TeleportLureRespond(msg.FromAgentID, msg.IMSessionID, true);
+                    return;
+                }
                 NotificationReceived?.Invoke(this, NotificationViewModel.ForTeleportOffer(Client, msg));
                 MediaManager.PlayUISound(UISounds.Alert);
                 break;
@@ -407,16 +421,43 @@ public sealed class RadegastInstanceAvalonia : RadegastInstance
                 MediaManager.PlayUISound(UISounds.Alert);
                 break;
 
-            // llInstantMessage() from a scripted object - e.g. a "wishing well" telling only
-            // the toucher their result, rather than broadcasting it as nearby chat. Shown as
-            // a chat line (matching Legacy's HandleIMFromObject) rather than a popup, since
-            // that's what it would have been if the object had used llSay/llOwnerSay instead.
             case InstantMessageDialog.MessageFromObject:
                 if (Client.Self.MuteList.Values.Any(m =>
                         (m.Type == MuteType.Object && m.ID == msg.IMSessionID) ||
                         (m.Type == MuteType.ByName && m.Name == msg.FromAgentName) ||
                         (m.Type == MuteType.Resident && m.ID == msg.FromAgentID))) return;
                 ShowNotificationInChat($"{msg.FromAgentName}: {msg.Message}");
+                break;
+
+            // The counterpart offer-acceptance acks for InventoryOffered/TaskInventoryOffered -
+            // SL shows these as a simple confirmation line, not a popup (llimprocessing.cpp
+            // IM_INVENTORY_ACCEPTED/IM_INVENTORY_DECLINED).
+            case InstantMessageDialog.InventoryAccepted:
+                ShowNotificationInChat($"{msg.FromAgentName} accepted your inventory offer.");
+                break;
+
+            case InstantMessageDialog.InventoryDeclined:
+                ShowNotificationInChat($"{msg.FromAgentName} declined your inventory offer.");
+                break;
+
+            // SL's IM_CONSOLE_AND_CHAT_HISTORY: a plain system message tip, no popup.
+            case InstantMessageDialog.ConsoleAndChatHistory:
+                ShowNotificationInChat(msg.Message);
+                break;
+
+            // SL's IM_FROM_TASK_AS_ALERT: an object alert (e.g. a script run-time error)
+            // that interrupts as a popup rather than a quiet chat line, unlike MessageFromObject.
+            case InstantMessageDialog.FromTaskAsAlert:
+                NotificationReceived?.Invoke(this, NotificationViewModel.ForGenericMessage(msg.FromAgentName, msg.Message));
+                MediaManager.PlayUISound(UISounds.Alert);
+                break;
+
+            // SL's IM_GOTO_URL: another resident (or the system) suggesting a web page;
+            // the URL is packed into BinaryBucket, not the message text.
+            case InstantMessageDialog.GotoUrl:
+                NotificationReceived?.Invoke(this,
+                    NotificationViewModel.ForGotoUrl(msg.FromAgentName, Utils.BytesToString(msg.BinaryBucket), msg.Message));
+                MediaManager.PlayUISound(UISounds.Alert);
                 break;
         }
     }
