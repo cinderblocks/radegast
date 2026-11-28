@@ -445,6 +445,16 @@ public partial class PreferencesViewModel : ObservableObject, IDisposable
         "Always",
     ];
 
+    [ObservableProperty]
+    private int _invAutoAcceptModeIndex; // 0=Ask, 1=AutoAccept, 2=AutoDiscard
+
+    public static IReadOnlyList<string> InvAutoAcceptModeItems { get; } =
+    [
+        "Ask",
+        "Auto Accept",
+        "Auto Discard",
+    ];
+
     // Local notifications
     [ObservableProperty]
     private bool _friendsNotificationHighlight = true;
@@ -783,6 +793,7 @@ public partial class PreferencesViewModel : ObservableObject, IDisposable
         AutoResponseTypeIndex = s["auto_response_type"].Type != OSDType.Unknown ? s["auto_response_type"].AsInteger() : 0;
         AutoResponseText = s["auto_response_text"].Type != OSDType.Unknown ? s["auto_response_text"].AsString()
             : "The Resident you messaged is in 'busy mode' which means they have requested not to be disturbed.  Your message will still be shown in their IM panel for later viewing.";
+        InvAutoAcceptModeIndex = s["inv_auto_accept_mode"].Type != OSDType.Unknown ? s["inv_auto_accept_mode"].AsInteger() : 0;
 
         // Local notifications
         FriendsNotificationHighlight = s["friends_notification_highlight"].Type != OSDType.Unknown ? s["friends_notification_highlight"].AsBoolean() : true;
@@ -966,6 +977,7 @@ public partial class PreferencesViewModel : ObservableObject, IDisposable
         s["allow_conference_chats_from_friends"] = OSD.FromBoolean(AllowConferenceChatsFromFriends);
         s["auto_response_type"] = OSD.FromInteger(AutoResponseTypeIndex);
         s["auto_response_text"] = OSD.FromString(AutoResponseText);
+        s["inv_auto_accept_mode"] = OSD.FromInteger(InvAutoAcceptModeIndex);
 
         // Local notifications
         s["friends_notification_highlight"] = OSD.FromBoolean(FriendsNotificationHighlight);

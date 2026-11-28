@@ -210,6 +210,14 @@
                                       AutomationProperties.Name="Transaction notification dialog" />
 
                             <Separator />
+                            <TextBlock Text="Inventory Offers" FontWeight="SemiBold" FontSize="14" />
+                            <TextBlock Text="When someone offers you an inventory item:" Foreground="{DynamicResource VelesMutedForeground}" />
+                            <ComboBox ItemsSource="{Binding InvAutoAcceptModeItems}"
+                                      SelectedIndex="{Binding InvAutoAcceptModeIndex}"
+                                      HorizontalAlignment="Stretch"
+                                      AutomationProperties.Name="Inventory offer handling" />
+
+                            <Separator />
                             <TextBlock Text="Server Notification Channels" FontWeight="SemiBold" FontSize="14" />
                             <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource VelesMutedForeground}" FontSize="11"
                                        Text="Click Refresh to load your per-channel email/IM notification preferences from the server."

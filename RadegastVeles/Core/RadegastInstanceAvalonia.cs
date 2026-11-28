@@ -389,14 +389,12 @@ public sealed class RadegastInstanceAvalonia : RadegastInstance
                 break;
 
             case InstantMessageDialog.InventoryOffered:
-                NotificationReceived?.Invoke(this, NotificationViewModel.ForInventoryOffer(Client, msg));
-                MediaManager.PlayUISound(UISounds.Alert);
+                HandleInventoryOffer(msg);
                 break;
 
             case InstantMessageDialog.TaskInventoryOffered:
                 if (Client.Self.MuteList.Values.Any(m => m.Type == MuteType.ByName && m.Name == msg.FromAgentName)) return;
-                NotificationReceived?.Invoke(this, NotificationViewModel.ForInventoryOffer(Client, msg));
-                MediaManager.PlayUISound(UISounds.Alert);
+                HandleInventoryOffer(msg);
                 break;
 
             case InstantMessageDialog.RequestTeleport:
@@ -460,6 +458,22 @@ public sealed class RadegastInstanceAvalonia : RadegastInstance
                 MediaManager.PlayUISound(UISounds.Alert);
                 break;
         }
+    }
+
+    private void HandleInventoryOffer(InstantMessage msg)
+    {
+        var vm = NotificationViewModel.ForInventoryOffer(Client, msg);
+        switch (GlobalSettings["inv_auto_accept_mode"].AsInteger())
+        {
+            case 1:
+                vm.Buttons.First(b => b.Label == "Accept").Command.Execute(null);
+                return;
+            case 2:
+                vm.Buttons.First(b => b.Label == "Discard").Command.Execute(null);
+                return;
+        }
+        NotificationReceived?.Invoke(this, vm);
+        MediaManager.PlayUISound(UISounds.Alert);
     }
 
     private void NetCom_AlertMessageReceived(object? sender, AlertMessageEventArgs e)
