@@ -165,6 +165,7 @@ namespace Radegast.Commands
                     if (c != null)
                     {
                         IRadegastCommand plug = (IRadegastCommand)c.Invoke(new object[] { instance });
+                        if (string.IsNullOrEmpty(plug.Name)) return false;
                         LoadCommand(plug);
                         return true;
                     }
@@ -172,6 +173,7 @@ namespace Radegast.Commands
                     if (c != null)
                     {
                         IRadegastCommand plug = (IRadegastCommand)c.Invoke(Array.Empty<object>());
+                        if (string.IsNullOrEmpty(plug.Name)) return false;
                         LoadCommand(plug);
                         return true;
                     }
