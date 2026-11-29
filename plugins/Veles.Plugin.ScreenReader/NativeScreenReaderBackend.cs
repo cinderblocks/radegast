@@ -30,41 +30,39 @@ using Radegast.Veles.PluginApi;
 namespace Veles.Plugin.ScreenReader;
 
 /// <summary>
-/// Default <see cref="IScreenReaderBackend"/> shipped with Veles. Windows only for v1 - tries
-/// its internal strategies in priority order; today that is exactly one strategy, the UI
-/// Automation notification event, which reaches NVDA, JAWS and Narrator uniformly through one
-/// mechanism (confirmed working against a raw UI Automation client and Narrator - see issue
-/// #208). macOS/Linux have no accessibility-API bridge in this codebase yet, so this backend
-/// reports itself unavailable there rather than attempting anything.
+/// Default <see cref="IScreenReaderBackend"/> shipped with Veles. Tries its internal strategies
+/// in priority order and reports the name/availability of whichever one actually works on the
+/// current platform. Windows uses a UI Automation notification event, which reaches NVDA, JAWS
+/// and Narrator uniformly through one mechanism (confirmed working against a raw UI Automation
+/// client and Narrator - see issue #208). macOS posts a VoiceOver announcement via AppKit's
+/// accessibility API. Linux has no accessibility-API bridge in this codebase yet, so this
+/// backend reports itself unavailable there rather than attempting anything.
 /// </summary>
-internal sealed class UiaNotificationBackend : IScreenReaderBackend
+internal sealed class NativeScreenReaderBackend : IScreenReaderBackend
 {
-    private readonly IPluginContext _ctx;
     private readonly IAnnounceStrategy[] _strategies;
 
-    public UiaNotificationBackend(IPluginContext ctx)
+    public NativeScreenReaderBackend(IPluginContext ctx)
     {
-        _ctx = ctx;
-        _strategies = [new UiaNotificationStrategy(ctx)];
+        _strategies = [new UiaNotificationStrategy(ctx), new VoiceOverAnnouncementStrategy(ctx)];
     }
 
-    public string Name => "Windows UI Automation Notification";
+    public string Name =>
+        _strategies.FirstOrDefault(s => s.IsAvailable)?.Name ?? "Native Screen Reader (unavailable)";
+
     public int Priority => 0;
 
-    public bool IsAvailable =>
-        OperatingSystem.IsWindows() && _strategies.Any(s => s.IsAvailable);
+    public bool IsAvailable => _strategies.Any(s => s.IsAvailable);
 
     public void Announce(string text, AnnouncementKind kind, AnnouncementPriority priority)
     {
-        if (!OperatingSystem.IsWindows()) return;
-
         var strategy = _strategies.FirstOrDefault(s => s.IsAvailable);
         if (strategy == null) return;
 
         if (Dispatcher.UIThread.CheckAccess())
-            strategy.Announce(text);
+            strategy.Announce(text, priority);
         else
-            Dispatcher.UIThread.Post(() => strategy.Announce(text));
+            Dispatcher.UIThread.Post(() => strategy.Announce(text, priority));
     }
 }
 
@@ -80,11 +78,11 @@ internal sealed class UiaNotificationStrategy : IAnnounceStrategy
 
     public UiaNotificationStrategy(IPluginContext ctx) => _ctx = ctx;
 
-    public string Name => "UI Automation Notification";
+    public string Name => "Windows UI Automation Notification";
 
-    public bool IsAvailable => _ctx.MainTopLevel is Window;
+    public bool IsAvailable => OperatingSystem.IsWindows() && _ctx.MainTopLevel is Window;
 
-    public void Announce(string text)
+    public void Announce(string text, AnnouncementPriority priority)
     {
         if (_ctx.MainTopLevel is not Window window) return;
 
@@ -103,7 +101,9 @@ internal sealed class UiaNotificationStrategy : IAnnounceStrategy
             Marshal.QueryInterface(unk, in iid, out var provider);
             try
             {
-                UiaRaiseNotificationEvent(provider, 4 /* Other */, 2 /* All */, text, Guid.NewGuid().ToString());
+                // ImportantAll interrupts current speech; All queues behind it.
+                var processing = priority == AnnouncementPriority.Urgent ? 0 : 2;
+                UiaRaiseNotificationEvent(provider, 4 /* Other */, processing, text, Guid.NewGuid().ToString());
             }
             finally
             {

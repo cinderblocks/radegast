@@ -22,7 +22,7 @@ using Radegast.Veles.PluginApi;
 namespace Veles.Plugin.ScreenReader;
 
 [VelesPlugin("Screen Reader",
-    Description = "Reads incoming chat, IMs and notifications out through a screen reader (Windows UI Automation).",
+    Description = "Reads incoming chat, IMs and notifications out through a screen reader (Windows UI Automation, macOS VoiceOver).",
     Author = "Sjofn LLC",
     Version = "1.0.0",
     Url = "https://radegast.life/")]
@@ -31,13 +31,13 @@ public sealed class ScreenReaderPlugin : IVelesPlugin
     private const string PreferenceTabId = "screenreader.settings";
 
     private IPluginContext _ctx = null!;
-    private UiaNotificationBackend? _backend;
+    private NativeScreenReaderBackend? _backend;
 
     public void Attach(IPluginContext context)
     {
         _ctx = context;
 
-        _backend = new UiaNotificationBackend(_ctx);
+        _backend = new NativeScreenReaderBackend(_ctx);
         _ctx.RegisterScreenReaderBackend(_backend);
 
         _ctx.AddPreferenceTab(new PluginPreferenceTab(

@@ -17,17 +17,20 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
+using Radegast.Veles.PluginApi;
+
 namespace Veles.Plugin.ScreenReader;
 
 /// <summary>
-/// One way of actually getting text to a screen reader. <see cref="UiaNotificationBackend"/>
-/// tries its strategies in priority order; v1 ships only <see cref="UiaNotificationStrategy"/>,
-/// but this split leaves room for e.g. a future direct NVDA Controller Client strategy without
-/// touching the public <c>IScreenReaderBackend</c> contract.
+/// One way of actually getting text to a screen reader. <see cref="NativeScreenReaderBackend"/>
+/// tries its strategies in priority order, one per platform today (<see cref="UiaNotificationStrategy"/>
+/// on Windows, <see cref="VoiceOverAnnouncementStrategy"/> on macOS), but this split leaves room
+/// for e.g. a future direct NVDA Controller Client strategy without touching the public
+/// <c>IScreenReaderBackend</c> contract.
 /// </summary>
 internal interface IAnnounceStrategy
 {
     string Name { get; }
     bool IsAvailable { get; }
-    void Announce(string text);
+    void Announce(string text, AnnouncementPriority priority);
 }
