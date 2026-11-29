@@ -161,6 +161,39 @@
                 </ScrollViewer>
             </TabItem>
 
+            <!-- ═══════════════════════════════════════════════════ ACCESSIBILITY -->
+            <TabItem Header="Accessibility" AutomationProperties.Name="Accessibility preferences">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="8" Spacing="10">
+
+                        <TextBlock Text="Screen Reader" FontWeight="SemiBold" FontSize="14" />
+                        <CheckBox Content="Read incoming text out through my screen reader"
+                                  IsChecked="{Binding AccessibilityAnnounceToScreenReader}"
+                                  AutomationProperties.Name="Read incoming text out through my screen reader" />
+                        <CheckBox Content="Nearby chat"
+                                  IsChecked="{Binding AccessibilityAnnounceChat}"
+                                  IsEnabled="{Binding AccessibilityAnnounceToScreenReader}"
+                                  AutomationProperties.Name="Announce nearby chat" />
+                        <CheckBox Content="Personal IMs"
+                                  IsChecked="{Binding AccessibilityAnnounceIms}"
+                                  IsEnabled="{Binding AccessibilityAnnounceToScreenReader}"
+                                  AutomationProperties.Name="Announce personal IMs" />
+                        <CheckBox Content="Group and conference IMs"
+                                  IsChecked="{Binding AccessibilityAnnounceGroupIms}"
+                                  IsEnabled="{Binding AccessibilityAnnounceToScreenReader}"
+                                  AutomationProperties.Name="Announce group and conference IMs" />
+                        <CheckBox Content="Notifications"
+                                  IsChecked="{Binding AccessibilityAnnounceNotifications}"
+                                  IsEnabled="{Binding AccessibilityAnnounceToScreenReader}"
+                                  AutomationProperties.Name="Announce notifications" />
+                        <TextBlock Text="{Binding ScreenReaderBackendStatus}"
+                                   Foreground="{DynamicResource VelesMutedForeground}" FontStyle="Italic"
+                                   Margin="0,6,0,0" />
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
             <!-- ═══════════════════════════════════════════════════ NOTIFICATIONS -->
             <TabItem Header="Notifications" AutomationProperties.Name="Notification preferences">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">

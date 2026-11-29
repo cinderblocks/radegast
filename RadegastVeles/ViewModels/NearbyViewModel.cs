@@ -588,6 +588,7 @@ public partial class NearbyViewModel : TabViewModelBase, IChatContext
 
     private void AddChatLine(ChatLine line)
     {
+        _instance.Announcer.AnnounceChatLine(line);
         Dispatcher.UIThread.Post(() =>
         {
             ChatLine.TrimOldest(ChatLines);

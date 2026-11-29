@@ -136,10 +136,14 @@ public sealed partial class RadegastInstanceAvalonia : RadegastInstance
     /// <summary>The plugin manager for this session.</summary>
     public PluginManager PluginManager { get; private set; } = null!;
 
+    /// <summary>Decides what gets read out through a screen-reader backend plugin, and when.</summary>
+    public ScreenReaderAnnouncer Announcer { get; private set; } = null!;
+
     /// <summary>Initialise the plugin manager. Called after construction.</summary>
     internal void InitPluginManager()
     {
         PluginManager = new PluginManager(this);
+        Announcer = new ScreenReaderAnnouncer(this, PluginManager);
     }
 
     /// <summary>Persistent group-notice archive for this session.</summary>
@@ -657,6 +661,7 @@ public sealed partial class RadegastInstanceAvalonia : RadegastInstance
     public override void CleanUp()
     {
         NoticeArchive.Dispose();
+        Announcer?.Dispose();
         PluginManager?.Dispose();
         _viewerStatsTimer?.Dispose();
         _viewerStatsTimer = null;

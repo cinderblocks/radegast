@@ -480,6 +480,35 @@ public partial class PreferencesViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     private bool _mentionMeSound = true;
 
+    // Accessibility
+    [ObservableProperty]
+    private bool _accessibilityAnnounceToScreenReader;
+
+    [ObservableProperty]
+    private bool _accessibilityAnnounceChat = true;
+
+    [ObservableProperty]
+    private bool _accessibilityAnnounceIms = true;
+
+    [ObservableProperty]
+    private bool _accessibilityAnnounceGroupIms = true;
+
+    [ObservableProperty]
+    private bool _accessibilityAnnounceNotifications = true;
+
+    /// <summary>What the screen-reader backend plugin registry currently reports, for display
+    /// only - re-evaluated each time the Preferences window asks, not kept in sync live.</summary>
+    public string ScreenReaderBackendStatus
+    {
+        get
+        {
+            var backend = _instance.PluginManager.ActiveScreenReaderBackend;
+            return backend == null
+                ? "No screen-reader backend plugin is loaded."
+                : $"Screen reader backend: {backend.Name} — available";
+        }
+    }
+
     // RLV
     [ObservableProperty]
     private bool _rlvEnabled;
@@ -795,6 +824,13 @@ public partial class PreferencesViewModel : ObservableObject, IDisposable
             : "The Resident you messaged is in 'busy mode' which means they have requested not to be disturbed.  Your message will still be shown in their IM panel for later viewing.";
         InvAutoAcceptModeIndex = s["inv_auto_accept_mode"].Type != OSDType.Unknown ? s["inv_auto_accept_mode"].AsInteger() : 0;
 
+        // Accessibility
+        AccessibilityAnnounceToScreenReader = s["accessibility_announce_to_screen_reader"].Type != OSDType.Unknown ? s["accessibility_announce_to_screen_reader"].AsBoolean() : false;
+        AccessibilityAnnounceChat = s["accessibility_announce_chat"].Type != OSDType.Unknown ? s["accessibility_announce_chat"].AsBoolean() : true;
+        AccessibilityAnnounceIms = s["accessibility_announce_ims"].Type != OSDType.Unknown ? s["accessibility_announce_ims"].AsBoolean() : true;
+        AccessibilityAnnounceGroupIms = s["accessibility_announce_group_ims"].Type != OSDType.Unknown ? s["accessibility_announce_group_ims"].AsBoolean() : true;
+        AccessibilityAnnounceNotifications = s["accessibility_announce_notifications"].Type != OSDType.Unknown ? s["accessibility_announce_notifications"].AsBoolean() : true;
+
         // Local notifications
         FriendsNotificationHighlight = s["friends_notification_highlight"].Type != OSDType.Unknown ? s["friends_notification_highlight"].AsBoolean() : true;
         TransactionNotificationChat = s["transaction_notification_chat"].Type != OSDType.Unknown ? s["transaction_notification_chat"].AsBoolean() : true;
@@ -978,6 +1014,13 @@ public partial class PreferencesViewModel : ObservableObject, IDisposable
         s["auto_response_type"] = OSD.FromInteger(AutoResponseTypeIndex);
         s["auto_response_text"] = OSD.FromString(AutoResponseText);
         s["inv_auto_accept_mode"] = OSD.FromInteger(InvAutoAcceptModeIndex);
+
+        // Accessibility
+        s["accessibility_announce_to_screen_reader"] = OSD.FromBoolean(AccessibilityAnnounceToScreenReader);
+        s["accessibility_announce_chat"] = OSD.FromBoolean(AccessibilityAnnounceChat);
+        s["accessibility_announce_ims"] = OSD.FromBoolean(AccessibilityAnnounceIms);
+        s["accessibility_announce_group_ims"] = OSD.FromBoolean(AccessibilityAnnounceGroupIms);
+        s["accessibility_announce_notifications"] = OSD.FromBoolean(AccessibilityAnnounceNotifications);
 
         // Local notifications
         s["friends_notification_highlight"] = OSD.FromBoolean(FriendsNotificationHighlight);

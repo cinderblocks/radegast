@@ -20,6 +20,7 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Avalonia.Controls;
 using Avalonia.Platform.Storage;
 using LibreMetaverse;
 
@@ -105,6 +106,25 @@ public interface IPluginContext
     /// Returns the chosen file, or null if cancelled.
     /// </summary>
     Task<IStorageFile?> SaveFilePickerAsync(FilePickerSaveOptions options);
+
+    // ── Screen Reader Backends ─────────────────────────────────────
+
+    /// <summary>
+    /// The main window of the account this plugin instance belongs to, or null if it does not
+    /// exist yet (e.g. during <see cref="IVelesPlugin.Attach"/>, which runs before the window
+    /// is created). Re-resolve this on every use rather than caching it.
+    /// </summary>
+    TopLevel? MainTopLevel { get; }
+
+    /// <summary>
+    /// Register a screen-reader (or other assistive-technology) backend. When multiple backends
+    /// are registered - whether by this plugin or another - the highest-priority available one
+    /// is used; Veles never announces through more than one at a time.
+    /// </summary>
+    void RegisterScreenReaderBackend(IScreenReaderBackend backend);
+
+    /// <summary>Remove a previously registered screen-reader backend.</summary>
+    void UnregisterScreenReaderBackend(IScreenReaderBackend backend);
 
     // ── Notifications ──────────────────────────────────────────────
 

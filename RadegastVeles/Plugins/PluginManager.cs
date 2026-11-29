@@ -40,6 +40,7 @@ public sealed class PluginManager : IDisposable
 {
     private readonly RadegastInstanceAvalonia _instance;
     private readonly List<LoadedPlugin> _plugins = new();
+    private readonly List<IScreenReaderBackend> _screenReaderBackends = new();
     private readonly HashSet<string> _loadedFiles = new(StringComparer.OrdinalIgnoreCase);
     private readonly HashSet<string> _blacklistedPatterns;
     private readonly string _pluginDirectory;
@@ -437,6 +438,21 @@ public sealed class PluginManager : IDisposable
     /// <summary>The directory where plugins are loaded from.</summary>
     public string PluginDirectory => _pluginDirectory;
 
+    // ── Screen Reader Backends ─────────────────────────────────────
+
+    internal void RegisterScreenReaderBackend(IScreenReaderBackend backend) =>
+        _screenReaderBackends.Add(backend);
+
+    internal void UnregisterScreenReaderBackend(IScreenReaderBackend backend) =>
+        _screenReaderBackends.Remove(backend);
+
+    /// <summary>
+    /// The highest-priority registered backend that reports itself available right now, or
+    /// null if none is registered or none is currently available.
+    /// </summary>
+    public IScreenReaderBackend? ActiveScreenReaderBackend =>
+        _screenReaderBackends.Where(b => b.IsAvailable).OrderByDescending(b => b.Priority).FirstOrDefault();
+
     public void Dispose()
     {
         StopAll();
@@ -453,5 +469,6 @@ public sealed class PluginManager : IDisposable
         _loadedFiles.Clear();
         MenuItems.Clear();
         PreferenceTabs.Clear();
+        _screenReaderBackends.Clear();
     }
 }

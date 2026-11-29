@@ -44,6 +44,7 @@ internal sealed class PluginContext : IPluginContext
     private readonly List<string> _registeredCommands = new();
     private readonly List<string> _registeredMenuItems = new();
     private readonly List<string> _registeredPreferenceTabs = new();
+    private readonly List<IScreenReaderBackend> _registeredScreenReaderBackends = new();
 
     /// <summary>Display name of the owning plugin, set after construction.</summary>
     internal string PluginName { get; set; } = string.Empty;
@@ -163,7 +164,7 @@ internal sealed class PluginContext : IPluginContext
 
     public Task<IReadOnlyList<IStorageFile>> OpenFilePickerAsync(FilePickerOpenOptions options)
     {
-        var topLevel = GetMainTopLevel();
+        var topLevel = MainTopLevel;
         if (topLevel == null)
             return Task.FromResult<IReadOnlyList<IStorageFile>>(Array.Empty<IStorageFile>());
         return topLevel.StorageProvider.OpenFilePickerAsync(options);
@@ -171,24 +172,42 @@ internal sealed class PluginContext : IPluginContext
 
     public Task<IStorageFile?> SaveFilePickerAsync(FilePickerSaveOptions options)
     {
-        var topLevel = GetMainTopLevel();
+        var topLevel = MainTopLevel;
         if (topLevel == null)
             return Task.FromResult<IStorageFile?>(null);
         return topLevel.StorageProvider.SaveFilePickerAsync(options);
     }
 
-    /// <summary>The window of the account this plugin instance belongs to.</summary>
-    private TopLevel? GetMainTopLevel()
-    {
-        if (Application.Current?.ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime desktop)
-            return null;
+    // ── Screen Reader Backends ─────────────────────────────────────
 
-        foreach (var window in desktop.Windows)
+    /// <summary>The window of the account this plugin instance belongs to. Not cached - a
+    /// plugin's Attach runs before this window exists, so every caller must re-resolve.</summary>
+    public TopLevel? MainTopLevel
+    {
+        get
         {
-            if (window is Views.MainWindow main && main.BelongsTo(_instance))
-                return main;
+            if (Application.Current?.ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime desktop)
+                return null;
+
+            foreach (var window in desktop.Windows)
+            {
+                if (window is Views.MainWindow main && main.BelongsTo(_instance))
+                    return main;
+            }
+            return null;
         }
-        return null;
+    }
+
+    public void RegisterScreenReaderBackend(IScreenReaderBackend backend)
+    {
+        _manager.RegisterScreenReaderBackend(backend);
+        _registeredScreenReaderBackends.Add(backend);
+    }
+
+    public void UnregisterScreenReaderBackend(IScreenReaderBackend backend)
+    {
+        _manager.UnregisterScreenReaderBackend(backend);
+        _registeredScreenReaderBackends.Remove(backend);
     }
 
     // ── Notifications ──────────────────────────────────────────────
@@ -465,5 +484,13 @@ internal sealed class PluginContext : IPluginContext
             catch { /* best effort */ }
         }
         _registeredPreferenceTabs.Clear();
+
+        // Unregister screen-reader backends
+        foreach (var backend in _registeredScreenReaderBackends)
+        {
+            try { _manager.UnregisterScreenReaderBackend(backend); }
+            catch { /* best effort */ }
+        }
+        _registeredScreenReaderBackends.Clear();
     }
 }
