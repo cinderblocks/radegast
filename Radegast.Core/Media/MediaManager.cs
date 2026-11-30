@@ -766,7 +766,7 @@ namespace Radegast.Media
             Logger.Info("Loading native libraries...");
 
             // List of native libraries to load
-            var libraries = new[] { "fmod", "nvdaControllerClient", "UniversalSpeech" };
+            var libraries = new[] { "fmod", "nvdaControllerClient" };
             
             foreach (var library in libraries)
             {

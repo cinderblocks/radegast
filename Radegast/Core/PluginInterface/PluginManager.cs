@@ -74,7 +74,6 @@ namespace Radegast
             "SmartThreadPool",
             "Tao.OpenGl.dll",
             "Tao.Platform.Windows.dll",
-            "UniversalSpeech.dll",
             "XmlRpcCore.dll",
             "zlib.net.dll",
             "zlib1.dll",
