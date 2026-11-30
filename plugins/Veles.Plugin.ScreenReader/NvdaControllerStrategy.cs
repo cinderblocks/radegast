@@ -32,7 +32,8 @@ namespace Veles.Plugin.ScreenReader;
 /// UIA notification while Veles was focused, but none while a different app had focus, even
 /// though a raw UI Automation client still received them all. Ships ahead of the UIA strategy
 /// in <see cref="NativeScreenReaderBackend"/> so it wins whenever NVDA is actually running.
-/// x86/x64 only - NVDA's controller client has no ARM64 build.
+/// x86/x64 only - NVDA's controller client has no ARM64 build. The DLLs this loads are
+/// third-party (NV Access, LGPL-2.1) - see /THIRD-PARTY-NOTICES.md.
 /// </summary>
 internal sealed class NvdaControllerStrategy : IAnnounceStrategy
 {
