@@ -58,4 +58,17 @@ public partial class KeyboardShortcutsViewModel : ObservableObject
         => Shortcuts.Add(new ShortcutEntry(keys, description, string.Empty));
 }
 
-public record ShortcutEntry(string Command, string Description, string Usage);
+public record ShortcutEntry(string Command, string Description, string Usage)
+{
+    /// <summary>
+    /// One spoken unit for a whole row. The per-column TextBlocks in KeyboardShortcutsWindow.axaml
+    /// are excluded from the automation tree and this is read in their place - a plain Grid of
+    /// TextBlocks never gets its own automation element in Avalonia, so without a Name here each
+    /// row's three columns surface as disconnected, unordered Text leaves with no row boundary
+    /// (issue #230: JAWS could see the window after the #229 focus fix, but had nothing coherent
+    /// to read inside it).
+    /// </summary>
+    public string AccessibleText => string.IsNullOrEmpty(Usage)
+        ? $"{Command}: {Description}"
+        : $"{Command}: {Description}. Usage: {Usage}";
+}

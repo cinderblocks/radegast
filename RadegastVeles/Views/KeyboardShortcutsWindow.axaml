@@ -34,14 +34,21 @@
         <Separator DockPanel.Dock="Top" Margin="0,0,0,4" />
 
         <ScrollViewer>
-            <ItemsControl ItemsSource="{Binding Shortcuts}"
-                          AutomationProperties.Name="Shortcuts list">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <StackPanel Orientation="Vertical" />
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-                <ItemsControl.ItemTemplate>
+            <!--
+              A plain ItemsControl never gives its rows their own automation element in Avalonia
+              (a bare Grid of TextBlocks has no automation peer at all) - a screen reader saw each
+              column as a disconnected Text leaf with no row boundary (#230). ListBox's generated
+              ListBoxItem container does get a peer, so the style below gives each row one Name
+              covering the whole row instead.
+            -->
+            <ListBox ItemsSource="{Binding Shortcuts}"
+                     AutomationProperties.Name="Shortcuts list">
+                <ListBox.Styles>
+                    <Style Selector="ListBoxItem" x:DataType="vm:ShortcutEntry">
+                        <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleText}" />
+                    </Style>
+                </ListBox.Styles>
+                <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:ShortcutEntry">
                         <Grid ColumnDefinitions="140,*,200" Margin="0,2">
                             <TextBlock Grid.Column="0" Text="{Binding Command}"
@@ -54,8 +61,8 @@
                                       TextWrapping="Wrap" />
                         </Grid>
                     </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
+                </ListBox.ItemTemplate>
+            </ListBox>
         </ScrollViewer>
     </DockPanel>
 
