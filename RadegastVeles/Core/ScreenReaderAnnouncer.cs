@@ -52,12 +52,7 @@ public sealed class ScreenReaderAnnouncer : IDisposable
         if (!ShouldConsider(line)) return;
         if (!IsEnabled("accessibility_announce_chat")) return;
 
-        string text = line.Type switch
-        {
-            ChatLineType.Emote => $"{line.From} {line.Text}",
-            _ => $"{line.From}{line.Text}"
-        };
-        Dispatch(text, AnnouncementKind.Chat, AnnouncementPriority.Normal);
+        Dispatch(line.DisplayText, AnnouncementKind.Chat, AnnouncementPriority.Normal);
     }
 
     /// <summary>Call after a line has passed all display filtering and is about to be shown
@@ -70,9 +65,15 @@ public sealed class ScreenReaderAnnouncer : IDisposable
         if (!IsEnabled(isGroupOrConference ? "accessibility_announce_group_ims" : "accessibility_announce_ims"))
             return;
 
-        string text = isGroupOrConference
-            ? $"{line.From}, {session.Label}: {line.Text}"
-            : $"{line.From}, IM: {line.Text}";
+        // line.Text for a non-emote IM already starts with ": " (ParseMessagePose) - adding
+        // another ": " here produced "IM: : message". And building the emote case by hand
+        // dropped the sender's name entirely, since it's embedded in line.DisplayText, not
+        // line.Text. Use DisplayText (From+Text, correctly joined either way) for the emote
+        // case, and let Text's own leading ": " serve as the only separator otherwise.
+        string label = isGroupOrConference ? session.Label : "IM";
+        string text = line.Type == ChatLineType.Emote
+            ? $"{label}: {line.DisplayText}"
+            : $"{line.From}, {label}{line.Text}";
         Dispatch(text, isGroupOrConference ? AnnouncementKind.GroupIM : AnnouncementKind.PersonalIM,
             AnnouncementPriority.Normal);
     }

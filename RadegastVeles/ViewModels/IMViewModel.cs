@@ -609,8 +609,10 @@ public partial class IMViewModel : TabViewModelBase, IChatContext
 
     private static (string text, ChatLineType type) ParseMessagePose(string message, bool selfEmote = false)
     {
-        if (message.StartsWith("/me ", StringComparison.OrdinalIgnoreCase))
-            return (message[4..], ChatLineType.Emote);
+        bool isEmote = message.StartsWith("/me ", StringComparison.OrdinalIgnoreCase)
+            || message.StartsWith("/me's ", StringComparison.OrdinalIgnoreCase);
+        if (isEmote)
+            return (message[3..], ChatLineType.Emote);
         return ($": {message}", selfEmote ? ChatLineType.Self : ChatLineType.Normal);
     }
 

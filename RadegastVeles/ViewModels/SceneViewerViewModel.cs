@@ -1924,10 +1924,12 @@ public partial class SceneViewerViewModel : ObservableObject, IDisposable
 
         string prefix = e.Type == LibreMetaverse.ChatType.Shout   ? " shouts" :
                         e.Type == LibreMetaverse.ChatType.Whisper  ? " whispers" : "";
+        bool isEmote = e.Message.StartsWith("/me ", StringComparison.OrdinalIgnoreCase)
+            || e.Message.StartsWith("/me's ", StringComparison.OrdinalIgnoreCase);
         string text;
-        if (e.Message.StartsWith("/me ", StringComparison.OrdinalIgnoreCase))
+        if (isEmote)
         {
-            text     = e.Message[4..];
+            text     = e.Message[3..];
             lineType = ChatLineType.Emote;
         }
         else

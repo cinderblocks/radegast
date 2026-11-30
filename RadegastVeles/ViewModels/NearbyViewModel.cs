@@ -521,13 +521,13 @@ public partial class NearbyViewModel : TabViewModelBase, IChatContext
         string prefix = e.Type == ChatType.Shout ? " shouts" :
                         e.Type == ChatType.Whisper ? " whispers" : "";
 
-        string text = e.Message.StartsWith("/me ", StringComparison.OrdinalIgnoreCase)
-            ? e.Message[4..]
-            : $"{prefix}: {e.Message}";
+        bool isEmote = e.Message.StartsWith("/me ", StringComparison.OrdinalIgnoreCase)
+            || e.Message.StartsWith("/me's ", StringComparison.OrdinalIgnoreCase);
 
-        if (e.Message.StartsWith("/me ", StringComparison.OrdinalIgnoreCase))
+        string text = isEmote ? e.Message[3..] : $"{prefix}: {e.Message}";
+
+        if (isEmote)
         {
-            text = e.Message[4..];
             lineType = ChatLineType.Emote;
         }
 
@@ -1326,9 +1326,10 @@ public record ChatLine(DateTime Timestamp, string From, string Text, ChatLineTyp
 {
     public string FormattedTime => Timestamp == DateTime.MinValue ? string.Empty : $"[{Timestamp:HH:mm}]";
 
-    public string DisplayText => Type == ChatLineType.Emote
-        ? $"{From} {Text}"
-        : $"{From}{Text}";
+    // Text for an emote already carries its own leading separator (a space for "/me waves",
+    // an apostrophe for "/me's eyes widen" - see NearbyViewModel/IMViewModel/SceneViewerViewModel's
+    // "/me"-stripping), so this needs no separate case for Emote any more.
+    public string DisplayText => $"{From}{Text}";
 
     public string AutomationText => IsDateSeparator
         ? DateLabel
@@ -1364,7 +1365,7 @@ public record ChatLine(DateTime Timestamp, string From, string Text, ChatLineTyp
     public bool ShowNamePrefix => !IsEmote;
 
     /// <summary>Emote text wrapped in asterisks for display: *Name does something*</summary>
-    public string EmoteDisplayText => $"* {From} {Text} *";
+    public string EmoteDisplayText => $"* {From}{Text} *";
 
     public bool IsDateSeparator => Type == ChatLineType.DateSeparator;
 
