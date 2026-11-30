@@ -32,11 +32,12 @@ namespace Veles.Plugin.ScreenReader;
 /// <summary>
 /// Default <see cref="IScreenReaderBackend"/> shipped with Veles. Tries its internal strategies
 /// in priority order and reports the name/availability of whichever one actually works on the
-/// current platform. Windows uses a UI Automation notification event, which reaches NVDA, JAWS
-/// and Narrator uniformly through one mechanism (confirmed working against a raw UI Automation
-/// client and Narrator - see issue #208). macOS posts a VoiceOver announcement via AppKit's
-/// accessibility API. Linux has no accessibility-API bridge in this codebase yet, so this
-/// backend reports itself unavailable there rather than attempting anything.
+/// current platform. On Windows, NVDA is spoken to directly through its controller client when
+/// it's running - the UI Automation notification event (next in line) only reaches a screen
+/// reader while Veles is the foreground app (confirmed on issue #208), but still reaches JAWS
+/// and Narrator uniformly through one mechanism when it is. macOS posts a VoiceOver announcement
+/// via AppKit's accessibility API. Linux has no accessibility-API bridge in this codebase yet, so
+/// this backend reports itself unavailable there rather than attempting anything.
 /// </summary>
 internal sealed class NativeScreenReaderBackend : IScreenReaderBackend
 {
@@ -44,7 +45,12 @@ internal sealed class NativeScreenReaderBackend : IScreenReaderBackend
 
     public NativeScreenReaderBackend(IPluginContext ctx)
     {
-        _strategies = [new UiaNotificationStrategy(ctx), new VoiceOverAnnouncementStrategy(ctx)];
+        _strategies =
+        [
+            new NvdaControllerStrategy(),
+            new UiaNotificationStrategy(ctx),
+            new VoiceOverAnnouncementStrategy(ctx)
+        ];
     }
 
     public string Name =>
