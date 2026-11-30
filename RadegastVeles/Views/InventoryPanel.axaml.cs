@@ -93,6 +93,7 @@ public partial class InventoryPanel : UserControl
         _vm.EditorRequested     += OnEditorRequested;
         _vm.PropertiesRequested += OnPropertiesRequested;
         _vm.SaveCurrentOutfitRequested += OnSaveCurrentOutfitRequested;
+        _vm.BackupRequested     += OnBackupRequested;
 
         var btnFilter = this.FindControl<Button>("BtnFilter");
         if (btnFilter != null) btnFilter.Click += BtnFilter_Click;
@@ -126,6 +127,7 @@ public partial class InventoryPanel : UserControl
             _vm.EditorRequested     -= OnEditorRequested;
             _vm.PropertiesRequested -= OnPropertiesRequested;
             _vm.SaveCurrentOutfitRequested -= OnSaveCurrentOutfitRequested;
+            _vm.BackupRequested     -= OnBackupRequested;
             _vm.ConfirmAsync = null;
         }
 
@@ -732,6 +734,24 @@ public partial class InventoryPanel : UserControl
             Width   = 380,
             Height  = 560,
             WindowStartupLocation = WindowStartupLocation.CenterOwner
+        };
+        var owner = TopLevel.GetTopLevel(this) as Window;
+        if (owner != null)
+            window.Show(owner);
+        else
+            window.Show();
+    }
+
+    // ── Backup window ────────────────────────────────────────────────────────
+
+    private void OnBackupRequested(object? sender, InventoryBackupRequestedEventArgs e)
+    {
+        if (_vm?.Instance == null) return;
+        var vm = new InventoryBackupViewModel(_vm.Instance, e.FolderId, e.FolderName);
+        var window = new InventoryBackupWindow
+        {
+            Title = $"Inventory Backup: {e.FolderName}",
+            DataContext = vm,
         };
         var owner = TopLevel.GetTopLevel(this) as Window;
         if (owner != null)

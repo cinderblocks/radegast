@@ -1,0 +1,77 @@
+<!--
+  Radegast Metaverse Client
+  Copyright (c) 2026, Sjofn LLC
+  All rights reserved.
+-->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Radegast.Veles.ViewModels"
+        x:Class="Radegast.Veles.Views.InventoryBackupWindow"
+        x:DataType="vm:InventoryBackupViewModel"
+        Title="Inventory Backup"
+        Width="700" Height="460"
+        CanResize="True"
+        MinWidth="480" MinHeight="320"
+        WindowStartupLocation="CenterOwner"
+        AutomationProperties.Name="Inventory backup window">
+    <DockPanel Margin="10">
+
+        <!-- Bottom bar -->
+        <StackPanel DockPanel.Dock="Bottom" Spacing="6" Margin="0,8,0,0">
+            <ProgressBar IsIndeterminate="{Binding IsRunning}"
+                         Height="12" CornerRadius="3"
+                         IsVisible="{Binding IsRunning}"
+                         AutomationProperties.Name="Backup progress" />
+            <TextBlock Text="{Binding StatusText}" FontSize="11" Foreground="{DynamicResource VelesMutedForeground}"
+                       TextWrapping="Wrap" AutomationProperties.Name="Status text" />
+            <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right">
+                <Button Content="Cancel"
+                        Command="{Binding CancelBackupCommand}"
+                        IsVisible="{Binding IsRunning}"
+                        AutomationProperties.Name="Cancel backup" />
+                <Button Content="Close"
+                        Click="OnCloseClick"
+                        AutomationProperties.Name="Close window" />
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Top bar: destination + what to save -->
+        <StackPanel DockPanel.Dock="Top" Spacing="8" Margin="0,0,0,8">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBox Grid.Column="0" Text="{Binding DestinationFolder}" IsReadOnly="True" Margin="0,0,6,0"
+                         PlaceholderText="No destination folder selected"
+                         AutomationProperties.Name="Destination folder" />
+                <Button Grid.Column="1" Content="Select Folder &amp; Start"
+                        Click="OnSelectFolderClick"
+                        IsEnabled="{Binding IsRunning, Converter={x:Static BoolConverters.Not}}"
+                        AutomationProperties.Name="Select destination folder and start backup" />
+            </Grid>
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <CheckBox Content="Notecards" IsChecked="{Binding BackupNotecards}"
+                          AutomationProperties.Name="Back up notecards" />
+                <CheckBox Content="Scripts" IsChecked="{Binding BackupScripts}"
+                          AutomationProperties.Name="Back up scripts" />
+                <CheckBox Content="Images" IsChecked="{Binding BackupImages}"
+                          AutomationProperties.Name="Back up images" />
+                <CheckBox Content="Write inventory.csv manifest" IsChecked="{Binding WriteManifest}"
+                          AutomationProperties.Name="Write a CSV manifest of every item" />
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Saved-file list -->
+        <ListBox ItemsSource="{Binding Rows}"
+                 DoubleTapped="OnRowDoubleTapped"
+                 AutomationProperties.Name="Backed-up files">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:InventoryBackupRow">
+                    <Grid ColumnDefinitions="220,*,140">
+                        <TextBlock Grid.Column="0" Text="{Binding ItemName}" />
+                        <TextBlock Grid.Column="1" Text="{Binding FilePath}"
+                                   Foreground="{DynamicResource VelesMutedForeground}" />
+                        <TextBlock Grid.Column="2" Text="{Binding Status}" />
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</Window>

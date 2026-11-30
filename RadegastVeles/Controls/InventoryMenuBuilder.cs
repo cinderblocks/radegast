@@ -167,6 +167,9 @@ public static class InventoryMenuBuilder
             Sep(menu);
         }
 
+        Add(menu, "Backup...", () => vm.BackupFolderCommand.Execute(null));
+        Sep(menu);
+
         if (vm.IsTrashFolder(node))
         {
             Add(menu, "Empty Trash", () => vm.EmptyTrashCommand.Execute(null));

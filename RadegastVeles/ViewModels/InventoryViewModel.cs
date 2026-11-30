@@ -1521,6 +1521,17 @@ public partial class InventoryViewModel : ClientAwareViewModelBase
         PropertiesRequested?.Invoke(this, new ItemPropertiesRequestedEventArgs(invItem));
     }
 
+    // ── Backup ───────────────────────────────────────────────────────────────
+
+    public event EventHandler<InventoryBackupRequestedEventArgs>? BackupRequested;
+
+    [RelayCommand]
+    private void BackupFolder()
+    {
+        if (SelectedNode is not { IsFolder: true } node) return;
+        BackupRequested?.Invoke(this, new InventoryBackupRequestedEventArgs(node.ItemId, node.Name));
+    }
+
     // ── Take off / outfit folder ops ─────────────────────────────────────────
 
     [RelayCommand]
@@ -3042,6 +3053,17 @@ public class ItemPropertiesRequestedEventArgs : EventArgs
 {
     public InventoryItem Item { get; }
     public ItemPropertiesRequestedEventArgs(InventoryItem item) => Item = item;
+}
+
+public class InventoryBackupRequestedEventArgs : EventArgs
+{
+    public UUID FolderId { get; }
+    public string FolderName { get; }
+    public InventoryBackupRequestedEventArgs(UUID folderId, string folderName)
+    {
+        FolderId = folderId;
+        FolderName = folderName;
+    }
 }
 
 public enum InventorySortMode
