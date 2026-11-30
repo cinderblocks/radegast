@@ -209,7 +209,9 @@ namespace Radegast
         private void AnnounceToScreenReader(string fromName, string message)
         {
             // Who first, then where: "Kestrel, IM: hello", "Kestrel, Builders: hello"
-            var text = message.StartsWith("/me ") ? fromName + message.Substring(3) : message;
+            bool isEmote = message.StartsWith("/me ", StringComparison.OrdinalIgnoreCase)
+                || message.StartsWith("/me's ", StringComparison.OrdinalIgnoreCase);
+            var text = isEmote ? fromName + message.Substring(3) : message;
             if (Type == IMTextManagerType.Agent)
             {
                 instance.ScreenReader?.Announce(ScreenReaderAnnouncer.IMSetting, $"{fromName}, IM: {SpeakableText(text)}");
