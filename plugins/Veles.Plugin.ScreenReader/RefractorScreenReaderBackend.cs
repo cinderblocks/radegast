@@ -37,11 +37,18 @@ namespace Veles.Plugin.ScreenReader;
 /// </summary>
 internal sealed class RefractorScreenReaderBackend : IScreenReaderBackend, IDisposable
 {
+    // How often to recheck for a better backend while stuck on a fallback (e.g. OneCore).
+    // A CreateBest() landing on OneCore measured ~38ms in the field (issue #208), so this is
+    // cheap; it's opportunistic (piggybacks on whichever IsAvailable/Announce call happens to
+    // land after the interval), not a background timer.
+    private static readonly TimeSpan FallbackRecheckInterval = TimeSpan.FromSeconds(5);
+
     private readonly object _gate = new();
     private Prism? _prism;
     private Backend? _current;
     private string _name = "Refractor (unavailable)";
     private bool _isScreenReader;
+    private DateTime _lastResolvedAt = DateTime.MinValue;
 
     public string Name
     {
@@ -99,7 +106,16 @@ internal sealed class RefractorScreenReaderBackend : IScreenReaderBackend, IDisp
     // which IsAvailable/Announce both already treat as "nothing to do here".
     private void EnsureResolved()
     {
-        if (_current != null) return;
+        if (_current != null)
+        {
+            // A screen reader is never demoted just by the passage of time - only by Output
+            // failing (handled in Announce). But a fallback like OneCore never fails, so without
+            // this, Veles would stay on it forever once NVDA/JAWS happened to be down for one
+            // announcement - including narrating over NVDA in a second voice once NVDA comes
+            // back (confirmed in the field on issue #208).
+            if (_isScreenReader || DateTime.UtcNow - _lastResolvedAt < FallbackRecheckInterval) return;
+            ReleaseCurrent();
+        }
 
         try
         {
@@ -107,6 +123,7 @@ internal sealed class RefractorScreenReaderBackend : IScreenReaderBackend, IDisp
             Backend backend = _prism.CreateBest();
             _current = backend;
             _name = backend.Name;
+            _lastResolvedAt = DateTime.UtcNow;
             try
             {
                 _isScreenReader = backend.GetFeatures().HasFlag(BackendFeatures.IsScreenReader);
@@ -122,6 +139,7 @@ internal sealed class RefractorScreenReaderBackend : IScreenReaderBackend, IDisp
             _current = null;
             _name = "Refractor (unavailable)";
             _isScreenReader = false;
+            _lastResolvedAt = DateTime.UtcNow; // throttle repeated failed attempts too
         }
     }
 
