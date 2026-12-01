@@ -30,6 +30,7 @@ using CommunityToolkit.Mvvm.Input;
 using LibreMetaverse;
 using LibreMetaverse.StructuredData;
 using Radegast.Veles.Core;
+using RadegastSettingsEventArgs = Radegast.SettingsEventArgs;
 
 namespace Radegast.Veles.ViewModels;
 
@@ -165,8 +166,14 @@ public partial class NearbyViewModel : TabViewModelBase, IChatContext
 
     public string[] ChatTypes { get; } = ["Whisper", "Normal", "Shout"];
 
+    [ObservableProperty] private bool _showTimestamps;
+
     public NearbyViewModel(RadegastInstanceAvalonia instance) : base(instance)
     {
+        var chatTimestampsSetting = _instance.GlobalSettings["chat_timestamps"];
+        ShowTimestamps = chatTimestampsSetting.Type != OSDType.Unknown ? chatTimestampsSetting.AsBoolean() : true;
+        _instance.GlobalSettings.OnSettingChanged += Settings_OnSettingChanged;
+
         // Subscribe to events
         NetCom.ChatReceived += NetCom_ChatReceived;
         NetCom.ChatSent += NetCom_ChatSent;
@@ -206,6 +213,7 @@ public partial class NearbyViewModel : TabViewModelBase, IChatContext
 
         _instance.NotificationInChat -= Instance_NotificationInChat;
         _instance.LowMemoryModeChanged -= Instance_LowMemoryModeChanged;
+        _instance.GlobalSettings.OnSettingChanged -= Settings_OnSettingChanged;
 
         _healthTimer?.Stop();
         _healthTimer = null;
@@ -959,6 +967,12 @@ public partial class NearbyViewModel : TabViewModelBase, IChatContext
 
     /// <summary>Avatar-radar minimap visibility, hidden while Low Memory Mode is on.</summary>
     public bool IsMinimapVisible => !_instance.LowMemoryModeEnabled;
+
+    private void Settings_OnSettingChanged(object? sender, RadegastSettingsEventArgs e)
+    {
+        if (e.Key != "chat_timestamps") return;
+        Dispatcher.UIThread.Post(() => ShowTimestamps = e.Value?.AsBoolean() ?? true);
+    }
 
     private void Instance_LowMemoryModeChanged(object? sender, bool enabled)
     {

@@ -25,7 +25,9 @@ using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LibreMetaverse;
+using LibreMetaverse.StructuredData;
 using Radegast.Veles.Core;
+using RadegastSettingsEventArgs = Radegast.SettingsEventArgs;
 
 namespace Radegast.Veles.ViewModels;
 
@@ -48,6 +50,9 @@ public partial class IMViewModel : TabViewModelBase, IChatContext
 
     [ObservableProperty]
     private string _statusText = "No conversations";
+
+    [ObservableProperty]
+    private bool _showTimestamps;
 
     /// <inheritdoc/>
     public override string UnreadTabLabel => HasUnread ? "IMs, new messages" : "IMs";
@@ -83,6 +88,10 @@ public partial class IMViewModel : TabViewModelBase, IChatContext
 
     public IMViewModel(RadegastInstanceAvalonia instance) : base(instance)
     {
+        var imTimestampsSetting = _instance.GlobalSettings["im_timestamps"];
+        ShowTimestamps = imTimestampsSetting.Type != OSDType.Unknown ? imTimestampsSetting.AsBoolean() : true;
+        _instance.GlobalSettings.OnSettingChanged += Settings_OnSettingChanged;
+
         NetCom.InstantMessageReceived += NetCom_InstantMessageReceived;
         NetCom.InstantMessageSent += NetCom_InstantMessageSent;
         RegisterClientEvents(Client);
@@ -94,8 +103,16 @@ public partial class IMViewModel : TabViewModelBase, IChatContext
         }
     }
 
+    private void Settings_OnSettingChanged(object? sender, RadegastSettingsEventArgs e)
+    {
+        if (e.Key != "im_timestamps") return;
+        Dispatcher.UIThread.Post(() => ShowTimestamps = e.Value?.AsBoolean() ?? true);
+    }
+
     public override void Dispose()
     {
+        _instance.GlobalSettings.OnSettingChanged -= Settings_OnSettingChanged;
+
         NetCom.InstantMessageReceived -= NetCom_InstantMessageReceived;
         NetCom.InstantMessageSent -= NetCom_InstantMessageSent;
         if (_instance.Voice != null)

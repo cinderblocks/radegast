@@ -78,7 +78,8 @@
                                        AutomationProperties.Name="{Binding AutomationText}"
                                        Opacity="{Binding HistoryOpacity}"
                                        ContextRequested="OnChatLineContextRequested">
-                                <TextBlock Text="{Binding FormattedTime}" Opacity="0.6" Margin="0,0,4,0" />
+                                <TextBlock Text="{Binding FormattedTime}" Opacity="0.6" Margin="0,0,4,0"
+                                           IsVisible="{Binding $parent[UserControl].((vm:NearbyViewModel)DataContext).ShowTimestamps}" />
 
                                 <!-- Emote row: * Name action text * in italic, no separator link -->
                                 <Button Classes="chatName" Click="OnChatNameClick" ContextRequested="OnChatNameContextRequested" Tag="{Binding}"
