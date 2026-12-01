@@ -22,22 +22,22 @@ using Radegast.Veles.PluginApi;
 namespace Veles.Plugin.ScreenReader;
 
 [VelesPlugin("Screen Reader",
-    Description = "Reads incoming chat, IMs and notifications out through a screen reader (NVDA, Windows UI Automation, macOS VoiceOver).",
+    Description = "Reads incoming chat, IMs and notifications out through a screen reader or speech engine (NVDA, JAWS, SAPI, OneCore, UI Automation, VoiceOver and more, via prism).",
     Author = "Sjofn LLC",
-    Version = "1.0.0",
+    Version = "2.0.0",
     Url = "https://radegast.life/")]
 public sealed class ScreenReaderPlugin : IVelesPlugin
 {
     private const string PreferenceTabId = "screenreader.settings";
 
     private IPluginContext _ctx = null!;
-    private NativeScreenReaderBackend? _backend;
+    private RefractorScreenReaderBackend? _backend;
 
     public void Attach(IPluginContext context)
     {
         _ctx = context;
 
-        _backend = new NativeScreenReaderBackend(_ctx);
+        _backend = new RefractorScreenReaderBackend();
         _ctx.RegisterScreenReaderBackend(_backend);
 
         _ctx.AddPreferenceTab(new PluginPreferenceTab(
@@ -49,13 +49,19 @@ public sealed class ScreenReaderPlugin : IVelesPlugin
     public void Detach()
     {
         _ctx.RemovePreferenceTab(PreferenceTabId);
-
-        if (_backend != null)
-        {
-            _ctx.UnregisterScreenReaderBackend(_backend);
-            _backend = null;
-        }
+        ReleaseBackend();
     }
 
-    public void Dispose() { }
+    public void Dispose() => ReleaseBackend();
+
+    // Safe to call from both Detach and Dispose regardless of order - unregistering before
+    // disposing avoids a race with an in-flight Announce, and nulling the field makes a second
+    // call (from whichever of Detach/Dispose runs last) a no-op.
+    private void ReleaseBackend()
+    {
+        if (_backend == null) return;
+        _ctx.UnregisterScreenReaderBackend(_backend);
+        _backend.Dispose();
+        _backend = null;
+    }
 }

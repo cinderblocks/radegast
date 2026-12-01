@@ -32,13 +32,20 @@ namespace Veles.Plugin.ScreenReader;
 /// </summary>
 internal sealed class ScreenReaderSettingsControl : UserControl
 {
-    public ScreenReaderSettingsControl(IPluginContext ctx, IScreenReaderBackend backend)
+    public ScreenReaderSettingsControl(IPluginContext ctx, RefractorScreenReaderBackend backend)
     {
+        // Read IsAvailable first - it's what actually resolves the backend; Name/IsScreenReader
+        // only report whatever that resolution already settled on.
+        bool available = backend.IsAvailable;
+        string statusMessage = !available
+            ? "No speech or screen reader backend is available on this system."
+            : backend.IsScreenReader
+                ? $"{backend.Name} (screen reader): available"
+                : $"{backend.Name} (system speech, no screen reader detected): available";
+
         var statusText = new TextBlock
         {
-            Text = backend.IsAvailable
-                ? $"{backend.Name}: available"
-                : $"{backend.Name}: not available on this platform",
+            Text = statusMessage,
             Margin = new Avalonia.Thickness(0, 0, 0, 8),
         };
 
