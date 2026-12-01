@@ -60,9 +60,24 @@ public class NotificationViewModel : ObservableObject
     /// whole notification the moment it appears, instead of requiring the user to tab around
     /// hunting for each piece - the visible layout still shows them as separate lines.
     /// </summary>
-    public string AnnouncementText => string.IsNullOrEmpty(Subtitle)
-        ? $"{Title}. {Message}"
-        : $"{Title}. {Subtitle}. {Message}";
+    public string AnnouncementText => JoinForAnnouncement(JoinForAnnouncement(Title, Subtitle), Message);
+
+    /// <summary>
+    /// Joins two announcement fragments. Several notification kinds build a sentence across
+    /// fields - "{Name} is offering you friendship", "{Name} is calling you." - rather than two
+    /// standalone phrases, so a blind ". " separator read as "Quire Visitor. is offering you
+    /// friendship." A fragment starting lowercase is a continuation of the previous one and gets
+    /// joined with just a space; anything else is treated as its own sentence.
+    /// </summary>
+    private static string JoinForAnnouncement(string first, string second)
+    {
+        if (string.IsNullOrEmpty(second)) return first;
+        if (string.IsNullOrEmpty(first)) return second;
+
+        string trimmed = second.TrimStart();
+        string separator = trimmed.Length > 0 && char.IsLower(trimmed[0]) ? " " : ". ";
+        return $"{first}{separator}{second}";
+    }
 
     /// <summary>Action buttons. Empty for text-box mode.</summary>
     public IReadOnlyList<NotificationButtonViewModel> Buttons { get; }
