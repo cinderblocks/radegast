@@ -24,6 +24,16 @@
                      Margin="4,0"
                      ContextRequested="SessionListBox_ContextRequested">
                 <ListBox.Styles>
+                    <!--
+                      A bare StackPanel/Button nested in the item template never gets its own
+                      automation element in Avalonia - without a Name on the ListBoxItem itself,
+                      JAWS arrowing through this list read the window title instead of the
+                      conversation name (#232). Same root cause and fix as the Keyboard Shortcuts
+                      window (#230): give the real list-item container the Name.
+                    -->
+                    <Style Selector="ListBoxItem" x:DataType="vm:IMSession">
+                        <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleLabel}" />
+                    </Style>
                     <Style Selector="Button.sessionName">
                         <Setter Property="Background" Value="Transparent" />
                         <Setter Property="BorderThickness" Value="0" />
@@ -163,7 +173,8 @@
                                            AutomationProperties.Name="{Binding AutomationText}"
                                            Opacity="{Binding HistoryOpacity}"
                                            ContextRequested="OnIMLineContextRequested">
-                                    <TextBlock Text="{Binding FormattedTime}" Opacity="0.6" Margin="0,0,4,0" />
+                                    <TextBlock Text="{Binding FormattedTime}" Opacity="0.6" Margin="0,0,4,0"
+                                               IsVisible="{Binding $parent[UserControl].((vm:IMViewModel)DataContext).ShowTimestamps}" />
 
                                     <!-- Emote: * Name action text * in italic -->
                                     <Button Classes="imName" Click="OnIMNameClick" ContextRequested="OnIMNameContextRequested" Tag="{Binding}"
