@@ -34,10 +34,18 @@ RadegastVeles (Veles) requires the .NET 10 runtime and builds/runs on Windows, m
 ### macOS notes
 
 The macOS build of Veles is ad-hoc signed (no Apple Developer ID certificate, no notarization),
-since a signing certificate isn't currently available for this project. macOS will still show a
+since a signing certificate isn't currently available for this project. macOS will show a
 "cannot verify the developer" / "unidentified developer" warning on first launch. To run the app:
 right-click (or Control-click) the app in Finder and choose **Open**, then confirm in the dialog
-that appears. You only need to do this once per download.
+that appears. On some macOS versions Gatekeeper's quarantine flag blocks the app outright instead
+(it quits immediately, or prints "Permission denied" from a terminal); if that happens, clear the
+flag once per download:
+
+    xattr -dr com.apple.quarantine /Applications/RadegastVeles.app
+
+Alternatively, the `.tbz` archive on the same release runs without this step if you extract it
+with command-line `tar` rather than by double-clicking. See the
+[Veles User Guide](docs/VelesUserGuide.md#macos) for details.
 
 ### Documentation
 

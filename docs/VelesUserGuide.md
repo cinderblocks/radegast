@@ -8,26 +8,45 @@ For writing plugins, see the
 [Plugin Creator's Guide](PluginCreatorsGuide.md); for what the bundled
 plugins do, see the [Plugin Catalog](PluginCatalog.md).
 
+> **Veles is in beta.** Every Veles release so far is a prerelease
+> (version numbers like `3.0.0-beta.7`). Expect rough edges and missing
+> pieces, and please [report anything that breaks](#getting-help). If you
+> need a mature client on Windows today, Radegast (Legacy) is still
+> available.
+
 ---
 
 ## Installing
 
 Builds are published from [GitHub Releases](https://github.com/cinderblocks/Radegast/releases)
 (look for tags starting with `Veles/`), and from
-[radegast.life/downloads](https://radegast.life/downloads/). Official
-installers and archives are self-contained — they bundle the .NET runtime,
-so there's nothing else to install first.
+[radegast.life/downloads](https://radegast.life/downloads/). Because
+Veles is in beta, releases are marked as prereleases on GitHub.
+
+The macOS and Linux builds are self-contained: they bundle the .NET
+runtime, so there's nothing else to install first. The Windows builds are
+not; they need the
+[.NET 10 runtime](https://dotnet.microsoft.com/download/dotnet/10.0),
+which the Bundle installer below sets up for you.
 
 ### Windows
 
-Two install options, for x86, x64, and ARM64:
+Three install options, each for x86, x64, and ARM64. Pick the one that
+matches your Windows (Settings → System → About → System type):
 
+- **`RadegastVelesBundle_<arch>_<version>.exe`** — the Bundle
+  (recommended if you're not sure). It checks for the .NET 10 runtime,
+  downloads and installs it if it's missing, and then installs Veles.
 - **`RadegastVelesSetup_<arch>_<version>.msi`** — the standard installer
-  (recommended). Installs Veles under Program Files and registers it for
-  auto-update.
+  on its own. Installs Veles under Program Files and registers it for
+  auto-update, but does **not** install .NET 10, so install that first.
 - **`RadegastVeles_<arch>_<version>.tbz`** — a portable archive. Extract
   anywhere and run `RadegastVeles.exe` directly; no install step, no
-  registry changes.
+  registry changes. It also needs .NET 10 installed first.
+
+If you use the MSI or the portable archive, get the plain **.NET Runtime
+10** for your architecture (not the SDK). The separate Desktop Runtime
+isn't required.
 
 ### macOS
 
@@ -38,15 +57,19 @@ self-contained .NET build (the runtime libraries are compiled per
 architecture), so grabbing the wrong one will fail to launch.
 
 It's ad-hoc signed — there's no Apple Developer ID certificate for this
-project yet — so a browser download picks up Gatekeeper's quarantine flag,
-which blocks the app from launching at all (it'll just quit immediately, or
-print "Permission denied" if run from a terminal). To run it the first time:
+project yet — so macOS treats it as coming from an unidentified developer.
+To run it the first time:
 
 1. Open the DMG and drag Radegast Veles to Applications (or wherever you
    like).
-2. In Terminal, run: `xattr -dr com.apple.quarantine /Applications/RadegastVeles.app`
-   (adjust the path if you installed it elsewhere).
-3. Launch normally from Finder or `open`.
+2. In Finder, right-click (or Control-click) the app, choose **Open**, and
+   confirm in the dialog that appears.
+3. If the app instead quits immediately (or prints "Permission denied" when
+   run from a terminal), Gatekeeper's quarantine flag is blocking it
+   outright, which happens on some macOS versions. In Terminal, run:
+   `xattr -dr com.apple.quarantine /Applications/RadegastVeles.app`
+   (adjust the path if you installed it elsewhere), then launch normally
+   from Finder or `open`.
 
 You only need to do this once per download — subsequent launches work
 normally. If you'd rather avoid quarantine entirely, the `.tbz` archive
@@ -93,10 +116,15 @@ windows and panels:
 
 ### Preferences
 
-**Preferences** is organized into eight tabs: **General**, **Chat**,
-**Notifications**, **Voice**, **Audio**, **Graphics**, **Grids**, and
-**Advanced**. General covers chat logging, auto-reconnect, look-at privacy,
-and radar history; the rest are scoped to what their name suggests.
+**Preferences** is organized into nine tabs: **General**, **Chat**,
+**Accessibility**, **Notifications**, **Voice**, **Audio**, **Graphics**,
+**Grids**, and **Advanced**. General covers chat logging, auto-reconnect,
+look-at privacy, and radar history. Accessibility controls whether
+incoming nearby chat, personal IMs, group and conference IMs, and
+notifications are read out through your screen reader (this needs the
+[Screen Reader plugin](PluginCatalog.md#screen-reader)). The rest are
+scoped to what their name suggests. Plugins can add tabs of their own
+after these nine.
 
 ---
 
@@ -111,7 +139,7 @@ full rebuild.
 - The plugins folder lives next to the application itself:
   - **Windows**: next to `RadegastVeles.exe`
   - **macOS**: inside the app bundle, at
-    `Radegast Veles.app/Contents/MacOS/plugins`
+    `RadegastVeles.app/Contents/MacOS/plugins`
   - **Linux (Flatpak)**: next to the executable inside the sandbox
   - Use the Plugin Manager's **Open Folder** button rather than hunting
     for it manually, especially on macOS.
@@ -122,7 +150,8 @@ full rebuild.
 Veles ships with several plugins out of the box: client automation
 (AutoSit/PseudoHome/LSL Helper/rule engine), chat bridges to Discord and
 IRC, an email digest, a local-LLM chatbot, a content import/export
-toolkit, and a macro recorder — plus a demo plugin as a coding reference.
+toolkit, a macro recorder, and a screen reader bridge — plus a demo plugin
+as a coding reference.
 The chat bridges, email digest, and chatbot all relay chat/IM content to
 an external service once configured, so check each one's privacy note
 before enabling it. See the [Plugin Catalog](PluginCatalog.md) for the

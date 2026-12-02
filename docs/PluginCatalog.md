@@ -22,6 +22,7 @@ install, enable, and configure plugins.
 - [Ollama Chatbot](#ollama-chatbot) — AI chat replies via a local (or remote) LLM
 - [Import/Export](#importexport) — save objects, animations, sounds, textures, wearables to disk and back
 - [Macros](#macros) — record and replay named sequences of in-world actions
+- [Screen Reader](#screen-reader) — reads chat, IMs and notifications aloud through your screen reader
 
 ---
 
@@ -302,3 +303,27 @@ or exported as JSON files.
 > reference IMs, UUIDs, or targets you didn't intend to send.
 
 > No external service or credentials involved — everything stays local.
+
+---
+
+## Screen Reader
+
+*Source: `plugins/Veles.Plugin.ScreenReader/`*
+
+Reads incoming text out through your screen reader, or through your
+system's speech engine if no screen reader is running. It picks the best
+option it can find on your system: NVDA, JAWS, SAPI, OneCore or UI
+Automation on Windows, VoiceOver on macOS, and others where available.
+
+What gets read out is set in **Preferences → Accessibility**: turn on
+**Read incoming text out through my screen reader**, then choose any of
+nearby chat, personal IMs, group and conference IMs, and notifications.
+That tab also shows which backend is in use.
+
+The plugin adds its own **Preferences → Screen Reader** tab, which shows
+whether a screen reader or speech engine was found and has a **Send test
+announcement** button so you can check that speech is actually reaching
+you.
+
+> No external service or credentials involved — announcements go only to
+> the screen reader or speech engine on your own computer.
