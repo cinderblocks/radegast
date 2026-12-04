@@ -72,6 +72,10 @@ public sealed class PreviewSession : IDisposable
         imSession.Messages.Add(new ChatLine(DateTime.Now, "Quire Visitor",
             ": a sample instant message", ChatLineType.Normal, UUID.Random()));
         ViewModel.IM.Sessions.Add(imSession);
+        ViewModel.IM.SelectedSession = imSession;
+        // UpdateStatus() is private and only runs from the normal GetOrCreateSession path;
+        // added directly like this, StatusText would be stuck at its construction-time default.
+        ViewModel.IM.StatusText = "1 conversation";
     }
 
     public void Dispose() => Session.Dispose();

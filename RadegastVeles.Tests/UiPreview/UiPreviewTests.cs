@@ -73,7 +73,7 @@ public sealed class UiPreviewTests
     }
 
     [AvaloniaTest]
-    public void PreferencesWindow_ChatTab_Renders()
+    public void PreferencesWindow_Tabs_Render()
     {
         var preview = new PreviewSession();
         var mainWindow = new MainWindow(preview.Session);
@@ -84,11 +84,31 @@ public sealed class UiPreviewTests
         prefs.Show();
 
         var tabs = prefs.FindControl<TabControl>("PreferencesTabs");
-        if (tabs != null) tabs.SelectedIndex = 1; // Chat
-
-        Capture(prefs, "PreferencesWindow.png");
+        string[] names = ["General", "Chat", "Accessibility", "Notifications", "Voice", "Audio", "Graphics", "Grids", "Advanced"];
+        for (int i = 0; i < names.Length && tabs != null; i++)
+        {
+            tabs.SelectedIndex = i;
+            Capture(prefs, $"Preferences_{names[i]}.png");
+        }
 
         prefs.Close();
         mainWindow.Close();
+    }
+
+    [AvaloniaTest]
+    public void MainWindow_Tabs_Render()
+    {
+        var preview = new PreviewSession();
+        var window = new MainWindow(preview.Session);
+        window.Show();
+
+        string[] names = ["Nearby", "IM", "WorldMap", "Objects", "Inventory", "Friends", "Groups", "Region", "Appearance"];
+        for (int i = 0; i < names.Length; i++)
+        {
+            preview.ViewModel.SelectedTabIndex = i;
+            Capture(window, $"MainWindow_{names[i]}.png");
+        }
+
+        window.Close();
     }
 }
