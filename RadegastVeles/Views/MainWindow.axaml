@@ -12,6 +12,7 @@
         Title="{Binding Title}"
         Icon="/Assets/veles.ico"
         Width="1200" Height="768"
+        FontSize="{Binding ChatFontSize}"
         AutomationProperties.Name="Radegast Veles main window">
 
     <DockPanel>

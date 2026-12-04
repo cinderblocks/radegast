@@ -18,9 +18,12 @@
  */
 
 using System;
+using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using LibreMetaverse;
+using LibreMetaverse.StructuredData;
 using Radegast.Veles.Core;
+using RadegastSettingsEventArgs = Radegast.SettingsEventArgs;
 
 namespace Radegast.Veles.ViewModels;
 
@@ -118,6 +121,11 @@ public partial class MainViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     private int _selectedTabIndex;
 
+    /// <summary>Base font size for chat/IM text and anything else that doesn't set its own -
+    /// bound to MainWindow's root FontSize, which inherits down into every hosted tab.</summary>
+    [ObservableProperty]
+    private double _chatFontSize;
+
     public MainViewModel(
         RadegastInstanceAvalonia instance,
         NearbyViewModel chat,
@@ -135,6 +143,10 @@ public partial class MainViewModel : ObservableObject, IDisposable
         MarketplaceViewModel marketplace)
     {
         _instance = instance;
+
+        var chatFontSizeSetting = _instance.GlobalSettings["chat_font_size"];
+        ChatFontSize = chatFontSizeSetting.Type != OSDType.Unknown ? chatFontSizeSetting.AsReal() : 14;
+        _instance.GlobalSettings.OnSettingChanged += Settings_OnSettingChanged;
 
         Chat = chat;
         IM = im;
@@ -187,8 +199,16 @@ public partial class MainViewModel : ObservableObject, IDisposable
         _ = Voice.TryAutoConnectAsync();
     }
 
+    private void Settings_OnSettingChanged(object? sender, RadegastSettingsEventArgs e)
+    {
+        if (e.Key != "chat_font_size") return;
+        Dispatcher.UIThread.Post(() => ChatFontSize = e.Value?.AsReal() ?? 14);
+    }
+
     public void Dispose()
     {
+        _instance.GlobalSettings.OnSettingChanged -= Settings_OnSettingChanged;
+
         _instance.Client.Self.MoneyBalance -= Self_MoneyBalance;
         _instance.IMRequested -= Instance_IMRequested;
         _instance.GroupIMRequested -= Instance_GroupIMRequested;

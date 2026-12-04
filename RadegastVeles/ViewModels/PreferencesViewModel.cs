@@ -407,6 +407,11 @@ public partial class PreferencesViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     private bool _imTimestamps = true;
 
+    /// <summary>Base font size for chat/IM message text and anything else that doesn't set
+    /// its own - matches Avalonia's own FluentTheme default (14) until the user changes it.</summary>
+    [ObservableProperty]
+    private double _chatFontSize = 14;
+
     [ObservableProperty]
     private bool _resolveUris = true;
 
@@ -814,6 +819,8 @@ public partial class PreferencesViewModel : ObservableObject, IDisposable
         SendTypingNotifications = s["send_typing_notifications"].Type != OSDType.Unknown ? s["send_typing_notifications"].AsBoolean() : true;
         ChatTimestamps = s["chat_timestamps"].Type != OSDType.Unknown ? s["chat_timestamps"].AsBoolean() : true;
         ImTimestamps = s["im_timestamps"].Type != OSDType.Unknown ? s["im_timestamps"].AsBoolean() : true;
+        ChatFontSize = Math.Clamp(
+            s["chat_font_size"].Type != OSDType.Unknown ? s["chat_font_size"].AsReal() : 14, 9, 24);
         ResolveUris = s["resolve_uris"].Type != OSDType.Unknown ? s["resolve_uris"].AsBoolean() : true;
         ResolveUrisAsPlaintext = s["resolve_uris_as_plaintext"].Type != OSDType.Unknown ? s["resolve_uris_as_plaintext"].AsBoolean() : false;
         AvNameLink = s["av_name_link"].Type != OSDType.Unknown ? s["av_name_link"].AsBoolean() : false;
@@ -1006,6 +1013,7 @@ public partial class PreferencesViewModel : ObservableObject, IDisposable
         s["send_typing_notifications"] = OSD.FromBoolean(SendTypingNotifications);
         s["chat_timestamps"] = OSD.FromBoolean(ChatTimestamps);
         s["im_timestamps"] = OSD.FromBoolean(ImTimestamps);
+        s["chat_font_size"] = OSD.FromReal(ChatFontSize);
         s["resolve_uris"] = OSD.FromBoolean(ResolveUris);
         s["resolve_uris_as_plaintext"] = OSD.FromBoolean(ResolveUrisAsPlaintext);
         s["av_name_link"] = OSD.FromBoolean(AvNameLink);

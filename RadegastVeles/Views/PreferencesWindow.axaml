@@ -119,6 +119,25 @@
                                   IsChecked="{Binding AvNameLink}"
                                   AutomationProperties.Name="Make avatar names clickable links" />
 
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Chat &amp; message text size" />
+                            <TextBlock Text="Affects chat, IMs, and similar text. Buttons, icons and captions are unaffected."
+                                       Foreground="{DynamicResource VelesMutedForeground}" FontSize="11" TextWrapping="Wrap" />
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Slider Grid.Column="0" Minimum="9" Maximum="24"
+                                        Value="{Binding ChatFontSize}"
+                                        AutomationProperties.Name="Chat and message text size" />
+                                <TextBlock Grid.Column="1" Text="{Binding ChatFontSize, StringFormat={}{0:0}}"
+                                           VerticalAlignment="Center" Margin="8,0,0,0" Width="24" />
+                            </Grid>
+                            <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                                    BorderThickness="1" CornerRadius="4" Padding="8">
+                                <TextBlock Text="Preview: Quire Visitor: hello, this is sample chat text"
+                                           FontSize="{Binding ChatFontSize}" TextWrapping="Wrap"
+                                           AutomationProperties.Name="" />
+                            </Border>
+                        </StackPanel>
+
                         <Separator />
                         <TextBlock Text="Behaviour" FontWeight="SemiBold" FontSize="14" />
                         <CheckBox Content="Don't play typing animation while composing messages"
