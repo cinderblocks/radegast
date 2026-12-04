@@ -21,7 +21,7 @@
             <Button Content="Apply" Click="OnApplyClick" AutomationProperties.Name="Apply" />
             <Button Content="Cancel" Click="OnCancelClick" IsCancel="True" AutomationProperties.Name="Cancel" />
         </StackPanel>
-        <TabControl Margin="8,8,8,4" AutomationProperties.Name="Preferences tabs">
+        <TabControl x:Name="PreferencesTabs" Margin="8,8,8,4" AutomationProperties.Name="Preferences tabs">
 
             <!-- ═══════════════════════════════════════════════════ GENERAL -->
             <TabItem Header="General" AutomationProperties.Name="General preferences">

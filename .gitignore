@@ -18,3 +18,4 @@ ProductInstallFiles.wxs
 .DS_Store
 Install/VelesBundle/dotnet-runtime-*.exe
 .moltenvk/
+ui-preview-output/
