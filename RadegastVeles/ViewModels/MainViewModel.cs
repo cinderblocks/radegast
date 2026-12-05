@@ -132,6 +132,11 @@ public partial class MainViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     private string _uiTheme = ThemePreference.Dark;
 
+    /// <summary>"Normal" / "Compact" - see DensityPreference. Applying it is this property's
+    /// job, same as UiTheme.</summary>
+    [ObservableProperty]
+    private string _uiDensity = DensityPreference.Normal;
+
     public MainViewModel(
         RadegastInstanceAvalonia instance,
         NearbyViewModel chat,
@@ -156,6 +161,10 @@ public partial class MainViewModel : ObservableObject, IDisposable
         var uiThemeSetting = _instance.GlobalSettings["ui_theme"];
         UiTheme = uiThemeSetting.Type != OSDType.Unknown ? uiThemeSetting.AsString() : ThemePreference.Dark;
         Application.Current!.RequestedThemeVariant = ThemePreference.Resolve(UiTheme);
+
+        var uiDensitySetting = _instance.GlobalSettings["ui_density"];
+        UiDensity = uiDensitySetting.Type != OSDType.Unknown ? uiDensitySetting.AsString() : DensityPreference.Normal;
+        DensityPreference.Apply(Application.Current!, UiDensity);
 
         _instance.GlobalSettings.OnSettingChanged += Settings_OnSettingChanged;
 
@@ -222,6 +231,13 @@ public partial class MainViewModel : ObservableObject, IDisposable
                 {
                     UiTheme = e.Value?.AsString() ?? ThemePreference.Dark;
                     Application.Current!.RequestedThemeVariant = ThemePreference.Resolve(UiTheme);
+                });
+                break;
+            case "ui_density":
+                Dispatcher.UIThread.Post(() =>
+                {
+                    UiDensity = e.Value?.AsString() ?? DensityPreference.Normal;
+                    DensityPreference.Apply(Application.Current!, UiDensity);
                 });
                 break;
         }

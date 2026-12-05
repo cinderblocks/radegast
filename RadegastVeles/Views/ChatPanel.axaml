@@ -15,24 +15,24 @@
         <!-- Left: Chat area -->
         <DockPanel Grid.Column="0">
             <!-- Chat input -->
-            <Grid DockPanel.Dock="Bottom" ColumnDefinitions="Auto,*,Auto" Margin="4" AutomationProperties.Name="Chat input area">
+            <Grid DockPanel.Dock="Bottom" ColumnDefinitions="Auto,*,Auto" Margin="{DynamicResource RowInset4}" AutomationProperties.Name="Chat input area">
 
                 <ComboBox Grid.Column="0" ItemsSource="{Binding ChatTypes}" SelectedIndex="{Binding SelectedChatTypeIndex}" MinWidth="90" VerticalAlignment="Stretch" AutomationProperties.Name="Chat type selector" AutomationProperties.HelpText="Select Whisper, Normal, or Shout. Shift+Enter whispers, Ctrl+Enter shouts." />
-                <TextBox Grid.Column="1" x:Name="ChatInputBox" Text="{Binding ChatInput, Mode=TwoWay}" PlaceholderText="Type a message..." Margin="4,0" VerticalAlignment="Center" AutomationProperties.Name="Chat message input" AutomationProperties.HelpText="Type your message and press Enter to send" />
+                <TextBox Grid.Column="1" x:Name="ChatInputBox" Text="{Binding ChatInput, Mode=TwoWay}" PlaceholderText="Type a message..." Margin="{DynamicResource RowInset4}" VerticalAlignment="Center" AutomationProperties.Name="Chat message input" AutomationProperties.HelpText="Type your message and press Enter to send" />
                 <Button Grid.Column="2" Content="Send" Command="{Binding SendChatCommand}" MinWidth="60" VerticalAlignment="Stretch" AutomationProperties.Name="Send chat message" />
             </Grid>
 
             <!-- History indicator: appears when earlier messages exist above the current view -->
             <Grid DockPanel.Dock="Top"
                   IsVisible="{Binding HasPrecedingHistory}"
-                  Margin="4,4,4,0"
+                  Margin="{DynamicResource LogInset}"
                   AutomationProperties.Name="Chat history indicator">
                 <TextBlock IsVisible="{Binding !IsLoadingHistory}"
                            Text="▲  Earlier messages · scroll up to load more"
                            HorizontalAlignment="Center" FontSize="11" Opacity="0.6"
                            AutomationProperties.Name="Earlier messages available above" />
                 <StackPanel IsVisible="{Binding IsLoadingHistory}"
-                            Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6">
+                            Orientation="Horizontal" HorizontalAlignment="Center" Spacing="{DynamicResource SpacingS}">
                     <ProgressBar IsIndeterminate="True" Width="40" Height="3" VerticalAlignment="Center" />
                     <TextBlock Text="Loading earlier messages…"
                                FontSize="11" Opacity="0.6" VerticalAlignment="Center" />
@@ -40,7 +40,7 @@
             </Grid>
 
             <!-- Chat log -->
-            <ListBox x:Name="ChatLog" ItemsSource="{Binding ChatLines}" Margin="4,4,4,0" AutomationProperties.Name="Chat message history" AutomationProperties.LiveSetting="Polite" ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionMode="Multiple,Toggle">
+            <ListBox x:Name="ChatLog" ItemsSource="{Binding ChatLines}" Margin="{DynamicResource LogInset}" AutomationProperties.Name="Chat message history" AutomationProperties.LiveSetting="Polite" ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionMode="Multiple,Toggle">
                 <ListBox.Styles>
                     <Style Selector="Button.chatName">
                         <Setter Property="Background" Value="Transparent" />
@@ -63,14 +63,14 @@
                             <!-- Date-change separator -->
                             <Grid IsVisible="{Binding IsDateSeparator}"
                                   ColumnDefinitions="*,Auto,*"
-                                  Margin="4,6,4,4"
+                                  Margin="{DynamicResource DateSepMargin}"
                                   AutomationProperties.Name="{Binding DateLabel}">
                                 <Border Grid.Column="0" Height="1" VerticalAlignment="Center"
-                                        Background="Gray" Opacity="0.3" Margin="0,0,8,0" />
+                                        Background="Gray" Opacity="0.3" Margin="{DynamicResource GutterRight8}" />
                                 <TextBlock Grid.Column="1" Text="{Binding DateLabel}"
                                            FontSize="11" Opacity="0.5" VerticalAlignment="Center" />
                                 <Border Grid.Column="2" Height="1" VerticalAlignment="Center"
-                                        Background="Gray" Opacity="0.3" Margin="8,0,0,0" />
+                                        Background="Gray" Opacity="0.3" Margin="{DynamicResource GutterLeft8}" />
                             </Grid>
 
                             <!-- Normal message row -->
@@ -78,7 +78,7 @@
                                        AutomationProperties.Name="{Binding AutomationText}"
                                        Opacity="{Binding HistoryOpacity}"
                                        ContextRequested="OnChatLineContextRequested">
-                                <TextBlock Text="{Binding FormattedTime}" Opacity="0.6" Margin="0,0,4,0"
+                                <TextBlock Text="{Binding FormattedTime}" Opacity="0.6" Margin="{DynamicResource GutterRight4}"
                                            IsVisible="{Binding $parent[UserControl].((vm:NearbyViewModel)DataContext).ShowTimestamps}" />
 
                                 <!-- Emote row: * Name action text * in italic, no separator link -->
@@ -118,8 +118,8 @@
         <!-- Right panel -->
         <DockPanel Grid.Column="2">
             <!-- Minimap -->
-            <Border DockPanel.Dock="Top" Padding="4,4,4,0" IsVisible="{Binding IsMinimapVisible}" AutomationProperties.Name="Minimap area">
-                <StackPanel Spacing="2">
+            <Border DockPanel.Dock="Top" Padding="{DynamicResource LogInset}" IsVisible="{Binding IsMinimapVisible}" AutomationProperties.Name="Minimap area">
+                <StackPanel Spacing="{DynamicResource SpacingXXS}">
                     <TextBlock Text="Minimap" FontWeight="SemiBold" FontSize="11" />
                     <controls:MinimapControl x:Name="Minimap" Entries="{Binding MinimapEntries}" BackgroundImage="{Binding MinimapTile}"
                                              SelectedEntryId="{Binding SelectedMinimapEntryId}"
@@ -139,19 +139,19 @@
                         <Setter Property="Foreground" Value="White" />
                     </Style>
                 </Border.Styles>
-                <StackPanel Spacing="2">
+                <StackPanel Spacing="{DynamicResource SpacingXXS}">
                     <Grid ColumnDefinitions="32,2,32,2,32" RowDefinitions="28,2,28" HorizontalAlignment="Center">
-                        <Button x:Name="BtnForward"  Classes="movementBtn" Grid.Row="0" Grid.Column="2" Content="&#x25B2;" Width="32" Height="28" Padding="0" HorizontalContentAlignment="Center" AutomationProperties.Name="Move forward" />
-                        <Button x:Name="BtnLeft"     Classes="movementBtn" Grid.Row="2" Grid.Column="0" Content="&#x25C0;" Width="32" Height="28" Padding="0" HorizontalContentAlignment="Center" AutomationProperties.Name="Turn left" />
-                        <Button x:Name="BtnBackward" Classes="movementBtn" Grid.Row="2" Grid.Column="2" Content="&#x25BC;" Width="32" Height="28" Padding="0" HorizontalContentAlignment="Center" AutomationProperties.Name="Move backward" />
-                        <Button x:Name="BtnRight"    Classes="movementBtn" Grid.Row="2" Grid.Column="4" Content="&#x25B6;" Width="32" Height="28" Padding="0" HorizontalContentAlignment="Center" AutomationProperties.Name="Turn right" />
+                        <Button x:Name="BtnForward"  Classes="movementBtn" Grid.Row="0" Grid.Column="2" Content="&#x25B2;" Width="{DynamicResource IconButtonWidth}" Height="{DynamicResource IconButtonHeight}" Padding="0" HorizontalContentAlignment="Center" AutomationProperties.Name="Move forward" />
+                        <Button x:Name="BtnLeft"     Classes="movementBtn" Grid.Row="2" Grid.Column="0" Content="&#x25C0;" Width="{DynamicResource IconButtonWidth}" Height="{DynamicResource IconButtonHeight}" Padding="0" HorizontalContentAlignment="Center" AutomationProperties.Name="Turn left" />
+                        <Button x:Name="BtnBackward" Classes="movementBtn" Grid.Row="2" Grid.Column="2" Content="&#x25BC;" Width="{DynamicResource IconButtonWidth}" Height="{DynamicResource IconButtonHeight}" Padding="0" HorizontalContentAlignment="Center" AutomationProperties.Name="Move backward" />
+                        <Button x:Name="BtnRight"    Classes="movementBtn" Grid.Row="2" Grid.Column="4" Content="&#x25B6;" Width="{DynamicResource IconButtonWidth}" Height="{DynamicResource IconButtonHeight}" Padding="0" HorizontalContentAlignment="Center" AutomationProperties.Name="Turn right" />
                     </Grid>
                     <WrapPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                        <Button x:Name="BtnJump"   Classes="movementBtn" Content="Jump"  Margin="2,1" MinWidth="44" Padding="4,2" AutomationProperties.Name="Jump" />
-                        <Button x:Name="BtnCrouch" Classes="movementBtn" Content="Crouch" Margin="2,1" MinWidth="44" Padding="4,2" AutomationProperties.Name="Crouch" />
-                        <ToggleButton Content="Fly" IsChecked="{Binding IsFlying}"  Command="{Binding ToggleFlyCommand}"  Margin="2,1" MinWidth="44" Padding="4,2" AutomationProperties.Name="Toggle flying" />
-                        <ToggleButton Content="Run" IsChecked="{Binding IsRunning}" Command="{Binding ToggleRunCommand}" Margin="2,1" MinWidth="44" Padding="4,2" AutomationProperties.Name="Toggle running" />
-                        <ToggleButton Content="{Binding SitOnGroundLabel}" IsChecked="{Binding IsSittingOnGround}" Command="{Binding ToggleSitOnGroundCommand}" Margin="2,1" MinWidth="44" Padding="4,2" AutomationProperties.Name="Toggle sit on ground" />
+                        <Button x:Name="BtnJump"   Classes="movementBtn" Content="Jump"  Margin="{DynamicResource ButtonChipMargin}" MinWidth="44" Padding="{DynamicResource ControlPaddingTight}" AutomationProperties.Name="Jump" />
+                        <Button x:Name="BtnCrouch" Classes="movementBtn" Content="Crouch" Margin="{DynamicResource ButtonChipMargin}" MinWidth="44" Padding="{DynamicResource ControlPaddingTight}" AutomationProperties.Name="Crouch" />
+                        <ToggleButton Content="Fly" IsChecked="{Binding IsFlying}"  Command="{Binding ToggleFlyCommand}"  Margin="{DynamicResource ButtonChipMargin}" MinWidth="44" Padding="{DynamicResource ControlPaddingTight}" AutomationProperties.Name="Toggle flying" />
+                        <ToggleButton Content="Run" IsChecked="{Binding IsRunning}" Command="{Binding ToggleRunCommand}" Margin="{DynamicResource ButtonChipMargin}" MinWidth="44" Padding="{DynamicResource ControlPaddingTight}" AutomationProperties.Name="Toggle running" />
+                        <ToggleButton Content="{Binding SitOnGroundLabel}" IsChecked="{Binding IsSittingOnGround}" Command="{Binding ToggleSitOnGroundCommand}" Margin="{DynamicResource ButtonChipMargin}" MinWidth="44" Padding="{DynamicResource ControlPaddingTight}" AutomationProperties.Name="Toggle sit on ground" />
                     </WrapPanel>
                 </StackPanel>
             </Border>
@@ -166,11 +166,11 @@
                                AutomationProperties.Name="Sim status"
                                AutomationProperties.LiveSetting="Polite">
                         <!-- Health: ♥ + percentage, shown only when damage is enabled -->
-                        <StackPanel Orientation="Horizontal" Spacing="2"
+                        <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXXS}"
                                     IsVisible="{Binding IsDamageEnabled}"
                                     ToolTip.Tip="Avatar health"
                                     AutomationProperties.Name="{Binding HealthAccessibleText}"
-                                    Margin="0,0,6,0">
+                                    Margin="{DynamicResource GutterRight6}">
                             <TextBlock Text="♥" Foreground="#CC2222" FontSize="12" VerticalAlignment="Center" AutomationProperties.Name="" />
                             <TextBlock Text="{Binding Health, StringFormat='{}{0:0}%'}" FontSize="11"
                                        Foreground="#CC2222" VerticalAlignment="Center" AutomationProperties.Name="" />
@@ -181,48 +181,48 @@
                                    IsVisible="{Binding CanFly}"
                                    ToolTip.Tip="Flying allowed"
                                    AutomationProperties.Name="Flying allowed"
-                                   Margin="0,0,6,0" />
+                                   Margin="{DynamicResource GutterRight6}" />
                         <TextBlock Text="✈" FontSize="13" Foreground="#CC2222"
                                    IsVisible="{Binding !CanFly}"
                                    ToolTip.Tip="Flying not allowed"
                                    AutomationProperties.Name="Flying not allowed"
-                                   Margin="0,0,6,0" />
+                                   Margin="{DynamicResource GutterRight6}" />
 
                         <!-- Build -->
                         <TextBlock Text="⚒" FontSize="13" Foreground="#44BB44"
                                    IsVisible="{Binding CanBuild}"
                                    ToolTip.Tip="Building allowed"
                                    AutomationProperties.Name="Building allowed"
-                                   Margin="0,0,6,0" />
+                                   Margin="{DynamicResource GutterRight6}" />
                         <TextBlock Text="⚒" FontSize="13" Foreground="#CC2222"
                                    IsVisible="{Binding !CanBuild}"
                                    ToolTip.Tip="Building not allowed"
                                    AutomationProperties.Name="Building not allowed"
-                                   Margin="0,0,6,0" />
+                                   Margin="{DynamicResource GutterRight6}" />
 
                         <!-- Scripts -->
                         <TextBlock Text="⚙" FontSize="13" Foreground="#44BB44"
                                    IsVisible="{Binding ScriptsAllowed}"
                                    ToolTip.Tip="Scripts allowed"
                                    AutomationProperties.Name="Scripts allowed"
-                                   Margin="0,0,6,0" />
+                                   Margin="{DynamicResource GutterRight6}" />
                         <TextBlock Text="⚙" FontSize="13" Foreground="#CC2222"
                                    IsVisible="{Binding !ScriptsAllowed}"
                                    ToolTip.Tip="Scripts not allowed"
                                    AutomationProperties.Name="Scripts not allowed"
-                                   Margin="0,0,6,0" />
+                                   Margin="{DynamicResource GutterRight6}" />
 
                         <!-- Push -->
                         <TextBlock Text="↑" FontSize="13" Foreground="#44BB44"
                                    IsVisible="{Binding PushAllowed}"
                                    ToolTip.Tip="Avatar push allowed"
                                    AutomationProperties.Name="Avatar push allowed"
-                                   Margin="0,0,6,0" />
+                                   Margin="{DynamicResource GutterRight6}" />
                         <TextBlock Text="↑" FontSize="13" Foreground="#CC2222"
                                    IsVisible="{Binding !PushAllowed}"
                                    ToolTip.Tip="Avatar push restricted"
                                    AutomationProperties.Name="Avatar push restricted"
-                                   Margin="0,0,6,0" />
+                                   Margin="{DynamicResource GutterRight6}" />
 
                         <!-- Voice -->
                         <TextBlock Text="♪" FontSize="13" Foreground="#44BB44"
@@ -240,7 +240,7 @@
                             <Style Selector="Button.nearbyName">
                                 <Setter Property="Background" Value="Transparent" />
                                 <Setter Property="BorderThickness" Value="0" />
-                                <Setter Property="Padding" Value="2,1" />
+                                <Setter Property="Padding" Value="{DynamicResource ControlPaddingTiny}" />
                                 <Setter Property="Cursor" Value="Hand" />
                                 <Setter Property="MinWidth" Value="0" />
                                 <Setter Property="MinHeight" Value="0" />
@@ -269,32 +269,32 @@
                                             <TextBlock Text="{Binding VoiceIcon}"
                                                        IsVisible="{Binding ShowVoiceIcon}"
                                                        FontSize="11" VerticalAlignment="Center"
-                                                       Margin="3,0,0,0" ToolTip.Tip="In voice channel"
+                                                       Margin="{DynamicResource GutterLeft3}" ToolTip.Tip="In voice channel"
                                                        AutomationProperties.Name="" />
                                             <TextBlock Text="{Binding TypingIcon}"
                                                        IsVisible="{Binding ShowTypingIcon}"
                                                        FontSize="11" VerticalAlignment="Center"
-                                                       Margin="3,0,0,0" ToolTip.Tip="Typing"
+                                                       Margin="{DynamicResource GutterLeft3}" ToolTip.Tip="Typing"
                                                        AutomationProperties.Name="" />
                                             <TextBlock Text="{Binding AwayIcon}"
                                                        IsVisible="{Binding ShowAwayIcon}"
                                                        FontSize="11" VerticalAlignment="Center"
-                                                       Margin="3,0,0,0" ToolTip.Tip="Away"
+                                                       Margin="{DynamicResource GutterLeft3}" ToolTip.Tip="Away"
                                                        AutomationProperties.Name="" />
                                             <TextBlock Text="{Binding BusyIcon}"
                                                        IsVisible="{Binding ShowBusyIcon}"
                                                        FontSize="11" VerticalAlignment="Center"
-                                                       Margin="3,0,0,0" ToolTip.Tip="Busy / Do Not Disturb"
+                                                       Margin="{DynamicResource GutterLeft3}" ToolTip.Tip="Busy / Do Not Disturb"
                                                        AutomationProperties.Name="" />
                                             <TextBlock Text="{Binding FlyingIcon}"
                                                        IsVisible="{Binding ShowFlyingIcon}"
                                                        FontSize="11" VerticalAlignment="Center"
-                                                       Margin="3,0,0,0" ToolTip.Tip="Flying"
+                                                       Margin="{DynamicResource GutterLeft3}" ToolTip.Tip="Flying"
                                                        AutomationProperties.Name="" />
                                             <TextBlock Text="{Binding SittingIcon}"
                                                        IsVisible="{Binding ShowSittingIcon}"
                                                        FontSize="11" VerticalAlignment="Center"
-                                                       Margin="3,0,0,0" ToolTip.Tip="Sitting"
+                                                       Margin="{DynamicResource GutterLeft3}" ToolTip.Tip="Sitting"
                                                        AutomationProperties.Name="" />
                                         </WrapPanel>
                                     </DataTemplate>
@@ -307,8 +307,8 @@
                                         Content="Clear"
                                         Command="{Binding ClearRadarHistoryCommand}"
                                         HorizontalAlignment="Right"
-                                        Margin="0,4,0,0"
-                                        Padding="8,2"
+                                        Margin="{DynamicResource GutterTop4}"
+                                        Padding="{DynamicResource ControlPaddingDefault}"
                                         AutomationProperties.Name="Clear radar history" />
                                 <ListBox ItemsSource="{Binding RadarHistory}"
                                          ScrollViewer.HorizontalScrollBarVisibility="Disabled"
@@ -327,7 +327,7 @@
                                                                FontSize="11"
                                                                AutomationProperties.Name="" />
                                                 </Button>
-                                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" Margin="4,0,0,0"
+                                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterLeft4}"
                                                             VerticalAlignment="Center">
                                                     <TextBlock Text="{Binding ClosestDistanceText}"
                                                                FontSize="10"

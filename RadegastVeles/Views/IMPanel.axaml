@@ -14,14 +14,14 @@
     <Grid ColumnDefinitions="220,8,*">
         <!-- Left: Session list -->
         <DockPanel Grid.Column="0">
-            <TextBlock DockPanel.Dock="Top" Text="Conversations" FontWeight="SemiBold" Margin="4" />
-            <TextBlock DockPanel.Dock="Bottom" Text="{Binding StatusText}" Margin="4" FontSize="11" Opacity="0.7" AutomationProperties.Name="IM status" />
+            <TextBlock DockPanel.Dock="Top" Text="Conversations" FontWeight="SemiBold" Margin="{DynamicResource RowInset4}" />
+            <TextBlock DockPanel.Dock="Bottom" Text="{Binding StatusText}" Margin="{DynamicResource RowInset4}" FontSize="11" Opacity="0.7" AutomationProperties.Name="IM status" />
 
             <ListBox x:Name="SessionListBox"
                      ItemsSource="{Binding Sessions}"
                      SelectedItem="{Binding SelectedSession}"
                      AutomationProperties.Name="IM session list"
-                     Margin="4,0"
+                     Margin="{DynamicResource SideInset4}"
                      ContextRequested="SessionListBox_ContextRequested">
                 <ListBox.Styles>
                     <!--
@@ -53,10 +53,10 @@
                 </ListBox.Styles>
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:IMSession">
-                        <StackPanel Orientation="Horizontal" Spacing="4">
+                        <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
                             <!-- Unread dot: IsVisible binding + text "● " in DisplayText act as belt-and-suspenders -->
                             <TextBlock Text="●" Foreground="OrangeRed" FontSize="10"
-                                       VerticalAlignment="Top" Margin="0,2,0,0"
+                                       VerticalAlignment="Top" Margin="{DynamicResource RowMarginTight}"
                                        IsVisible="{Binding HasUnread}"
                                        AutomationProperties.Name="" />
                             <!-- Name + typing indicator stacked vertically -->
@@ -91,7 +91,7 @@
             <!-- Conversation area -->
             <DockPanel Grid.Column="0">
                 <!-- Header -->
-                <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto,Auto" Margin="4">
+                <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto,Auto" Margin="{DynamicResource RowInset4}">
                     <TextBlock Grid.Column="0"
                                Text="{Binding SelectedSession.Label, FallbackValue='Select a conversation'}"
                                FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center"
@@ -99,7 +99,7 @@
                     <Button Grid.Column="1"
                             Content="{Binding SelectedSession.VoiceButtonLabel, FallbackValue='🎙 Join Voice'}"
                             Command="{Binding ToggleSessionVoiceCommand}"
-                            Margin="0,0,4,0" MinWidth="110"
+                            Margin="{DynamicResource GutterRight4}" MinWidth="110"
                             IsVisible="{Binding SelectedSession.SupportsVoice, FallbackValue=False}"
                             AutomationProperties.Name="Toggle voice for this session" />
                     <Button Grid.Column="2" Content="Close" Command="{Binding CloseSessionCommand}"
@@ -107,7 +107,7 @@
                 </Grid>
 
                 <!-- Input area -->
-                <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto" Margin="4" AutomationProperties.Name="IM input area">
+                <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto" Margin="{DynamicResource RowInset4}" AutomationProperties.Name="IM input area">
                     <TextBox Grid.Column="0" x:Name="IMInputBox"
                              Text="{Binding MessageInput, Mode=TwoWay}"
                              PlaceholderText="Type a message..."
@@ -115,7 +115,7 @@
                              AutomationProperties.Name="IM message input"
                              AutomationProperties.HelpText="Type a message and press Enter to send" />
                     <Button Grid.Column="1" Content="Send" Command="{Binding SendMessageCommand}"
-                            Margin="4,0,0,0" MinWidth="60"
+                            Margin="{DynamicResource GutterLeft4}" MinWidth="60"
                             AutomationProperties.Name="Send IM" />
                 </Grid>
 
@@ -131,7 +131,7 @@
                 <!-- Message log with clickable sender names -->
                 <ListBox x:Name="IMLog"
                          ItemsSource="{Binding SelectedSession.Messages}"
-                         Margin="4,0"
+                         Margin="{DynamicResource SideInset4}"
                          AutomationProperties.Name="IM message history"
                          AutomationProperties.LiveSetting="Polite"
                          ScrollViewer.HorizontalScrollBarVisibility="Disabled"
@@ -158,14 +158,14 @@
                                 <!-- Date-change separator -->
                                 <Grid IsVisible="{Binding IsDateSeparator}"
                                       ColumnDefinitions="*,Auto,*"
-                                      Margin="4,6,4,4"
+                                      Margin="{DynamicResource DateSepMargin}"
                                       AutomationProperties.Name="{Binding DateLabel}">
                                     <Border Grid.Column="0" Height="1" VerticalAlignment="Center"
-                                            Background="Gray" Opacity="0.3" Margin="0,0,8,0" />
+                                            Background="Gray" Opacity="0.3" Margin="{DynamicResource GutterRight8}" />
                                     <TextBlock Grid.Column="1" Text="{Binding DateLabel}"
                                                FontSize="11" Opacity="0.5" VerticalAlignment="Center" />
                                     <Border Grid.Column="2" Height="1" VerticalAlignment="Center"
-                                            Background="Gray" Opacity="0.3" Margin="8,0,0,0" />
+                                            Background="Gray" Opacity="0.3" Margin="{DynamicResource GutterLeft8}" />
                                 </Grid>
 
                                 <!-- Normal message row -->
@@ -173,7 +173,7 @@
                                            AutomationProperties.Name="{Binding AutomationText}"
                                            Opacity="{Binding HistoryOpacity}"
                                            ContextRequested="OnIMLineContextRequested">
-                                    <TextBlock Text="{Binding FormattedTime}" Opacity="0.6" Margin="0,0,4,0"
+                                    <TextBlock Text="{Binding FormattedTime}" Opacity="0.6" Margin="{DynamicResource GutterRight4}"
                                                IsVisible="{Binding $parent[UserControl].((vm:IMViewModel)DataContext).ShowTimestamps}" />
 
                                     <!-- Emote: * Name action text * in italic -->
@@ -222,7 +222,7 @@
                         <Style Selector="Button.participantName">
                             <Setter Property="Background" Value="Transparent" />
                             <Setter Property="BorderThickness" Value="0" />
-                            <Setter Property="Padding" Value="2,1" />
+                            <Setter Property="Padding" Value="{DynamicResource ControlPaddingTiny}" />
                             <Setter Property="Cursor" Value="Hand" />
                             <Setter Property="MinWidth" Value="0" />
                             <Setter Property="MinHeight" Value="0" />

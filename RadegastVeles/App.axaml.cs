@@ -59,7 +59,15 @@ public class App : Application
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
+
+        // Unlike RequestedThemeVariant (which has App.axaml's hardcoded Dark as a fallback),
+        // density tokens are code-constructed with no XAML-level default - merge Normal
+        // unconditionally so every {DynamicResource} lookup resolves even before any settings
+        // file is read below (and on a brand-new install where none exists yet).
+        DensityPreference.Apply(this, DensityPreference.Normal);
+
         ApplyPersistedTheme();
+        ApplyPersistedDensity();
     }
 
     // Every account logs in with the same hardcoded app name (LoginViewModel.cs), so every
@@ -71,20 +79,39 @@ public class App : Application
     {
         try
         {
-            var userDir = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "RadegastVeles");
-            var settingsPath = Path.Combine(userDir, "settings.xml");
-            if (!File.Exists(settingsPath)) return;
-
-            var settings = new RadegastSettings(settingsPath);
-            var themeOsd = settings["ui_theme"];
-            if (themeOsd.Type != OSDType.Unknown && Current != null)
+            var themeOsd = ReadPersistedSetting("ui_theme");
+            if (themeOsd is { Type: not OSDType.Unknown } && Current != null)
                 Current.RequestedThemeVariant = ThemePreference.Resolve(themeOsd.AsString());
         }
         catch (Exception ex)
         {
             LibreMetaverse.Logger.Debug("Could not read the persisted theme preference at startup.", ex);
         }
+    }
+
+    private static void ApplyPersistedDensity()
+    {
+        try
+        {
+            var densityOsd = ReadPersistedSetting("ui_density");
+            if (densityOsd is { Type: not OSDType.Unknown } && Current != null)
+                DensityPreference.Apply(Current, densityOsd.AsString());
+        }
+        catch (Exception ex)
+        {
+            LibreMetaverse.Logger.Debug("Could not read the persisted density preference at startup.", ex);
+        }
+    }
+
+    private static OSD? ReadPersistedSetting(string key)
+    {
+        var userDir = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "RadegastVeles");
+        var settingsPath = Path.Combine(userDir, "settings.xml");
+        if (!File.Exists(settingsPath)) return null;
+
+        var settings = new RadegastSettings(settingsPath);
+        return settings[key];
     }
 
     public override void OnFrameworkInitializationCompleted()

@@ -19,12 +19,14 @@
 
 using System;
 using System.IO;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Media.Imaging;
 using Avalonia.Headless.NUnit;
 using Avalonia.Threading;
 using NUnit.Framework;
+using Radegast.Veles.Core;
 using Radegast.Veles.ViewModels;
 using Radegast.Veles.Views;
 
@@ -110,5 +112,45 @@ public sealed class UiPreviewTests
         }
 
         window.Close();
+    }
+
+    // Phase A of the density migration (ChatPanel, IMPanel, PreferencesWindow) - captures the same
+    // three views at Compact density so the token swap can be reviewed visually before it spreads
+    // to the rest of the UI. Resets back to Normal afterward so later tests in the same process
+    // (NUnit can run multiple [AvaloniaTest] methods in one process) aren't left in Compact.
+    [AvaloniaTest]
+    public void CompactDensity_Renders()
+    {
+        try
+        {
+            var preview = new PreviewSession();
+            var window = new MainWindow(preview.Session);
+
+            // MainViewModel's constructor already called DensityPreference.Apply with its own
+            // loaded setting (Normal, since the preview session has nothing saved for
+            // "ui_density") - applying Compact has to happen after that, or this gets overwritten.
+            DensityPreference.Apply(Application.Current!, DensityPreference.Compact);
+            window.Show();
+
+            preview.ViewModel.SelectedTabIndex = 0; // Nearby (ChatPanel)
+            Capture(window, "Compact_MainWindow_Nearby.png");
+            preview.ViewModel.SelectedTabIndex = 1; // IM (IMPanel)
+            Capture(window, "Compact_MainWindow_IM.png");
+
+            var prefsVm = new PreferencesViewModel(preview.Session.Instance, preview.ViewModel.Media, preview.ViewModel.Voice);
+            var prefs = new PreferencesWindow { DataContext = prefsVm };
+            prefs.Show();
+
+            var tabs = prefs.FindControl<TabControl>("PreferencesTabs");
+            if (tabs != null) tabs.SelectedIndex = 2; // Appearance
+            Capture(prefs, "Compact_Preferences_Appearance.png");
+
+            prefs.Close();
+            window.Close();
+        }
+        finally
+        {
+            DensityPreference.Apply(Application.Current!, DensityPreference.Normal);
+        }
     }
 }

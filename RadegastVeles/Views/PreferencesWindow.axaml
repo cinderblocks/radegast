@@ -16,7 +16,7 @@
         AutomationProperties.Name="Preferences window">
     <DockPanel>
         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right"
-                    Margin="8,4,8,8" Spacing="6">
+                    Margin="8,4,8,8" Spacing="{DynamicResource SpacingS}">
             <Button Content="OK" Click="OnOkClick" IsDefault="True" AutomationProperties.Name="OK" />
             <Button Content="Apply" Click="OnApplyClick" AutomationProperties.Name="Apply" />
             <Button Content="Cancel" Click="OnCancelClick" IsCancel="True" AutomationProperties.Name="Cancel" />
@@ -26,7 +26,7 @@
             <!-- ═══════════════════════════════════════════════════ GENERAL -->
             <TabItem Header="General" AutomationProperties.Name="General preferences">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <StackPanel Margin="8" Spacing="12">
+                    <StackPanel Margin="{DynamicResource PanelInset}" Spacing="{DynamicResource SpacingXL}">
 
                         <TextBlock Text="Chat Logging" FontWeight="SemiBold" FontSize="14" />
                         <CheckBox Content="Enable chat logging"
@@ -38,7 +38,7 @@
                                      PlaceholderText="Default (%APPDATA%\RadegastVeles)"
                                      IsEnabled="{Binding ChatLoggingEnabled}"
                                      AutomationProperties.Name="Chat log directory path" />
-                            <Button Grid.Column="1" Content="Browse&#x2026;" Margin="4,0,0,0"
+                            <Button Grid.Column="1" Content="Browse&#x2026;" Margin="{DynamicResource GutterLeft4}"
                                     Click="OnBrowseChatLogDirClick"
                                     IsEnabled="{Binding ChatLoggingEnabled}"
                                     AutomationProperties.Name="Browse for chat log directory" />
@@ -72,7 +72,7 @@
                                   IsChecked="{Binding RadarHistoryEnabled}"
                                   AutomationProperties.Name="Enable session radar history" />
                         <Grid ColumnDefinitions="Auto,*" IsEnabled="{Binding RadarHistoryEnabled}">
-                            <TextBlock Grid.Column="0" Text="Maximum entries:" VerticalAlignment="Center" Margin="0,0,8,0" />
+                            <TextBlock Grid.Column="0" Text="Maximum entries:" VerticalAlignment="Center" Margin="{DynamicResource GutterRight8}" />
                             <NumericUpDown Grid.Column="1"
                                           Value="{Binding RadarHistoryMaxEntries}"
                                           Minimum="50" Maximum="5000" Increment="50"
@@ -100,7 +100,7 @@
             <!-- ═══════════════════════════════════════════════════ CHAT -->
             <TabItem Header="Chat" AutomationProperties.Name="Chat preferences">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <StackPanel Margin="8" Spacing="12">
+                    <StackPanel Margin="{DynamicResource PanelInset}" Spacing="{DynamicResource SpacingXL}">
 
                         <TextBlock Text="Emotes &amp; Poses" FontWeight="SemiBold" FontSize="14" />
                         <CheckBox Content="Enable MU* style emotes  (:action sends as /me action)"
@@ -164,7 +164,7 @@
             <!-- ═══════════════════════════════════════════════════ APPEARANCE -->
             <TabItem Header="Appearance" AutomationProperties.Name="Appearance preferences">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <StackPanel Margin="8" Spacing="12">
+                    <StackPanel Margin="{DynamicResource PanelInset}" Spacing="{DynamicResource SpacingXL}">
 
                         <TextBlock Text="Theme" FontWeight="SemiBold" FontSize="14" />
                         <ComboBox ItemsSource="{Binding ThemeOptions}"
@@ -175,8 +175,17 @@
                                    Foreground="{DynamicResource VelesMutedForeground}" FontSize="11" />
 
                         <Separator />
+                        <TextBlock Text="Density" FontWeight="SemiBold" FontSize="14" />
+                        <ComboBox ItemsSource="{Binding DensityOptions}"
+                                  SelectedItem="{Binding UiDensity}"
+                                  HorizontalAlignment="Stretch"
+                                  AutomationProperties.Name="Density" />
+                        <TextBlock Text="Compact tightens spacing and control sizes throughout the app."
+                                   Foreground="{DynamicResource VelesMutedForeground}" FontSize="11" />
+
+                        <Separator />
                         <TextBlock Text="Text Size" FontWeight="SemiBold" FontSize="14" />
-                        <StackPanel Spacing="4">
+                        <StackPanel Spacing="{DynamicResource SpacingXS}">
                             <TextBlock Text="Chat &amp; message text size" />
                             <TextBlock Text="Affects chat, IMs, and similar text. Buttons, icons and captions are unaffected."
                                        Foreground="{DynamicResource VelesMutedForeground}" FontSize="11" TextWrapping="Wrap" />
@@ -185,10 +194,10 @@
                                         Value="{Binding ChatFontSize}"
                                         AutomationProperties.Name="Chat and message text size" />
                                 <TextBlock Grid.Column="1" Text="{Binding ChatFontSize, StringFormat={}{0:0}}"
-                                           VerticalAlignment="Center" Margin="8,0,0,0" Width="24" />
+                                           VerticalAlignment="Center" Margin="{DynamicResource GutterLeft8}" Width="24" />
                             </Grid>
                             <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
-                                    BorderThickness="1" CornerRadius="4" Padding="8">
+                                    BorderThickness="1" CornerRadius="4" Padding="{DynamicResource PanelInset}">
                                 <TextBlock Text="Preview: Quire Visitor: hello, this is sample chat text"
                                            FontSize="{Binding ChatFontSize}" TextWrapping="Wrap"
                                            AutomationProperties.Name="" />
@@ -202,7 +211,7 @@
             <!-- ═══════════════════════════════════════════════════ ACCESSIBILITY -->
             <TabItem Header="Accessibility" AutomationProperties.Name="Accessibility preferences">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <StackPanel Margin="8" Spacing="10">
+                    <StackPanel Margin="{DynamicResource PanelInset}" Spacing="{DynamicResource SpacingL}">
 
                         <TextBlock Text="Screen Reader" FontWeight="SemiBold" FontSize="14" />
                         <CheckBox Content="Read incoming text out through my screen reader"
@@ -226,7 +235,7 @@
                                   AutomationProperties.Name="Announce notifications" />
                         <TextBlock Text="{Binding ScreenReaderBackendStatus}"
                                    Foreground="{DynamicResource VelesMutedForeground}" FontStyle="Italic"
-                                   Margin="0,6,0,0" />
+                                   Margin="{DynamicResource GutterTop6}" />
 
                     </StackPanel>
                 </ScrollViewer>
@@ -235,9 +244,9 @@
             <!-- ═══════════════════════════════════════════════════ NOTIFICATIONS -->
             <TabItem Header="Notifications" AutomationProperties.Name="Notification preferences">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <DockPanel Margin="8">
+                    <DockPanel Margin="{DynamicResource PanelInset}">
                         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal"
-                                    Spacing="6" Margin="0,8,0,0">
+                                    Spacing="{DynamicResource SpacingS}" Margin="{DynamicResource GutterTop8}">
                             <Button Content="Refresh" Command="{Binding LoadNotificationPrefsCommand}"
                                     AutomationProperties.Name="Reload notification preferences" />
                             <Button Content="Save" Command="{Binding SaveNotificationPrefsCommand}"
@@ -246,7 +255,7 @@
                                        Foreground="{DynamicResource VelesMutedForeground}" FontStyle="Italic"
                                        IsVisible="{Binding NotificationPrefsStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
                         </StackPanel>
-                        <StackPanel DockPanel.Dock="Top" Spacing="10">
+                        <StackPanel DockPanel.Dock="Top" Spacing="{DynamicResource SpacingL}">
 
                             <TextBlock Text="Friends" FontWeight="SemiBold" FontSize="14" />
                             <CheckBox Content="Show online / offline notifications for friends"
@@ -301,7 +310,7 @@
                                     <DataTemplate x:DataType="vm:NotificationChannelEntry">
                                         <CheckBox Content="{Binding Name}"
                                                   IsChecked="{Binding IsEnabled, Mode=TwoWay}"
-                                                  Margin="0,2" />
+                                                  Margin="{DynamicResource ListItemMarginTight}" />
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
@@ -314,7 +323,7 @@
             <!-- ═══════════════════════════════════════════════════ VOICE -->
             <TabItem Header="Voice" AutomationProperties.Name="Voice preferences">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <StackPanel Margin="8" Spacing="12">
+                    <StackPanel Margin="{DynamicResource PanelInset}" Spacing="{DynamicResource SpacingXL}">
 
                         <CheckBox Content="Enable Voice Chat"
                                   IsChecked="{Binding VoiceEnabled}"
@@ -324,7 +333,7 @@
                                    FontSize="11" Foreground="{DynamicResource VelesMutedForeground}"
                                    IsVisible="{Binding !VoiceSystemAvailable}" />
 
-                        <StackPanel IsEnabled="{Binding VoiceSystemAvailable}" Spacing="12">
+                        <StackPanel IsEnabled="{Binding VoiceSystemAvailable}" Spacing="{DynamicResource SpacingXL}">
                             <Separator />
                             <TextBlock Text="Connection" FontWeight="SemiBold" FontSize="14" />
                             <CheckBox Content="Automatically connect to parcel voice on login / region change"
@@ -335,7 +344,7 @@
                                       AutomationProperties.Name="Enable push to talk" />
                             <Grid ColumnDefinitions="Auto,*" IsEnabled="{Binding VoicePushToTalkEnabled}"
                                   AutomationProperties.Name="PTT key row">
-                                <TextBlock Grid.Column="0" Text="PTT Hotkey" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <TextBlock Grid.Column="0" Text="PTT Hotkey" VerticalAlignment="Center" Margin="{DynamicResource GutterRight8}" />
                                 <ComboBox Grid.Column="1"
                                           ItemsSource="{Binding Voice.PttKeyOptions}"
                                           SelectedItem="{Binding Voice.PttKey}"
@@ -366,7 +375,7 @@
                                          Value="{Binding Voice.MicLevel}"
                                          Height="12" CornerRadius="3"
                                          AutomationProperties.Name="Microphone input level" />
-                            <StackPanel Orientation="Horizontal" Spacing="8">
+                            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingM}">
                                 <Button Content="Test Microphone"
                                         Command="{Binding Voice.ToggleMicTestCommand}"
                                         IsVisible="{Binding Voice.IsMicTestActive, Converter={x:Static BoolConverters.Not}}"
@@ -411,8 +420,8 @@
                             <TextBlock Text="TTS requires a connected voice session and a Piper voice model. Disabling this also unloads the model from memory, so bots that don't need voice pay no TTS memory cost regardless of Low Memory Mode."
                                        FontSize="11" Foreground="{DynamicResource VelesMutedForeground}" TextWrapping="Wrap" />
 
-                            <StackPanel IsEnabled="{Binding Voice.VoiceSynth.VoiceSynthEnabled}" Spacing="12">
-                                <TextBlock Text="Voice Model" FontWeight="SemiBold" FontSize="13" Margin="0,4,0,0" />
+                            <StackPanel IsEnabled="{Binding Voice.VoiceSynth.VoiceSynthEnabled}" Spacing="{DynamicResource SpacingXL}">
+                                <TextBlock Text="Voice Model" FontWeight="SemiBold" FontSize="13" Margin="{DynamicResource GutterTop4}" />
                                 <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource VelesMutedForeground}" FontSize="11"
                                            Text="Download a Piper ONNX voice model from https://github.com/rhasspy/piper and extract it to a folder. Point the path below to that folder." />
 
@@ -422,7 +431,7 @@
                                              Text="{Binding Voice.VoiceSynth.ModelDirectory}"
                                              PlaceholderText="Path to folder containing the .onnx model and tokens.txt"
                                              AutomationProperties.Name="TTS model directory" />
-                                    <Button Grid.Column="1" Content="Browse&#x2026;" Margin="4,0,0,0"
+                                    <Button Grid.Column="1" Content="Browse&#x2026;" Margin="{DynamicResource GutterLeft4}"
                                             Click="OnBrowseTtsModelDirClick"
                                             AutomationProperties.Name="Browse for TTS model directory" />
                                 </Grid>
@@ -431,7 +440,7 @@
                                            FontSize="11" Foreground="{DynamicResource VelesMutedForeground}" FontStyle="Italic"
                                            AutomationProperties.Name="TTS model status" />
 
-                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingM}">
                                     <Button Content="Download Voice Model&#x2026;"
                                             Click="OnDownloadVoiceModelClick"
                                             AutomationProperties.Name="Download Piper voice model" />
@@ -445,7 +454,7 @@
                                             AutomationProperties.Name="Unload TTS model" />
                                 </StackPanel>
 
-                                <TextBlock Text="Parameters" FontWeight="SemiBold" FontSize="13" Margin="0,4,0,0" />
+                                <TextBlock Text="Parameters" FontWeight="SemiBold" FontSize="13" Margin="{DynamicResource GutterTop4}" />
                                 <Grid ColumnDefinitions="140,*,40">
                                     <TextBlock Grid.Column="0" Text="Speed" VerticalAlignment="Center" />
                                     <Slider Grid.Column="1" Minimum="0.5" Maximum="2.0"
@@ -469,16 +478,16 @@
                                 <TextBlock Text="Speaker ID selects between voices in multi-speaker models. Use 0 for single-speaker models."
                                            FontSize="11" Foreground="{DynamicResource VelesMutedForeground}" TextWrapping="Wrap" />
 
-                                <TextBlock Text="Voice Output" FontWeight="SemiBold" FontSize="13" Margin="0,4,0,0" />
+                                <TextBlock Text="Voice Output" FontWeight="SemiBold" FontSize="13" Margin="{DynamicResource GutterTop4}" />
                                 <CheckBox Content="Speak what I type in nearby chat as voice"
                                           IsChecked="{Binding Voice.VoiceSynth.SpeakOutboundChat}"
                                           AutomationProperties.Name="Speak outbound nearby chat as voice" />
 
-                                <TextBlock Text="Test" FontWeight="SemiBold" FontSize="13" Margin="0,4,0,0" />
+                                <TextBlock Text="Test" FontWeight="SemiBold" FontSize="13" Margin="{DynamicResource GutterTop4}" />
                                 <TextBox Text="{Binding Voice.VoiceSynth.TestText}"
                                          PlaceholderText="Enter text to speak&#x2026;"
                                          AutomationProperties.Name="TTS test text" />
-                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingM}">
                                     <Button Content="Speak Test"
                                             Command="{Binding Voice.VoiceSynth.SpeakTestCommand}"
                                             IsEnabled="{Binding Voice.VoiceSynth.CanSpeak}"
@@ -496,7 +505,7 @@
             <!-- ═══════════════════════════════════════════════════ AUDIO -->
             <TabItem Header="Audio" AutomationProperties.Name="Audio preferences">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <StackPanel Margin="8" Spacing="12">
+                    <StackPanel Margin="{DynamicResource PanelInset}" Spacing="{DynamicResource SpacingXL}">
                         <TextBlock Text="Volumes" FontWeight="SemiBold" FontSize="14" />
                         <Grid ColumnDefinitions="120,*,40">
                             <TextBlock Grid.Column="0" Text="Master Volume" VerticalAlignment="Center" />
@@ -531,7 +540,7 @@
                         <TextBlock Text="Audio Profiles" FontWeight="SemiBold" FontSize="14" />
                         <Grid ColumnDefinitions="*,Auto">
                             <ComboBox Grid.Column="0" ItemsSource="{Binding AudioProfiles}" SelectedItem="{Binding SelectedProfile}" HorizontalAlignment="Stretch" AutomationProperties.Name="Audio profile selection" />
-                            <Button Grid.Column="1" Content="Load" Margin="4,0,0,0" Command="{Binding LoadProfileCommand}" AutomationProperties.Name="Load audio profile" />
+                            <Button Grid.Column="1" Content="Load" Margin="{DynamicResource GutterLeft4}" Command="{Binding LoadProfileCommand}" AutomationProperties.Name="Load audio profile" />
                         </Grid>
                     </StackPanel>
                 </ScrollViewer>
@@ -540,7 +549,7 @@
             <!-- ═══════════════════════════════════════════════════ GRAPHICS -->
             <TabItem Header="Graphics" AutomationProperties.Name="Graphics preferences">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <StackPanel Margin="8" Spacing="12">
+                    <StackPanel Margin="{DynamicResource PanelInset}" Spacing="{DynamicResource SpacingXL}">
                         <TextBlock Text="Rendering" FontWeight="SemiBold" FontSize="14" />
                         <CheckBox Content="Screen-Space Ambient Occlusion (SSAO)"
                                   IsChecked="{Binding SsaoEnabled}"
@@ -594,14 +603,14 @@
                         <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto">
                             <TextBlock Grid.Row="0" Grid.Column="0"
                                        Text="Draw Distance"
-                                       VerticalAlignment="Center" Margin="0,0,8,0" />
+                                       VerticalAlignment="Center" Margin="{DynamicResource GutterRight8}" />
                             <Slider Grid.Row="0" Grid.Column="1"
                                     Minimum="16" Maximum="512"
                                     TickFrequency="16" IsSnapToTickEnabled="True"
                                     Value="{Binding SceneViewerDrawDistance}"
                                     AutomationProperties.Name="Scene viewer draw distance" />
                             <TextBlock Grid.Row="0" Grid.Column="2"
-                                       VerticalAlignment="Center" Margin="8,0,0,0">
+                                       VerticalAlignment="Center" Margin="{DynamicResource GutterLeft8}">
                                 <TextBlock.Text>
                                     <MultiBinding StringFormat="{}{0:0} m">
                                         <Binding Path="SceneViewerDrawDistance" />
@@ -615,14 +624,14 @@
                         <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto">
                             <TextBlock Grid.Row="0" Grid.Column="0"
                                        Text="Avatar Rendering Complexity"
-                                       VerticalAlignment="Center" Margin="0,0,8,0" />
+                                       VerticalAlignment="Center" Margin="{DynamicResource GutterRight8}" />
                             <Slider Grid.Row="0" Grid.Column="1"
                                     Minimum="0" Maximum="500"
                                     TickFrequency="10" IsSnapToTickEnabled="True"
                                     Value="{Binding AvatarComplexityThreshold}"
                                     AutomationProperties.Name="Avatar rendering complexity threshold" />
                             <TextBlock Grid.Row="0" Grid.Column="2"
-                                       VerticalAlignment="Center" Margin="8,0,0,0"
+                                       VerticalAlignment="Center" Margin="{DynamicResource GutterLeft8}"
                                        Text="{Binding AvatarComplexityThreshold, Converter={x:Static conv:ComplexityThresholdConverter.Instance}}" />
                             <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
                                        TextWrapping="Wrap" Foreground="{DynamicResource VelesMutedForeground}" FontSize="11"
@@ -644,11 +653,11 @@
 
             <!-- ═══════════════════════════════════════════════════ GRIDS -->
             <TabItem Header="Grids" AutomationProperties.Name="Grid preferences">
-                <Grid RowDefinitions="*,Auto" Margin="8">
+                <Grid RowDefinitions="*,Auto" Margin="{DynamicResource PanelInset}">
                     <Grid Grid.Row="0" ColumnDefinitions="180,*">
-                        <DockPanel Grid.Column="0" Margin="0,0,8,0">
+                        <DockPanel Grid.Column="0" Margin="{DynamicResource GutterRight8}">
                             <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal"
-                                        Spacing="4" Margin="0,6,0,0">
+                                        Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterTop6}">
                                 <Button Content="Add" Command="{Binding AddNewGridCommand}"
                                         AutomationProperties.Name="Add grid" />
                                 <Button Content="Remove" Command="{Binding RemoveGridCommand}"
@@ -664,11 +673,11 @@
                                 </ListBox.ItemTemplate>
                             </ListBox>
                         </DockPanel>
-                        <StackPanel Grid.Column="1" Spacing="6">
+                        <StackPanel Grid.Column="1" Spacing="{DynamicResource SpacingS}">
                             <TextBlock Text="Select a grid or click Add."
                                        Foreground="{DynamicResource VelesMutedForeground}" FontStyle="Italic"
                                        IsVisible="{Binding !IsFormActive}" />
-                            <StackPanel Spacing="6" IsVisible="{Binding IsFormActive}">
+                            <StackPanel Spacing="{DynamicResource SpacingS}" IsVisible="{Binding IsFormActive}">
                                 <TextBlock Text="Grid ID" Foreground="{DynamicResource VelesMutedForeground}" />
                                 <TextBox Text="{Binding EditGridId}"
                                          IsReadOnly="{Binding !IsEditingNewGrid}"
@@ -688,14 +697,14 @@
                     </Grid>
                     <TextBlock Grid.Row="1"
                                Text="Built-in grids (agni, aditi) cannot be removed."
-                               FontSize="11" Foreground="{DynamicResource VelesMutedForeground}" Margin="0,6,0,0" />
+                               FontSize="11" Foreground="{DynamicResource VelesMutedForeground}" Margin="{DynamicResource GutterTop6}" />
                 </Grid>
             </TabItem>
 
             <!-- ═══════════════════════════════════════════════════ ADVANCED -->
             <TabItem Header="Advanced" AutomationProperties.Name="Advanced preferences">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <StackPanel Margin="8" Spacing="12">
+                    <StackPanel Margin="{DynamicResource PanelInset}" Spacing="{DynamicResource SpacingXL}">
 
                         <!-- ── Low Memory Mode ────────────────────────────── -->
                         <TextBlock Text="Low Memory Mode" FontWeight="SemiBold" FontSize="14" />
@@ -768,14 +777,14 @@
                         <TextBlock Text="Asset Cache" FontWeight="SemiBold" FontSize="14" />
                         <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource VelesMutedForeground}" FontSize="11"
                                    Text="Stores all downloaded assets (textures, sounds, animations, wearables) on disk. Shared with the texture disk cache directory by default." />
-                        <StackPanel IsEnabled="{Binding AssetCacheEnabled}" Spacing="8">
+                        <StackPanel IsEnabled="{Binding AssetCacheEnabled}" Spacing="{DynamicResource SpacingM}">
                             <TextBlock Text="Cache Directory" Foreground="{DynamicResource VelesMutedForeground}" />
                             <Grid ColumnDefinitions="*,Auto">
                                 <TextBox Grid.Column="0"
                                          Text="{Binding AssetCacheDir}"
                                          PlaceholderText="Default (%APPDATA%\RadegastVeles\cache)"
                                          AutomationProperties.Name="Asset cache directory path" />
-                                <Button Grid.Column="1" Content="Browse&#x2026;" Margin="4,0,0,0"
+                                <Button Grid.Column="1" Content="Browse&#x2026;" Margin="{DynamicResource GutterLeft4}"
                                         Click="OnBrowseAssetCacheDirClick"
                                         AutomationProperties.Name="Browse for asset cache directory" />
                             </Grid>
@@ -790,14 +799,14 @@
                         <CheckBox Content="Enable texture disk cache"
                                   IsChecked="{Binding TextureDiskCacheEnabled}"
                                   AutomationProperties.Name="Enable texture disk cache" />
-                        <StackPanel IsEnabled="{Binding TextureDiskCacheEnabled}" Spacing="8">
+                        <StackPanel IsEnabled="{Binding TextureDiskCacheEnabled}" Spacing="{DynamicResource SpacingM}">
                             <TextBlock Text="Cache Directory" Foreground="{DynamicResource VelesMutedForeground}" />
                             <Grid ColumnDefinitions="*,Auto">
                                 <TextBox Grid.Column="0"
                                          Text="{Binding TextureDiskCacheDir}"
                                          PlaceholderText="Default (%APPDATA%\RadegastVeles\texturecache)"
                                          AutomationProperties.Name="Texture disk cache directory path" />
-                                <Button Grid.Column="1" Content="Browse&#x2026;" Margin="4,0,0,0"
+                                <Button Grid.Column="1" Content="Browse&#x2026;" Margin="{DynamicResource GutterLeft4}"
                                         Click="OnBrowseTextureDiskCacheDirClick"
                                         AutomationProperties.Name="Browse for texture disk cache directory" />
                             </Grid>
@@ -860,12 +869,12 @@
                             <TextBlock Grid.Column="0" Text="{Binding TextureDiskCacheSizeText}" VerticalAlignment="Center" />
                             <Button Grid.Column="1" Content="Refresh"
                                     Command="{Binding RefreshCacheStatsCommand}"
-                                    Margin="6,0,0,0"
+                                    Margin="{DynamicResource GutterLeft6}"
                                     AutomationProperties.Name="Refresh cache statistics" />
                             <Button Grid.Column="2" Content="Clear Cache"
                                     Command="{Binding ClearTextureDiskCacheCommand}"
                                     IsEnabled="{Binding !IsClearingTextureDiskCache}"
-                                    Margin="6,0,0,0"
+                                    Margin="{DynamicResource GutterLeft6}"
                                     AutomationProperties.Name="Clear texture disk cache" />
                         </Grid>
                         <TextBlock Text="{Binding TextureDiskCacheStatusText}"
@@ -878,14 +887,14 @@
                         <TextBlock Text="Name Cache" FontWeight="SemiBold" FontSize="14" />
                         <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource VelesMutedForeground}" FontSize="11"
                                    Text="Avatar names are cached on disk so they can be resolved instantly across sessions without contacting the server." />
-                        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" Margin="0,4,0,0">
-                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Display name format" VerticalAlignment="Center" Margin="0,0,8,0" />
+                        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" Margin="{DynamicResource GutterTop4}">
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Display name format" VerticalAlignment="Center" Margin="{DynamicResource GutterRight8}" />
                             <ComboBox Grid.Row="0" Grid.Column="1"
                                       ItemsSource="{Binding NameDisplayModeItems}"
                                       SelectedIndex="{Binding NameCacheDisplayModeIndex}"
                                       AutomationProperties.Name="Display name format" />
                             <TextBlock Grid.Row="1" Grid.Column="0" Text="Display name max age" VerticalAlignment="Center" Margin="0,8,8,0" />
-                            <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Spacing="6" Margin="0,8,0,0">
+                            <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Spacing="{DynamicResource SpacingS}" Margin="{DynamicResource GutterTop8}">
                                 <Slider Minimum="1" Maximum="168"
                                         Value="{Binding NameCacheDisplayNameMaxAgeHours}"
                                         Width="180"
@@ -894,16 +903,16 @@
                                            VerticalAlignment="Center" Width="40" />
                             </StackPanel>
                         </Grid>
-                        <Grid ColumnDefinitions="*,Auto,Auto" VerticalAlignment="Center" Margin="0,4,0,0">
+                        <Grid ColumnDefinitions="*,Auto,Auto" VerticalAlignment="Center" Margin="{DynamicResource GutterTop4}">
                             <TextBlock Grid.Column="0" Text="{Binding NameCacheSizeText}" VerticalAlignment="Center" />
                             <Button Grid.Column="1" Content="Refresh"
                                     Command="{Binding RefreshNameCacheStatsCommand}"
-                                    Margin="6,0,0,0"
+                                    Margin="{DynamicResource GutterLeft6}"
                                     AutomationProperties.Name="Refresh name cache statistics" />
                             <Button Grid.Column="2" Content="Clear Cache"
                                     Command="{Binding ClearNameCacheCommand}"
                                     IsEnabled="{Binding !IsClearingNameCache}"
-                                    Margin="6,0,0,0"
+                                    Margin="{DynamicResource GutterLeft6}"
                                     AutomationProperties.Name="Clear name cache" />
                         </Grid>
                         <TextBlock Text="{Binding NameCacheStatusText}"

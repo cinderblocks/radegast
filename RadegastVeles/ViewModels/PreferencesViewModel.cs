@@ -419,6 +419,13 @@ public partial class PreferencesViewModel : ObservableObject, IDisposable
     public static IReadOnlyList<string> ThemeOptions { get; } =
         [ThemePreference.Dark, ThemePreference.Light, ThemePreference.System];
 
+    /// <summary>"Normal" / "Compact" - see Radegast.Veles.Core.DensityPreference.</summary>
+    [ObservableProperty]
+    private string _uiDensity = DensityPreference.Normal;
+
+    public static IReadOnlyList<string> DensityOptions { get; } =
+        [DensityPreference.Normal, DensityPreference.Compact];
+
     [ObservableProperty]
     private bool _resolveUris = true;
 
@@ -829,6 +836,7 @@ public partial class PreferencesViewModel : ObservableObject, IDisposable
         ChatFontSize = Math.Clamp(
             s["chat_font_size"].Type != OSDType.Unknown ? s["chat_font_size"].AsReal() : 14, 9, 24);
         UiTheme = s["ui_theme"].Type != OSDType.Unknown ? s["ui_theme"].AsString() : ThemePreference.Dark;
+        UiDensity = s["ui_density"].Type != OSDType.Unknown ? s["ui_density"].AsString() : DensityPreference.Normal;
         ResolveUris = s["resolve_uris"].Type != OSDType.Unknown ? s["resolve_uris"].AsBoolean() : true;
         ResolveUrisAsPlaintext = s["resolve_uris_as_plaintext"].Type != OSDType.Unknown ? s["resolve_uris_as_plaintext"].AsBoolean() : false;
         AvNameLink = s["av_name_link"].Type != OSDType.Unknown ? s["av_name_link"].AsBoolean() : false;
@@ -1023,6 +1031,7 @@ public partial class PreferencesViewModel : ObservableObject, IDisposable
         s["im_timestamps"] = OSD.FromBoolean(ImTimestamps);
         s["chat_font_size"] = OSD.FromReal(ChatFontSize);
         s["ui_theme"] = OSD.FromString(UiTheme);
+        s["ui_density"] = OSD.FromString(UiDensity);
         s["resolve_uris"] = OSD.FromBoolean(ResolveUris);
         s["resolve_uris_as_plaintext"] = OSD.FromBoolean(ResolveUrisAsPlaintext);
         s["av_name_link"] = OSD.FromBoolean(AvNameLink);
