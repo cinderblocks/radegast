@@ -18,6 +18,7 @@
  */
 
 using System;
+using Avalonia;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using LibreMetaverse;
@@ -126,6 +127,11 @@ public partial class MainViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     private double _chatFontSize;
 
+    /// <summary>"Dark" / "Light" / "System" - see ThemePreference. Applying it (not just storing
+    /// it) is this property's job, unlike ChatFontSize which is just read via binding.</summary>
+    [ObservableProperty]
+    private string _uiTheme = ThemePreference.Dark;
+
     public MainViewModel(
         RadegastInstanceAvalonia instance,
         NearbyViewModel chat,
@@ -146,6 +152,11 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
         var chatFontSizeSetting = _instance.GlobalSettings["chat_font_size"];
         ChatFontSize = chatFontSizeSetting.Type != OSDType.Unknown ? chatFontSizeSetting.AsReal() : 14;
+
+        var uiThemeSetting = _instance.GlobalSettings["ui_theme"];
+        UiTheme = uiThemeSetting.Type != OSDType.Unknown ? uiThemeSetting.AsString() : ThemePreference.Dark;
+        Application.Current!.RequestedThemeVariant = ThemePreference.Resolve(UiTheme);
+
         _instance.GlobalSettings.OnSettingChanged += Settings_OnSettingChanged;
 
         Chat = chat;
@@ -201,8 +212,19 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
     private void Settings_OnSettingChanged(object? sender, RadegastSettingsEventArgs e)
     {
-        if (e.Key != "chat_font_size") return;
-        Dispatcher.UIThread.Post(() => ChatFontSize = e.Value?.AsReal() ?? 14);
+        switch (e.Key)
+        {
+            case "chat_font_size":
+                Dispatcher.UIThread.Post(() => ChatFontSize = e.Value?.AsReal() ?? 14);
+                break;
+            case "ui_theme":
+                Dispatcher.UIThread.Post(() =>
+                {
+                    UiTheme = e.Value?.AsString() ?? ThemePreference.Dark;
+                    Application.Current!.RequestedThemeVariant = ThemePreference.Resolve(UiTheme);
+                });
+                break;
+        }
     }
 
     public void Dispose()

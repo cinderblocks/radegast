@@ -19,14 +19,17 @@
 
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using LibreMetaverse.StructuredData;
 using Radegast.Veles.Core;
 using Radegast.Veles.ViewModels;
 using Radegast.Veles.Views;
+using RadegastSettings = Radegast.Settings;
 
 namespace Radegast.Veles;
 
@@ -56,6 +59,32 @@ public class App : Application
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
+        ApplyPersistedTheme();
+    }
+
+    // Every account logs in with the same hardcoded app name (LoginViewModel.cs), so every
+    // RadegastInstanceAvalonia's GlobalSettings reads/writes the same settings.xml - reading it
+    // directly here, before any instance exists, means the very first window shown (LoginWindow)
+    // already reflects a theme saved in a previous run, not just windows opened after login.
+    // A brand-new install with nothing saved yet keeps App.axaml's hardcoded Dark fallback.
+    private static void ApplyPersistedTheme()
+    {
+        try
+        {
+            var userDir = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "RadegastVeles");
+            var settingsPath = Path.Combine(userDir, "settings.xml");
+            if (!File.Exists(settingsPath)) return;
+
+            var settings = new RadegastSettings(settingsPath);
+            var themeOsd = settings["ui_theme"];
+            if (themeOsd.Type != OSDType.Unknown && Current != null)
+                Current.RequestedThemeVariant = ThemePreference.Resolve(themeOsd.AsString());
+        }
+        catch (Exception ex)
+        {
+            LibreMetaverse.Logger.Debug("Could not read the persisted theme preference at startup.", ex);
+        }
     }
 
     public override void OnFrameworkInitializationCompleted()

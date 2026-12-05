@@ -119,25 +119,6 @@
                                   IsChecked="{Binding AvNameLink}"
                                   AutomationProperties.Name="Make avatar names clickable links" />
 
-                        <StackPanel Spacing="4">
-                            <TextBlock Text="Chat &amp; message text size" />
-                            <TextBlock Text="Affects chat, IMs, and similar text. Buttons, icons and captions are unaffected."
-                                       Foreground="{DynamicResource VelesMutedForeground}" FontSize="11" TextWrapping="Wrap" />
-                            <Grid ColumnDefinitions="*,Auto">
-                                <Slider Grid.Column="0" Minimum="9" Maximum="24"
-                                        Value="{Binding ChatFontSize}"
-                                        AutomationProperties.Name="Chat and message text size" />
-                                <TextBlock Grid.Column="1" Text="{Binding ChatFontSize, StringFormat={}{0:0}}"
-                                           VerticalAlignment="Center" Margin="8,0,0,0" Width="24" />
-                            </Grid>
-                            <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
-                                    BorderThickness="1" CornerRadius="4" Padding="8">
-                                <TextBlock Text="Preview: Quire Visitor: hello, this is sample chat text"
-                                           FontSize="{Binding ChatFontSize}" TextWrapping="Wrap"
-                                           AutomationProperties.Name="" />
-                            </Border>
-                        </StackPanel>
-
                         <Separator />
                         <TextBlock Text="Behaviour" FontWeight="SemiBold" FontSize="14" />
                         <CheckBox Content="Don't play typing animation while composing messages"
@@ -175,6 +156,44 @@
                                  AcceptsReturn="False"
                                  PlaceholderText="Auto-response message text"
                                  AutomationProperties.Name="Auto-response message text" />
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ═══════════════════════════════════════════════════ APPEARANCE -->
+            <TabItem Header="Appearance" AutomationProperties.Name="Appearance preferences">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="8" Spacing="12">
+
+                        <TextBlock Text="Theme" FontWeight="SemiBold" FontSize="14" />
+                        <ComboBox ItemsSource="{Binding ThemeOptions}"
+                                  SelectedItem="{Binding UiTheme}"
+                                  HorizontalAlignment="Stretch"
+                                  AutomationProperties.Name="Theme" />
+                        <TextBlock Text="&quot;System&quot; follows your OS's light/dark setting."
+                                   Foreground="{DynamicResource VelesMutedForeground}" FontSize="11" />
+
+                        <Separator />
+                        <TextBlock Text="Text Size" FontWeight="SemiBold" FontSize="14" />
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Chat &amp; message text size" />
+                            <TextBlock Text="Affects chat, IMs, and similar text. Buttons, icons and captions are unaffected."
+                                       Foreground="{DynamicResource VelesMutedForeground}" FontSize="11" TextWrapping="Wrap" />
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Slider Grid.Column="0" Minimum="9" Maximum="24"
+                                        Value="{Binding ChatFontSize}"
+                                        AutomationProperties.Name="Chat and message text size" />
+                                <TextBlock Grid.Column="1" Text="{Binding ChatFontSize, StringFormat={}{0:0}}"
+                                           VerticalAlignment="Center" Margin="8,0,0,0" Width="24" />
+                            </Grid>
+                            <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                                    BorderThickness="1" CornerRadius="4" Padding="8">
+                                <TextBlock Text="Preview: Quire Visitor: hello, this is sample chat text"
+                                           FontSize="{Binding ChatFontSize}" TextWrapping="Wrap"
+                                           AutomationProperties.Name="" />
+                            </Border>
+                        </StackPanel>
 
                     </StackPanel>
                 </ScrollViewer>

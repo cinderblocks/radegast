@@ -84,7 +84,7 @@ public sealed class UiPreviewTests
         prefs.Show();
 
         var tabs = prefs.FindControl<TabControl>("PreferencesTabs");
-        string[] names = ["General", "Chat", "Accessibility", "Notifications", "Voice", "Audio", "Graphics", "Grids", "Advanced"];
+        string[] names = ["General", "Chat", "Appearance", "Accessibility", "Notifications", "Voice", "Audio", "Graphics", "Grids", "Advanced"];
         for (int i = 0; i < names.Length && tabs != null; i++)
         {
             tabs.SelectedIndex = i;
