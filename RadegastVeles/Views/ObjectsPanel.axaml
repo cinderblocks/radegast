@@ -15,36 +15,36 @@
         <!-- Left: Object list -->
         <DockPanel Grid.Column="0">
             <!-- Search and filter bar -->
-            <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto,Auto,Auto" Margin="4" AutomationProperties.Name="Object search controls">
+            <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto,Auto,Auto" Margin="{DynamicResource RowInset4}" AutomationProperties.Name="Object search controls">
                 <TextBox Grid.Column="0" x:Name="TxtObjectSearch" Text="{Binding SearchText, Mode=TwoWay}" PlaceholderText="Search objects..." AutomationProperties.Name="Object search input" />
-                <Button Grid.Column="1" Content="Clear" Command="{Binding ClearSearchCommand}" Margin="4,0,0,0" AutomationProperties.Name="Clear search" />
-                <ComboBox Grid.Column="2" ItemsSource="{Binding FilterOptions}" SelectedIndex="{Binding FilterIndex}" Margin="4,0,0,0" MinWidth="90" AutomationProperties.Name="Object filter" />
-                <Button Grid.Column="3" Content="Refresh" Command="{Binding RefreshCommand}" Margin="4,0,0,0" AutomationProperties.Name="Refresh object list" />
+                <Button Grid.Column="1" Content="Clear" Command="{Binding ClearSearchCommand}" Margin="{DynamicResource GutterLeft4}" AutomationProperties.Name="Clear search" />
+                <ComboBox Grid.Column="2" ItemsSource="{Binding FilterOptions}" SelectedIndex="{Binding FilterIndex}" Margin="{DynamicResource GutterLeft4}" MinWidth="90" AutomationProperties.Name="Object filter" />
+                <Button Grid.Column="3" Content="Refresh" Command="{Binding RefreshCommand}" Margin="{DynamicResource GutterLeft4}" AutomationProperties.Name="Refresh object list" />
             </Grid>
 
             <!-- Radius and sort -->
-            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="4,0,4,4" Spacing="4">
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="4,0,4,4" Spacing="{DynamicResource SpacingXS}">
                 <TextBlock Text="Radius:" VerticalAlignment="Center" />
                 <NumericUpDown Value="{Binding SearchRadius}" Minimum="1" Maximum="512" Width="100" AutomationProperties.Name="Search radius in meters" />
                 <TextBlock Text="m" VerticalAlignment="Center" />
-                <TextBlock Text="Sort:" VerticalAlignment="Center" Margin="8,0,0,0" />
+                <TextBlock Text="Sort:" VerticalAlignment="Center" Margin="{DynamicResource GutterLeft8}" />
                 <ComboBox ItemsSource="{Binding SortOptions}" SelectedIndex="{Binding SortIndex}" MinWidth="110" AutomationProperties.Name="Sort order" />
             </StackPanel>
 
             <!-- Status bar with progress -->
-            <DockPanel DockPanel.Dock="Bottom" Margin="4,2">
+            <DockPanel DockPanel.Dock="Bottom" Margin="{DynamicResource ControlPaddingTight}">
                 <ProgressBar DockPanel.Dock="Right"
                              IsIndeterminate="True"
                              Width="80" Height="6"
                              IsVisible="{Binding IsLoadingProperties}"
-                             AutomationProperties.Name="Loading object properties" Margin="4,0,0,0" />
+                             AutomationProperties.Name="Loading object properties" Margin="{DynamicResource GutterLeft4}" />
                 <TextBlock Text="{Binding StatusText}" AutomationProperties.Name="Object status" VerticalAlignment="Center" />
             </DockPanel>
 
             <!-- Object list -->
             <ListBox x:Name="ObjectsList"
                      ItemsSource="{Binding Objects}" SelectedItem="{Binding SelectedObject}"
-                     AutomationProperties.Name="Nearby objects list" Margin="4,0"
+                     AutomationProperties.Name="Nearby objects list" Margin="{DynamicResource SideInset4}"
                      PointerPressed="ObjectsList_PointerPressed">
                 <ListBox.ContextMenu>
                     <ContextMenu x:DataType="vm:ObjectsViewModel">
@@ -106,24 +106,24 @@
                         IsVisible="{Binding SelectedObject, Converter={x:Static ObjectConverters.IsNotNull}}">
 
                 <!-- ── Actions ────────────────────────────────────── -->
-                <Expander Header="Actions" IsExpanded="True" Margin="0,0,0,4"
+                <Expander Header="Actions" IsExpanded="True" Margin="{DynamicResource GutterBottom4}"
                           HorizontalAlignment="Stretch">
-                    <WrapPanel Orientation="Horizontal" Margin="0,4,0,0">
-                        <Button Content="Touch"    Command="{Binding TouchObjectCommand}"   Margin="0,0,4,4" MinWidth="68" AutomationProperties.Name="Touch object" />
-                        <Button Content="{Binding SitButtonText}" Command="{Binding SitOnCommand}" Margin="0,0,4,4" MinWidth="68" AutomationProperties.Name="Sit on or stand up from object" />
-                        <Button Content="Walk To"  Command="{Binding WalkToCommand}"        Margin="0,0,4,4" MinWidth="68" AutomationProperties.Name="Walk to object" />
-                        <Button Content="Turn To"  Command="{Binding TurnToCommand}"        Margin="0,0,4,4" MinWidth="68" AutomationProperties.Name="Turn toward object" />
-                        <Button Content="{Binding PointButtonText}" Command="{Binding PointAtCommand}" Margin="0,0,4,4" MinWidth="68" AutomationProperties.Name="Point at object" />
-                        <Button Content="Contents" Command="{Binding ViewContentsCommand}" Margin="0,0,4,4" MinWidth="68" AutomationProperties.Name="View object contents" />
-                        <Button Content="View 3D"  Command="{Binding View3DCommand}"       Margin="0,0,4,4" MinWidth="68" AutomationProperties.Name="View object in 3D" />
-                        <Button Content="Take"     Command="{Binding TakeObjectCommand}"    Margin="0,0,4,4" MinWidth="68" AutomationProperties.Name="Take object into inventory" />
-                        <Button Content="Pay"      Command="{Binding PayObjectCommand}"     Margin="0,0,4,4" MinWidth="68" AutomationProperties.Name="Pay object" />
+                    <WrapPanel Orientation="Horizontal" Margin="{DynamicResource GutterTop4}">
+                        <Button Content="Touch"    Command="{Binding TouchObjectCommand}"   Margin="{DynamicResource GutterRightBottom4}" MinWidth="68" AutomationProperties.Name="Touch object" />
+                        <Button Content="{Binding SitButtonText}" Command="{Binding SitOnCommand}" Margin="{DynamicResource GutterRightBottom4}" MinWidth="68" AutomationProperties.Name="Sit on or stand up from object" />
+                        <Button Content="Walk To"  Command="{Binding WalkToCommand}"        Margin="{DynamicResource GutterRightBottom4}" MinWidth="68" AutomationProperties.Name="Walk to object" />
+                        <Button Content="Turn To"  Command="{Binding TurnToCommand}"        Margin="{DynamicResource GutterRightBottom4}" MinWidth="68" AutomationProperties.Name="Turn toward object" />
+                        <Button Content="{Binding PointButtonText}" Command="{Binding PointAtCommand}" Margin="{DynamicResource GutterRightBottom4}" MinWidth="68" AutomationProperties.Name="Point at object" />
+                        <Button Content="Contents" Command="{Binding ViewContentsCommand}" Margin="{DynamicResource GutterRightBottom4}" MinWidth="68" AutomationProperties.Name="View object contents" />
+                        <Button Content="View 3D"  Command="{Binding View3DCommand}"       Margin="{DynamicResource GutterRightBottom4}" MinWidth="68" AutomationProperties.Name="View object in 3D" />
+                        <Button Content="Take"     Command="{Binding TakeObjectCommand}"    Margin="{DynamicResource GutterRightBottom4}" MinWidth="68" AutomationProperties.Name="Take object into inventory" />
+                        <Button Content="Pay"      Command="{Binding PayObjectCommand}"     Margin="{DynamicResource GutterRightBottom4}" MinWidth="68" AutomationProperties.Name="Pay object" />
                         <Button Content="{Binding BuyButtonText}" Command="{Binding BuyObjectCommand}"
                                 IsVisible="{Binding IsForSale}"
-                                Margin="0,0,4,4" MinWidth="68" AutomationProperties.Name="{Binding BuyButtonText}" />
-                        <Button Content="{Binding MuteButtonText}" Command="{Binding MuteObjectCommand}" Margin="0,0,4,4" MinWidth="68" AutomationProperties.Name="{Binding MuteButtonText}" />
-                        <Button Content="Delete"  Command="{Binding DeleteObjectCommand}"   Margin="0,0,4,4" MinWidth="68" AutomationProperties.Name="Delete object" />
-                        <Button Content="Return"  Command="{Binding ReturnObjectCommand}"   Margin="0,0,4,4" MinWidth="68" AutomationProperties.Name="Return object to owner" />
+                                Margin="{DynamicResource GutterRightBottom4}" MinWidth="68" AutomationProperties.Name="{Binding BuyButtonText}" />
+                        <Button Content="{Binding MuteButtonText}" Command="{Binding MuteObjectCommand}" Margin="{DynamicResource GutterRightBottom4}" MinWidth="68" AutomationProperties.Name="{Binding MuteButtonText}" />
+                        <Button Content="Delete"  Command="{Binding DeleteObjectCommand}"   Margin="{DynamicResource GutterRightBottom4}" MinWidth="68" AutomationProperties.Name="Delete object" />
+                        <Button Content="Return"  Command="{Binding ReturnObjectCommand}"   Margin="{DynamicResource GutterRightBottom4}" MinWidth="68" AutomationProperties.Name="Return object to owner" />
                     </WrapPanel>
                 </Expander>
 
@@ -131,26 +131,26 @@
                         BorderThickness="0,1,0,0" Margin="0,4,0,10" />
 
                 <!-- ── Name & Description ─────────────────────────── -->
-                <TextBlock Text="Name" FontWeight="SemiBold" FontSize="12" Margin="0,0,0,2" />
+                <TextBlock Text="Name" FontWeight="SemiBold" FontSize="12" Margin="{DynamicResource GutterBottom2}" />
                 <TextBox Text="{Binding ObjectNameInput, Mode=TwoWay}"
                          IsReadOnly="{Binding !CanEditProperties}"
-                         TextWrapping="Wrap" Margin="0,0,0,6"
+                         TextWrapping="Wrap" Margin="{DynamicResource GutterBottom6}"
                          AutomationProperties.Name="Object name, editable when you own it" />
 
-                <TextBlock Text="Description" FontWeight="SemiBold" FontSize="12" Margin="0,0,0,2" />
+                <TextBlock Text="Description" FontWeight="SemiBold" FontSize="12" Margin="{DynamicResource GutterBottom2}" />
                 <TextBox Text="{Binding ObjectDescriptionInput, Mode=TwoWay}"
                          IsReadOnly="{Binding !CanEditProperties}"
-                         TextWrapping="Wrap" Margin="0,0,0,4"
+                         TextWrapping="Wrap" Margin="{DynamicResource GutterBottom4}"
                          AutomationProperties.Name="Object description, editable when you own it" />
 
                 <Button Content="Save Name / Description"
                         Command="{Binding SavePropertiesCommand}"
                         IsVisible="{Binding CanEditProperties}"
-                        Margin="0,0,0,8"
+                        Margin="{DynamicResource GutterBottom8}"
                         AutomationProperties.Name="Save object name and description" />
 
                 <!-- ── Info grid ──────────────────────────────────── -->
-                <Grid ColumnDefinitions="Auto,8,*" RowDefinitions="Auto,6,Auto,6,Auto,6,Auto" Margin="0,0,0,8">
+                <Grid ColumnDefinitions="Auto,8,*" RowDefinitions="Auto,6,Auto,6,Auto,6,Auto" Margin="{DynamicResource GutterBottom8}">
 
                     <TextBlock Grid.Row="0" Grid.Column="0" Text="Owner" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
                     <Panel Grid.Row="0" Grid.Column="2">
@@ -191,18 +191,18 @@
 
                 <!-- ── Permissions ────────────────────────────────── -->
                 <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
-                        BorderThickness="0,1,0,0" Margin="0,0,0,8" />
-                <TextBlock Text="Permissions" FontWeight="SemiBold" FontSize="13" Margin="0,0,0,4" />
-                <Grid ColumnDefinitions="Auto,8,*" RowDefinitions="Auto,4,Auto" Margin="0,0,0,8">
+                        BorderThickness="0,1,0,0" Margin="{DynamicResource GutterBottom8}" />
+                <TextBlock Text="Permissions" FontWeight="SemiBold" FontSize="13" Margin="{DynamicResource GutterBottom4}" />
+                <Grid ColumnDefinitions="Auto,8,*" RowDefinitions="Auto,4,Auto" Margin="{DynamicResource GutterBottom8}">
                     <TextBlock Grid.Row="0" Grid.Column="0" Text="Owner" FontSize="11" Foreground="{DynamicResource VelesMutedForeground}" VerticalAlignment="Center" />
-                    <StackPanel Grid.Row="0" Grid.Column="2" Orientation="Horizontal" Spacing="10">
+                    <StackPanel Grid.Row="0" Grid.Column="2" Orientation="Horizontal" Spacing="{DynamicResource SpacingL}">
                         <CheckBox IsChecked="{Binding OwnerCanModify}" IsEnabled="False" Content="Modify" AutomationProperties.Name="Owner can modify" />
                         <CheckBox IsChecked="{Binding OwnerCanCopy}"   IsEnabled="False" Content="Copy"   AutomationProperties.Name="Owner can copy" />
                         <CheckBox IsChecked="{Binding OwnerCanTransfer}" IsEnabled="False" Content="Resell" AutomationProperties.Name="Owner can transfer" />
                     </StackPanel>
 
                     <TextBlock Grid.Row="2" Grid.Column="0" Text="Next" FontSize="11" Foreground="{DynamicResource VelesMutedForeground}" VerticalAlignment="Center" />
-                    <StackPanel Grid.Row="2" Grid.Column="2" Orientation="Horizontal" Spacing="10">
+                    <StackPanel Grid.Row="2" Grid.Column="2" Orientation="Horizontal" Spacing="{DynamicResource SpacingL}">
                         <CheckBox IsChecked="{Binding NextOwnerModify, Mode=TwoWay}" IsEnabled="{Binding CanEditProperties}" Content="Modify" AutomationProperties.Name="Next owner can modify" />
                         <CheckBox IsChecked="{Binding NextOwnerCopy, Mode=TwoWay}"   IsEnabled="{Binding CanEditProperties}" Content="Copy"   AutomationProperties.Name="Next owner can copy" />
                         <CheckBox IsChecked="{Binding NextOwnerTransfer, Mode=TwoWay}" IsEnabled="{Binding CanEditProperties}" Content="Resell" AutomationProperties.Name="Next owner can transfer" />
@@ -211,10 +211,10 @@
 
                 <!-- ── Transform (only shown when you can edit) ───── -->
                 <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
-                        BorderThickness="0,1,0,0" Margin="0,0,0,8"
+                        BorderThickness="0,1,0,0" Margin="{DynamicResource GutterBottom8}"
                         IsVisible="{Binding CanEditProperties}" />
-                <StackPanel Spacing="4" IsVisible="{Binding CanEditProperties}">
-                    <TextBlock Text="Transform" FontWeight="SemiBold" FontSize="13" Margin="0,0,0,2" />
+                <StackPanel Spacing="{DynamicResource SpacingXS}" IsVisible="{Binding CanEditProperties}">
+                    <TextBlock Text="Transform" FontWeight="SemiBold" FontSize="13" Margin="{DynamicResource GutterBottom2}" />
 
                     <TextBlock Text="Position" FontSize="11" Foreground="{DynamicResource VelesMutedForeground}" />
                     <Grid ColumnDefinitions="14,4,*,8,14,4,*,8,14,4,*">
@@ -226,7 +226,7 @@
                         <NumericUpDown Grid.Column="10" Value="{Binding PosZ, Mode=TwoWay}" FormatString="0.000" Increment="0.1" AutomationProperties.Name="Position Z" />
                     </Grid>
 
-                    <TextBlock Text="Rotation °" FontSize="11" Foreground="{DynamicResource VelesMutedForeground}" Margin="0,4,0,0" />
+                    <TextBlock Text="Rotation °" FontSize="11" Foreground="{DynamicResource VelesMutedForeground}" Margin="{DynamicResource GutterTop4}" />
                     <Grid ColumnDefinitions="14,4,*,8,14,4,*,8,14,4,*">
                         <TextBlock Grid.Column="0"  Text="X" VerticalAlignment="Center" FontSize="11" />
                         <NumericUpDown Grid.Column="2"  Value="{Binding RotX, Mode=TwoWay}" FormatString="0.0" Increment="1" AutomationProperties.Name="Rotation X" />
@@ -236,7 +236,7 @@
                         <NumericUpDown Grid.Column="10" Value="{Binding RotZ, Mode=TwoWay}" FormatString="0.0" Increment="1" AutomationProperties.Name="Rotation Z" />
                     </Grid>
 
-                    <TextBlock Text="Scale" FontSize="11" Foreground="{DynamicResource VelesMutedForeground}" Margin="0,4,0,0" />
+                    <TextBlock Text="Scale" FontSize="11" Foreground="{DynamicResource VelesMutedForeground}" Margin="{DynamicResource GutterTop4}" />
                     <Grid ColumnDefinitions="14,4,*,8,14,4,*,8,14,4,*">
                         <TextBlock Grid.Column="0"  Text="X" VerticalAlignment="Center" FontSize="11" />
                         <NumericUpDown Grid.Column="2"  Value="{Binding ScaleX, Mode=TwoWay}" FormatString="0.000" Increment="0.01" Minimum="0.001" AutomationProperties.Name="Scale X" />
@@ -247,7 +247,7 @@
                     </Grid>
 
                     <Button Content="Save Transform" Command="{Binding SaveTransformCommand}"
-                            Margin="0,4,0,0"
+                            Margin="{DynamicResource GutterTop4}"
                             AutomationProperties.Name="Save object transform" />
                 </StackPanel>
 

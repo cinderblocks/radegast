@@ -14,7 +14,7 @@
                    AutomationProperties.Name="Mute list title" />
 
         <!-- Bottom: Mute by name input -->
-        <Border DockPanel.Dock="Bottom" Padding="8,4" BorderThickness="0,1,0,0">
+        <Border DockPanel.Dock="Bottom" Padding="{DynamicResource ControlPaddingWide}" BorderThickness="0,1,0,0">
             <Grid ColumnDefinitions="*,4,Auto,4,Auto,4,Auto" RowDefinitions="Auto">
                     <TextBox Grid.Column="0" Text="{Binding MuteByNameInput, Mode=TwoWay}"
                              PlaceholderText="Name to mute..."
@@ -29,7 +29,7 @@
         </Border>
 
         <!-- Unselect / Unmute bar -->
-        <Border DockPanel.Dock="Bottom" Padding="8,4">
+        <Border DockPanel.Dock="Bottom" Padding="{DynamicResource ControlPaddingWide}">
             <Button Content="Unmute Selected" Command="{Binding UnmuteCommand}"
                     IsEnabled="{Binding CanUnmute}"
                     AutomationProperties.Name="Unmute selected entry" />
@@ -37,7 +37,7 @@
 
         <!-- Mute list -->
         <ListBox ItemsSource="{Binding MuteEntries}" SelectedItem="{Binding SelectedEntry, Mode=TwoWay}"
-                 Margin="4" AutomationProperties.Name="Mute entries list">
+                 Margin="{DynamicResource RowInset4}" AutomationProperties.Name="Mute entries list">
             <ListBox.ItemTemplate>
                 <DataTemplate x:DataType="vm:MuteEntryItem">
                     <Grid ColumnDefinitions="80,*">

@@ -17,9 +17,9 @@
     <DockPanel LastChildFill="True">
 
         <!-- Bottom button bar -->
-        <Border DockPanel.Dock="Bottom" Padding="8" BorderThickness="0,1,0,0"
+        <Border DockPanel.Dock="Bottom" Padding="{DynamicResource PanelInset}" BorderThickness="0,1,0,0"
                 BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}">
-            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingM}" HorizontalAlignment="Right">
                 <Button x:Name="BrowseButton"
                         Content="Browse..."
                         MinWidth="90"
@@ -43,10 +43,10 @@
         </Border>
 
         <!-- Main content -->
-        <Grid ColumnDefinitions="220,*" Margin="8">
+        <Grid ColumnDefinitions="220,*" Margin="{DynamicResource PanelInset}">
 
             <!-- Left: preview -->
-            <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,8,0">
+            <StackPanel Grid.Column="0" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterRight8}">
                 <TextBlock Text="Preview" FontWeight="SemiBold" FontSize="12" Foreground="{DynamicResource VelesMutedForeground}"
                            AutomationProperties.Name="Image preview label" />
                 <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
@@ -72,7 +72,7 @@
             </StackPanel>
 
             <!-- Right: controls -->
-            <StackPanel Grid.Column="1" Spacing="10">
+            <StackPanel Grid.Column="1" Spacing="{DynamicResource SpacingL}">
 
                 <!-- Name -->
                 <TextBlock Text="Name:" FontSize="12" AutomationProperties.Name="Name label" />

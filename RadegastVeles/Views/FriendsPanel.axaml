@@ -14,11 +14,11 @@
              AutomationProperties.Name="Friends panel">
     <Grid ColumnDefinitions="*,8,280">
         <DockPanel Grid.Column="0">
-            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="4" Spacing="4">
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="{DynamicResource RowInset4}" Spacing="{DynamicResource SpacingXS}">
                 <Button Content="Refresh" Command="{Binding RefreshCommand}" AutomationProperties.Name="Refresh friends list" />
             </StackPanel>
-            <TextBlock DockPanel.Dock="Bottom" Text="{Binding StatusText}" Margin="4" AutomationProperties.Name="Friends status" />
-            <ListBox ItemsSource="{Binding Friends}" SelectedItem="{Binding SelectedFriend}" AutomationProperties.Name="Friends list" Margin="4,0">
+            <TextBlock DockPanel.Dock="Bottom" Text="{Binding StatusText}" Margin="{DynamicResource RowInset4}" AutomationProperties.Name="Friends status" />
+            <ListBox ItemsSource="{Binding Friends}" SelectedItem="{Binding SelectedFriend}" AutomationProperties.Name="Friends list" Margin="{DynamicResource SideInset4}">
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:FriendEntry">
                         <controls:AvatarNameButton
@@ -32,8 +32,8 @@
             </ListBox>
         </DockPanel>
         <GridSplitter Grid.Column="1" ResizeDirection="Columns" Background="Transparent" AutomationProperties.Name="Resize friends splitter" />
-        <ScrollViewer Grid.Column="2" Padding="4">
-            <StackPanel Spacing="8">
+        <ScrollViewer Grid.Column="2" Padding="{DynamicResource RowInset4}">
+            <StackPanel Spacing="{DynamicResource SpacingM}">
                 <TextBlock Text="Friend Details" FontWeight="SemiBold" FontSize="14" />
                 <TextBlock Text="{Binding SelectedFriend.Name, TargetNullValue='(no friend selected)', FallbackValue='(no friend selected)'}" FontSize="13" TextWrapping="Wrap" AutomationProperties.Name="Selected friend name" />
                 <TextBlock Text="{Binding SelectedFriend.IsOnline, StringFormat='Online: {0}', TargetNullValue='', FallbackValue=''}" AutomationProperties.Name="Friend online status" />
@@ -44,14 +44,14 @@
                 <CheckBox Content="Can modify my objects" IsChecked="{Binding CanModifyMyObjects}" AutomationProperties.Name="Friend can modify my objects" />
                 <Separator />
                 <TextBlock Text="Actions" FontWeight="SemiBold" />
-                <WrapPanel Orientation="Horizontal" Margin="0,4,0,0">
-                    <Button Content="Profile" Command="{Binding ShowProfileCommand}" Margin="0,0,4,4" AutomationProperties.Name="Show friend profile" />
-                    <Button Content="IM" Command="{Binding IMCommand}" Margin="0,0,4,4" AutomationProperties.Name="Send IM to friend" />
-                    <Button Content="Pay" Command="{Binding PayCommand}" Margin="0,0,4,4" AutomationProperties.Name="Pay friend" />
-                    <Button Content="Offer Teleport" Command="{Binding OfferTeleportCommand}" Margin="0,0,4,4" AutomationProperties.Name="Offer teleport to friend" />
-                    <Button Content="Teleport To" Command="{Binding TeleportToCommand}" Margin="0,0,4,4" AutomationProperties.Name="Teleport to friend" />
-                    <Button Content="Invite to Group…" Command="{Binding InviteToGroupCommand}" Margin="0,0,4,4" AutomationProperties.Name="Invite friend to group" />
-                    <Button Content="Remove" Command="{Binding RemoveFriendCommand}" Margin="0,0,4,4" AutomationProperties.Name="Remove friend" />
+                <WrapPanel Orientation="Horizontal" Margin="{DynamicResource GutterTop4}">
+                    <Button Content="Profile" Command="{Binding ShowProfileCommand}" Margin="{DynamicResource GutterRightBottom4}" AutomationProperties.Name="Show friend profile" />
+                    <Button Content="IM" Command="{Binding IMCommand}" Margin="{DynamicResource GutterRightBottom4}" AutomationProperties.Name="Send IM to friend" />
+                    <Button Content="Pay" Command="{Binding PayCommand}" Margin="{DynamicResource GutterRightBottom4}" AutomationProperties.Name="Pay friend" />
+                    <Button Content="Offer Teleport" Command="{Binding OfferTeleportCommand}" Margin="{DynamicResource GutterRightBottom4}" AutomationProperties.Name="Offer teleport to friend" />
+                    <Button Content="Teleport To" Command="{Binding TeleportToCommand}" Margin="{DynamicResource GutterRightBottom4}" AutomationProperties.Name="Teleport to friend" />
+                    <Button Content="Invite to Group…" Command="{Binding InviteToGroupCommand}" Margin="{DynamicResource GutterRightBottom4}" AutomationProperties.Name="Invite friend to group" />
+                    <Button Content="Remove" Command="{Binding RemoveFriendCommand}" Margin="{DynamicResource GutterRightBottom4}" AutomationProperties.Name="Remove friend" />
                 </WrapPanel>
             </StackPanel>
         </ScrollViewer>

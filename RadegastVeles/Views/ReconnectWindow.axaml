@@ -10,7 +10,7 @@
         AutomationProperties.Name="Reconnect dialog">
 
     <Border Padding="24">
-        <StackPanel Spacing="12">
+        <StackPanel Spacing="{DynamicResource SpacingXL}">
 
             <TextBlock Text="Connection Lost" FontSize="18" FontWeight="SemiBold"
                        HorizontalAlignment="Center" />
@@ -34,7 +34,7 @@
                          Height="4"
                          AutomationProperties.Name="Auto-reconnect countdown" />
 
-            <Grid ColumnDefinitions="*,8,*" Margin="0,8,0,0">
+            <Grid ColumnDefinitions="*,8,*" Margin="{DynamicResource GutterTop8}">
                 <Button Grid.Column="0" Content="Reconnect Now"
                         Command="{Binding ReconnectCommand}"
                         IsEnabled="{Binding !IsReconnecting}"

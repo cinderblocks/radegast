@@ -18,9 +18,9 @@
     <DockPanel>
 
         <!-- Bottom action bar -->
-        <Border DockPanel.Dock="Bottom" Padding="10,8" Background="#18FFFFFF">
+        <Border DockPanel.Dock="Bottom" Padding="{DynamicResource ControlPaddingLarge}" Background="#18FFFFFF">
             <DockPanel>
-                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="{DynamicResource SpacingM}">
                     <Button Content="Select" Command="{Binding SelectCommand}" MinWidth="80"
                             AutomationProperties.Name="Select avatar" />
                     <Button Content="Cancel" Command="{Binding CancelCommand}" MinWidth="80"
@@ -63,9 +63,9 @@
             </TabItem>
 
             <TabItem Header="Search">
-                <DockPanel Margin="8">
-                    <StackPanel DockPanel.Dock="Top" Spacing="6" Margin="0,0,0,8">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
+                <DockPanel Margin="{DynamicResource PanelInset}">
+                    <StackPanel DockPanel.Dock="Top" Spacing="{DynamicResource SpacingS}" Margin="{DynamicResource GutterBottom8}">
+                        <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingM}">
                             <TextBox x:Name="SearchBox"
                                      Text="{Binding SearchText}"
                                      PlaceholderText="Enter name (3+ characters)&#x2026;"

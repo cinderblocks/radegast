@@ -10,8 +10,8 @@
              x:DataType="vm:ItemPropertiesViewModel"
              AutomationProperties.Name="Item properties panel">
 
-    <ScrollViewer Padding="12">
-        <StackPanel Spacing="8">
+    <ScrollViewer Padding="{DynamicResource PanelInsetXL}">
+        <StackPanel Spacing="{DynamicResource SpacingM}">
 
             <!-- Name -->
             <TextBlock Text="Name" FontWeight="SemiBold" />
@@ -30,20 +30,20 @@
 
             <!-- Creator / Owner -->
             <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto,Auto,Auto">
-                <TextBlock Grid.Row="0" Grid.Column="0" Text="Type:" Margin="0,0,8,4" />
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Type:" Margin="{DynamicResource GutterRightBottom8}" />
                 <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding TypeName}" />
 
-                <TextBlock Grid.Row="1" Grid.Column="0" Text="Creator:" Margin="0,0,8,4" />
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Creator:" Margin="{DynamicResource GutterRightBottom8}" />
                 <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Creator}" />
                 <Button    Grid.Row="1" Grid.Column="2" Content="Profile…"
                            Command="{Binding OpenCreatorProfileCommand}"
-                           Padding="6,2" FontSize="11"
+                           Padding="{DynamicResource ControlPaddingSmall}" FontSize="11"
                            AutomationProperties.Name="Open creator profile" />
 
-                <TextBlock Grid.Row="2" Grid.Column="0" Text="Owner:" Margin="0,0,8,4" />
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Owner:" Margin="{DynamicResource GutterRightBottom8}" />
                 <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Owner}" />
 
-                <TextBlock Grid.Row="3" Grid.Column="0" Text="Acquired:" Margin="0,0,8,4" />
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="Acquired:" Margin="{DynamicResource GutterRightBottom8}" />
                 <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding Acquired}" />
             </Grid>
 
@@ -90,7 +90,7 @@
 
             <!-- UUIDs -->
             <Expander Header="UUIDs" IsExpanded="False">
-                <StackPanel Spacing="4" Margin="0,4,0,0">
+                <StackPanel Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterTop4}">
                     <TextBlock Text="Item UUID:" FontSize="11" />
                     <SelectableTextBlock Text="{Binding ItemUUID}" FontFamily="Monospace" FontSize="11" />
                     <TextBlock Text="Asset UUID:" FontSize="11" />
@@ -102,7 +102,7 @@
             <Button Content="Save Changes"
                     Command="{Binding SaveCommand}"
                     HorizontalAlignment="Right"
-                    Margin="0,8,0,0"
+                    Margin="{DynamicResource GutterTop8}"
                     AutomationProperties.Name="Save item properties" />
 
         </StackPanel>

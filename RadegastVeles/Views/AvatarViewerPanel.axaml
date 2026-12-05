@@ -15,22 +15,22 @@
     <DockPanel>
 
         <!-- Toolbar -->
-        <Border DockPanel.Dock="Top" BorderThickness="0,0,0,1" Padding="6,3">
+        <Border DockPanel.Dock="Top" BorderThickness="0,0,0,1" Padding="{DynamicResource ControlPaddingMedium}">
             <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
 
                 <TextBlock Text="{Binding AvatarName}"
                            FontWeight="SemiBold" VerticalAlignment="Center"
-                           Margin="0,0,12,0"
+                           Margin="{DynamicResource GutterRight12}"
                            AutomationProperties.Name="Avatar name" />
 
                 <Button Content="&#x27F3; Reset Camera"
                         Command="{Binding ResetCameraCommand}"
-                        Margin="0,0,8,0" MinWidth="110"
+                        Margin="{DynamicResource GutterRight8}" MinWidth="110"
                         ToolTip.Tip="Return camera to default orbit position"
                         AutomationProperties.Name="Reset camera" />
 
                 <!-- Orbit buttons: arrow cross -->
-                <Border BorderThickness="1,0,0,0" Padding="8,0,0,0" Margin="0,0,6,0"
+                <Border BorderThickness="1,0,0,0" Padding="8,0,0,0" Margin="{DynamicResource GutterRight6}"
                         VerticalAlignment="Center">
                     <Grid ColumnDefinitions="26,2,26,2,26" RowDefinitions="22,2,22"
                           VerticalAlignment="Center">
@@ -58,7 +58,7 @@
                 </Border>
 
                 <!-- Zoom buttons -->
-                <Border BorderThickness="1,0,0,0" Padding="8,0,0,0" Margin="0,0,8,0"
+                <Border BorderThickness="1,0,0,0" Padding="8,0,0,0" Margin="{DynamicResource GutterRight8}"
                         VerticalAlignment="Center">
                     <StackPanel Orientation="Vertical" Spacing="1" VerticalAlignment="Center">
                         <Button Content="+" Command="{Binding ZoomInCommand}"
@@ -77,13 +77,13 @@
                 <CheckBox Content="Wireframe"
                           IsChecked="{Binding Wireframe}"
                           VerticalAlignment="Center"
-                          Margin="0,0,6,0"
+                          Margin="{DynamicResource GutterRight6}"
                           AutomationProperties.Name="Toggle wireframe overlay" />
 
                 <!-- Pose mode selector -->
                 <Border BorderThickness="1,0,0,0" Padding="8,0,8,0"
                         VerticalAlignment="Center">
-                    <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" VerticalAlignment="Center">
                         <TextBlock Text="Pose:" VerticalAlignment="Center" />
                         <ComboBox SelectedIndex="{Binding PoseModeIndex}"
                                   MinWidth="130" VerticalAlignment="Center"
@@ -109,14 +109,14 @@
         </Border>
 
         <!-- Status bar -->
-        <Border DockPanel.Dock="Bottom" BorderThickness="0,1,0,0" Padding="6,2">
+        <Border DockPanel.Dock="Bottom" BorderThickness="0,1,0,0" Padding="{DynamicResource ControlPaddingSmall}">
             <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto">
                 <TextBlock Grid.Column="0"
                            Text="{Binding StatusText}"
                            VerticalAlignment="Center"
                            AutomationProperties.Name="Status" />
-                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4"
-                            Margin="8,0,0,0" VerticalAlignment="Center"
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}"
+                            Margin="{DynamicResource GutterLeft8}" VerticalAlignment="Center"
                             IsVisible="{Binding LocalComplexityText, Converter={x:Static sconv:StringConverters.IsNotNullOrEmpty}}"
                             ToolTip.Tip="This avatar's local Veles rendering cost — matches the Scene Viewer's name tag display">
                     <TextBlock Text="Cost:" FontSize="11" Opacity="0.5" VerticalAlignment="Center" />
@@ -125,8 +125,8 @@
                                Foreground="{Binding LocalComplexityColor, Converter={x:Static conv:ArgbToColorConverter.Instance}}"
                                AutomationProperties.Name="Local rendering cost" />
                 </StackPanel>
-                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4"
-                            Margin="8,0,0,0" VerticalAlignment="Center"
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}"
+                            Margin="{DynamicResource GutterLeft8}" VerticalAlignment="Center"
                             IsVisible="{Binding ReportedComplexityText, Converter={x:Static sconv:StringConverters.IsNotNullOrEmpty}}"
                             ToolTip.Tip="Your complexity as reported back by nearby viewers — matches the Appearance panel's reading">
                     <TextBlock Text="Reported:" FontSize="11" Opacity="0.5" VerticalAlignment="Center" />
@@ -151,7 +151,7 @@
         <!-- Error overlay -->
         <Border DockPanel.Dock="Top"
                 IsVisible="{Binding HasError}"
-                Background="#CC0000" Padding="8,4" Margin="0,0,0,2">
+                Background="#CC0000" Padding="{DynamicResource ControlPaddingWide}" Margin="{DynamicResource GutterBottom2}">
             <TextBlock Text="{Binding ErrorText}"
                        Foreground="White" TextWrapping="Wrap"
                        AutomationProperties.Name="Error message" />

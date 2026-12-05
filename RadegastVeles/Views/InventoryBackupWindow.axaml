@@ -14,17 +14,17 @@
         MinWidth="480" MinHeight="320"
         WindowStartupLocation="CenterOwner"
         AutomationProperties.Name="Inventory backup window">
-    <DockPanel Margin="10">
+    <DockPanel Margin="{DynamicResource PanelInsetL}">
 
         <!-- Bottom bar -->
-        <StackPanel DockPanel.Dock="Bottom" Spacing="6" Margin="0,8,0,0">
+        <StackPanel DockPanel.Dock="Bottom" Spacing="{DynamicResource SpacingS}" Margin="{DynamicResource GutterTop8}">
             <ProgressBar IsIndeterminate="{Binding IsRunning}"
                          Height="12" CornerRadius="3"
                          IsVisible="{Binding IsRunning}"
                          AutomationProperties.Name="Backup progress" />
             <TextBlock Text="{Binding StatusText}" FontSize="11" Foreground="{DynamicResource VelesMutedForeground}"
                        TextWrapping="Wrap" AutomationProperties.Name="Status text" />
-            <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right">
+            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingS}" HorizontalAlignment="Right">
                 <Button Content="Cancel"
                         Command="{Binding CancelBackupCommand}"
                         IsVisible="{Binding IsRunning}"
@@ -36,9 +36,9 @@
         </StackPanel>
 
         <!-- Top bar: destination + what to save -->
-        <StackPanel DockPanel.Dock="Top" Spacing="8" Margin="0,0,0,8">
+        <StackPanel DockPanel.Dock="Top" Spacing="{DynamicResource SpacingM}" Margin="{DynamicResource GutterBottom8}">
             <Grid ColumnDefinitions="*,Auto">
-                <TextBox Grid.Column="0" Text="{Binding DestinationFolder}" IsReadOnly="True" Margin="0,0,6,0"
+                <TextBox Grid.Column="0" Text="{Binding DestinationFolder}" IsReadOnly="True" Margin="{DynamicResource GutterRight6}"
                          PlaceholderText="No destination folder selected"
                          AutomationProperties.Name="Destination folder" />
                 <Button Grid.Column="1" Content="Select Folder &amp; Start"
@@ -46,7 +46,7 @@
                         IsEnabled="{Binding IsRunning, Converter={x:Static BoolConverters.Not}}"
                         AutomationProperties.Name="Select destination folder and start backup" />
             </Grid>
-            <StackPanel Orientation="Horizontal" Spacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXL}">
                 <CheckBox Content="Notecards" IsChecked="{Binding BackupNotecards}"
                           AutomationProperties.Name="Back up notecards" />
                 <CheckBox Content="Scripts" IsChecked="{Binding BackupScripts}"

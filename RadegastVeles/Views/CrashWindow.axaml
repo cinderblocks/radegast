@@ -16,9 +16,9 @@
     <DockPanel Margin="16">
 
         <!-- Header -->
-        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="12" Margin="0,0,0,12">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="{DynamicResource SpacingXL}" Margin="{DynamicResource GutterBottom12}">
             <TextBlock Text="&#x1F4A5;" FontSize="32" VerticalAlignment="Center" />
-            <StackPanel VerticalAlignment="Center" Spacing="2">
+            <StackPanel VerticalAlignment="Center" Spacing="{DynamicResource SpacingXXS}">
                 <TextBlock Text="An unhandled error occurred" FontSize="16" FontWeight="SemiBold" />
                 <TextBlock Text="Radegast Veles has encountered an unexpected error and must close."
                            Opacity="0.75" FontSize="12" TextWrapping="Wrap" />
@@ -26,8 +26,8 @@
         </StackPanel>
 
         <!-- Bottom buttons -->
-        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8"
-                    HorizontalAlignment="Right" Margin="0,12,0,0">
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="{DynamicResource SpacingM}"
+                    HorizontalAlignment="Right" Margin="{DynamicResource GutterTop12}">
             <Button x:Name="BtnCopy" Content="&#x1F4CB; Copy to Clipboard"
                     MinWidth="140"
                     AutomationProperties.Name="Copy error to clipboard" />
@@ -37,13 +37,13 @@
         </StackPanel>
 
         <!-- Exception display -->
-        <Border BorderThickness="1" CornerRadius="4" Padding="2" Margin="0,0,0,0">
+        <Border BorderThickness="1" CornerRadius="4" Padding="{DynamicResource RowInset2}" Margin="0,0,0,0">
             <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
                 <TextBlock x:Name="TxtException"
                            FontFamily="Consolas,Cascadia Mono,Menlo,monospace"
                            FontSize="11"
                            TextWrapping="NoWrap"
-                           Margin="6,4"
+                           Margin="{DynamicResource ControlPaddingMedium}"
                            AutomationProperties.Name="Exception details" />
             </ScrollViewer>
         </Border>

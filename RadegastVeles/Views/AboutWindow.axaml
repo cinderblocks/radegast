@@ -30,7 +30,7 @@
     <DockPanel Margin="16">
 
         <!-- Header -->
-        <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,12" HorizontalAlignment="Center">
+        <StackPanel DockPanel.Dock="Top" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterBottom12}" HorizontalAlignment="Center">
             <TextBlock x:Name="AppTitle" Text="Radegast Veles"
                        FontSize="22" FontWeight="Bold"
                        HorizontalAlignment="Center" />
@@ -41,7 +41,7 @@
 
         <!-- Close button -->
         <Button x:Name="CloseButton" DockPanel.Dock="Bottom" Content="Close" Click="OnCloseClick"
-                HorizontalAlignment="Right" MinWidth="80" Margin="0,12,0,0"
+                HorizontalAlignment="Right" MinWidth="80" Margin="{DynamicResource GutterTop12}"
                 AutomationProperties.Name="Close about window" />
 
         <!-- Tabs -->
@@ -50,7 +50,7 @@
             <!-- About tab -->
             <TabItem Header="About" AutomationProperties.Name="About tab">
                 <ScrollViewer>
-                    <StackPanel Spacing="10" Margin="8">
+                    <StackPanel Spacing="{DynamicResource SpacingL}" Margin="{DynamicResource PanelInset}">
                         <TextBlock Text="A cross-platform Second Life® compatible viewer."
                                    TextWrapping="Wrap" />
                         <TextBlock TextWrapping="Wrap">
@@ -73,16 +73,16 @@
             <!-- Credits tab -->
             <TabItem Header="Credits" AutomationProperties.Name="Credits tab">
                 <ScrollViewer>
-                    <StackPanel Spacing="12" Margin="8">
+                    <StackPanel Spacing="{DynamicResource SpacingXL}" Margin="{DynamicResource PanelInset}">
 
                         <TextBlock Text="Project Founder" FontWeight="SemiBold" />
-                        <TextBlock Text="Latif Khalifa" Margin="8,0,0,0" />
+                        <TextBlock Text="Latif Khalifa" Margin="{DynamicResource GutterLeft8}" />
 
                         <TextBlock Text="Current Maintainer" FontWeight="SemiBold" />
-                        <TextBlock Text="Cinder Roxley" Margin="8,0,0,0" />
+                        <TextBlock Text="Cinder Roxley" Margin="{DynamicResource GutterLeft8}" />
 
                         <TextBlock Text="Contributors" FontWeight="SemiBold" />
-                        <StackPanel Margin="8,0,0,0" Spacing="2">
+                        <StackPanel Margin="{DynamicResource GutterLeft8}" Spacing="{DynamicResource SpacingXXS}">
                             <TextBlock Text="nooperation" />
                             <TextBlock Text="Luminous Luminos" />
                             <TextBlock Text="Douglas R. Miles" />
@@ -92,7 +92,7 @@
                         </StackPanel>
 
                         <TextBlock Text="GitHub Contributors" FontWeight="SemiBold" />
-                        <StackPanel x:Name="GitHubContributorsList" Margin="8,0,0,0" Spacing="2" />
+                        <StackPanel x:Name="GitHubContributorsList" Margin="{DynamicResource GutterLeft8}" Spacing="{DynamicResource SpacingXXS}" />
 
                     </StackPanel>
                 </ScrollViewer>
@@ -101,24 +101,24 @@
             <!-- Libraries tab -->
             <TabItem Header="Libraries" AutomationProperties.Name="Libraries tab">
                 <ScrollViewer>
-                    <StackPanel Spacing="12" Margin="8">
+                    <StackPanel Spacing="{DynamicResource SpacingXL}" Margin="{DynamicResource PanelInset}">
 
-                        <StackPanel Spacing="2">
+                        <StackPanel Spacing="{DynamicResource SpacingXXS}">
                             <TextBlock Text="LibreMetaverse" FontWeight="SemiBold" />
                             <TextBlock Text="BSD 3-Clause License" Opacity="0.8" FontSize="12" />
                             <TextBlock Text="Copyright © 2006–2016, OpenMetaverse Contributors" Opacity="0.7" FontSize="11" TextWrapping="Wrap" />
                             <TextBlock Text="Copyright © 2016–2026, Sjofn LLC" Opacity="0.7" FontSize="11" />
                         </StackPanel>
 
-                        <StackPanel Spacing="2">
+                        <StackPanel Spacing="{DynamicResource SpacingXXS}">
                             <TextBlock Text="FMOD Engine" FontWeight="SemiBold" />
                             <TextBlock Text="Proprietary (Firelight Technologies EULA)" Opacity="0.8" FontSize="12" />
                             <TextBlock TextWrapping="Wrap" Opacity="0.7" FontSize="11"
                                        Text="This product uses FMOD Studio/Core by Firelight Technologies Pty Ltd. Copyright © Firelight Technologies Pty Ltd., 2004–2026. fmod.com" />
                         </StackPanel>
 
-                        <TextBlock Text="NuGet Packages" FontWeight="SemiBold" Margin="0,4,0,0" />
-                        <StackPanel x:Name="LibrariesPanel" Spacing="12" />
+                        <TextBlock Text="NuGet Packages" FontWeight="SemiBold" Margin="{DynamicResource GutterTop4}" />
+                        <StackPanel x:Name="LibrariesPanel" Spacing="{DynamicResource SpacingXL}" />
 
                     </StackPanel>
                 </ScrollViewer>
@@ -126,9 +126,9 @@
 
             <!-- System Info tab -->
             <TabItem Header="System" AutomationProperties.Name="System information tab">
-                <DockPanel Margin="8">
+                <DockPanel Margin="{DynamicResource PanelInset}">
                     <Button DockPanel.Dock="Bottom" Content="Copy to Clipboard" Click="OnCopySystemInfoClick"
-                            HorizontalAlignment="Left" Margin="0,8,0,0"
+                            HorizontalAlignment="Left" Margin="{DynamicResource GutterTop8}"
                             AutomationProperties.Name="Copy system information to clipboard" />
                     <ScrollViewer>
                         <StackPanel x:Name="SysInfoPanel" Spacing="3" />

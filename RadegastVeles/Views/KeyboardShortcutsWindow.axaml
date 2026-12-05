@@ -13,25 +13,25 @@
         WindowStartupLocation="CenterOwner"
         AutomationProperties.Name="Keyboard shortcuts window">
 
-    <DockPanel Margin="12">
+    <DockPanel Margin="{DynamicResource PanelInsetXL}">
         <Button x:Name="CloseButton" DockPanel.Dock="Bottom" Content="Close" Click="OnCloseClick"
-                HorizontalAlignment="Right" MinWidth="80" Margin="0,12,0,0"
+                HorizontalAlignment="Right" MinWidth="80" Margin="{DynamicResource GutterTop12}"
                 AutomationProperties.Name="Close keyboard shortcuts window" />
 
         <TextBlock DockPanel.Dock="Top"
                    Text="Chat commands (type in the Nearby chat box)"
                    FontSize="13" FontWeight="SemiBold"
-                   Margin="0,0,0,12" />
+                   Margin="{DynamicResource GutterBottom12}" />
 
         <!-- Header row -->
         <Grid DockPanel.Dock="Top" ColumnDefinitions="140,*,200"
-              Margin="0,0,0,2">
+              Margin="{DynamicResource GutterBottom2}">
             <TextBlock Grid.Column="0" Text="Command" FontWeight="SemiBold" />
             <TextBlock Grid.Column="1" Text="Description" FontWeight="SemiBold" />
             <TextBlock Grid.Column="2" Text="Usage" FontWeight="SemiBold" />
         </Grid>
 
-        <Separator DockPanel.Dock="Top" Margin="0,0,0,4" />
+        <Separator DockPanel.Dock="Top" Margin="{DynamicResource GutterBottom4}" />
 
         <ScrollViewer>
             <!--
@@ -50,12 +50,12 @@
                 </ListBox.Styles>
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:ShortcutEntry">
-                        <Grid ColumnDefinitions="140,*,200" Margin="0,2">
+                        <Grid ColumnDefinitions="140,*,200" Margin="{DynamicResource ListItemMarginTight}">
                             <TextBlock Grid.Column="0" Text="{Binding Command}"
                                       FontFamily="Courier New, Consolas, monospace"
                                       TextWrapping="Wrap" />
                             <TextBlock Grid.Column="1" Text="{Binding Description}"
-                                      TextWrapping="Wrap" Margin="4,0" />
+                                      TextWrapping="Wrap" Margin="{DynamicResource SideInset4}" />
                             <TextBlock Grid.Column="2" Text="{Binding Usage}"
                                       FontFamily="Courier New, Consolas, monospace"
                                       TextWrapping="Wrap" />

@@ -14,14 +14,14 @@
     <Grid RowDefinitions="Auto,*">
 
         <!-- Fixed header: snapshot, name, action buttons, buy button -->
-        <StackPanel Grid.Row="0" Spacing="8" Margin="12,12,12,4">
+        <StackPanel Grid.Row="0" Spacing="{DynamicResource SpacingM}" Margin="12,12,12,4">
 
             <TextBlock Text="Loading parcel info..." IsVisible="{Binding IsLoading}"
                        FontStyle="Italic" Opacity="0.6"
                        AutomationProperties.Name="Loading indicator" />
 
             <!-- Header / Name -->
-            <Border Background="#18FFFFFF" CornerRadius="6" Padding="12">
+            <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}">
                 <Grid ColumnDefinitions="Auto,12,*">
                     <Border Grid.Column="0" Width="160" Height="120" CornerRadius="6"
                             ClipToBounds="True" Background="#10FFFFFF"
@@ -29,7 +29,7 @@
                             AutomationProperties.Name="Parcel snapshot">
                         <Image Source="{Binding SnapshotImage}" Stretch="UniformToFill" />
                     </Border>
-                    <StackPanel Grid.Column="2" Spacing="4" VerticalAlignment="Center">
+                    <StackPanel Grid.Column="2" Spacing="{DynamicResource SpacingXS}" VerticalAlignment="Center">
                         <TextBlock Text="{Binding ParcelName}" FontSize="20" FontWeight="Bold" TextWrapping="Wrap"
                                    IsVisible="{Binding IsNotEditing}"
                                    AutomationProperties.Name="Parcel name" />
@@ -49,7 +49,7 @@
             </Border>
 
             <!-- Action buttons (edit permission) -->
-            <StackPanel Orientation="Horizontal" Spacing="8"
+            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingM}"
                         IsVisible="{Binding CanEditParcel}">
                 <Button Content="Edit Parcel" Command="{Binding BeginEditCommand}"
                         IsVisible="{Binding IsNotEditing}"
@@ -63,11 +63,11 @@
             </StackPanel>
 
             <!-- Buy Land button (shown to non-owners when parcel is for sale) -->
-            <Border Background="#18FFFFFF" CornerRadius="6" Padding="12"
+            <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}"
                     IsVisible="{Binding ShowBuyButton}">
-                <StackPanel Spacing="8">
+                <StackPanel Spacing="{DynamicResource SpacingM}">
                     <TextBlock Text="This parcel is for sale" FontWeight="SemiBold" FontSize="13" />
-                    <StackPanel Orientation="Horizontal" Spacing="8">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingM}">
                         <TextBlock Text="{Binding SalePriceDisplay}" VerticalAlignment="Center" />
                         <Button Content="Buy Land" Command="{Binding BuyLandCommand}"
                                 AutomationProperties.Name="Buy this land" />
@@ -82,12 +82,12 @@
 
             <!-- General tab: description, ownership, stats, permissions, sale, deed, abandon -->
             <TabItem Header="General">
-                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="8">
-                    <StackPanel Spacing="12" MaxWidth="640" HorizontalAlignment="Left">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="{DynamicResource PanelInset}">
+                    <StackPanel Spacing="{DynamicResource SpacingXL}" MaxWidth="640" HorizontalAlignment="Left">
 
                         <!-- Description -->
-                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="12">
-                            <StackPanel Spacing="4">
+                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}">
+                            <StackPanel Spacing="{DynamicResource SpacingXS}">
                                 <TextBlock Text="Description" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
                                 <TextBlock Text="{Binding ParcelDescription}" TextWrapping="Wrap"
                                            IsVisible="{Binding IsNotEditing}"
@@ -100,10 +100,10 @@
                         </Border>
 
                         <!-- Ownership -->
-                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="12">
-                            <StackPanel Spacing="6">
+                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}">
+                            <StackPanel Spacing="{DynamicResource SpacingS}">
                                 <TextBlock Text="Ownership" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
-                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingM}">
                                     <TextBlock Text="Owner:" FontWeight="SemiBold" VerticalAlignment="Center" />
                                     <controls:AvatarNameButton AgentName="{Binding OwnerName}"
                                                                AgentID="{Binding OwnerID}"
@@ -113,7 +113,7 @@
                                     <TextBlock Text="{Binding OwnerName}" IsVisible="{Binding IsGroupOwned}"
                                                AutomationProperties.Name="Owner" />
                                 </StackPanel>
-                                <StackPanel Orientation="Horizontal" Spacing="8"
+                                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingM}"
                                             IsVisible="{Binding GroupName, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
                                     <TextBlock Text="Group:" FontWeight="SemiBold" VerticalAlignment="Center" />
                                     <Button Content="{Binding GroupName}" Command="{Binding ShowGroupProfileCommand}"
@@ -124,10 +124,10 @@
                         </Border>
 
                         <!-- Statistics -->
-                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="12">
-                            <StackPanel Spacing="6">
+                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}">
+                            <StackPanel Spacing="{DynamicResource SpacingS}">
                                 <TextBlock Text="Statistics" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
-                                <Grid ColumnDefinitions="Auto,8,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" Margin="0,4,0,0">
+                                <Grid ColumnDefinitions="Auto,8,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" Margin="{DynamicResource GutterTop4}">
                                     <TextBlock Grid.Row="0" Grid.Column="0" Text="Area:" FontWeight="SemiBold" />
                                     <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding Area, StringFormat={}{0} sqm}" AutomationProperties.Name="Parcel area" />
                                     <TextBlock Grid.Row="1" Grid.Column="0" Text="Traffic:" FontWeight="SemiBold" />
@@ -143,67 +143,67 @@
                         </Border>
 
                         <!-- Permissions (view mode) -->
-                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="12"
+                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}"
                                 IsVisible="{Binding IsNotEditing}">
-                            <StackPanel Spacing="6">
+                            <StackPanel Spacing="{DynamicResource SpacingS}">
                                 <TextBlock Text="Permissions" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
                                 <WrapPanel Orientation="Horizontal" HorizontalAlignment="Left">
-                                    <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,16,4">
+                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterRight16Bottom4}">
                                         <TextBlock Text="&#x2713;" IsVisible="{Binding AllowFly}" Foreground="LimeGreen" />
                                         <TextBlock Text="&#x2717;" IsVisible="{Binding !AllowFly}" Foreground="Tomato" />
                                         <TextBlock Text="Fly" AutomationProperties.Name="Flying allowed" />
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,16,4">
+                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterRight16Bottom4}">
                                         <TextBlock Text="&#x2713;" IsVisible="{Binding AllowScripts}" Foreground="LimeGreen" />
                                         <TextBlock Text="&#x2717;" IsVisible="{Binding !AllowScripts}" Foreground="Tomato" />
                                         <TextBlock Text="Scripts" AutomationProperties.Name="Scripts allowed" />
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,16,4">
+                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterRight16Bottom4}">
                                         <TextBlock Text="&#x2713;" IsVisible="{Binding AllowBuild}" Foreground="LimeGreen" />
                                         <TextBlock Text="&#x2717;" IsVisible="{Binding !AllowBuild}" Foreground="Tomato" />
                                         <TextBlock Text="Build" AutomationProperties.Name="Building allowed" />
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,16,4">
+                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterRight16Bottom4}">
                                         <TextBlock Text="&#x2713;" IsVisible="{Binding AllowLandmark}" Foreground="LimeGreen" />
                                         <TextBlock Text="&#x2717;" IsVisible="{Binding !AllowLandmark}" Foreground="Tomato" />
                                         <TextBlock Text="Landmark" AutomationProperties.Name="Landmarks allowed" />
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,16,4">
+                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterRight16Bottom4}">
                                         <TextBlock Text="&#x2713;" IsVisible="{Binding AllowVoice}" Foreground="LimeGreen" />
                                         <TextBlock Text="&#x2717;" IsVisible="{Binding !AllowVoice}" Foreground="Tomato" />
                                         <TextBlock Text="Voice" AutomationProperties.Name="Voice allowed" />
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,16,4">
+                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterRight16Bottom4}">
                                         <TextBlock Text="&#x2713;" IsVisible="{Binding AllowDamage}" Foreground="LimeGreen" />
                                         <TextBlock Text="&#x2717;" IsVisible="{Binding !AllowDamage}" Foreground="Tomato" />
                                         <TextBlock Text="Damage" AutomationProperties.Name="Damage enabled" />
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,16,4">
+                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterRight16Bottom4}">
                                         <TextBlock Text="&#x2713;" IsVisible="{Binding AllowGroupScripts}" Foreground="LimeGreen" />
                                         <TextBlock Text="&#x2717;" IsVisible="{Binding !AllowGroupScripts}" Foreground="Tomato" />
                                         <TextBlock Text="Group Scripts" AutomationProperties.Name="Group scripts allowed" />
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,16,4">
+                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterRight16Bottom4}">
                                         <TextBlock Text="&#x2713;" IsVisible="{Binding ShowInSearch}" Foreground="LimeGreen" />
                                         <TextBlock Text="&#x2717;" IsVisible="{Binding !ShowInSearch}" Foreground="Tomato" />
                                         <TextBlock Text="In Search" AutomationProperties.Name="Listed in search" />
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,16,4"
+                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterRight16Bottom4}"
                                                 IsVisible="{Binding SoundLocal}">
                                         <TextBlock Text="&#x2713;" Foreground="LimeGreen" />
                                         <TextBlock Text="Sound Local" AutomationProperties.Name="Sound restricted to parcel" />
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,16,4"
+                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterRight16Bottom4}"
                                                 IsVisible="{Binding RestrictPushObject}">
                                         <TextBlock Text="&#x26A0;" Foreground="Orange" />
                                         <TextBlock Text="Restrict Push" AutomationProperties.Name="Push restricted" />
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,16,4"
+                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterRight16Bottom4}"
                                                 IsVisible="{Binding DenyAnonymous}">
                                         <TextBlock Text="&#x26A0;" Foreground="Orange" />
                                         <TextBlock Text="Deny Anonymous" AutomationProperties.Name="Anonymous visitors denied" />
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,16,4"
+                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterRight16Bottom4}"
                                                 IsVisible="{Binding DenyAgeUnverified}">
                                         <TextBlock Text="&#x26A0;" Foreground="Orange" />
                                         <TextBlock Text="Deny Age Unverified" AutomationProperties.Name="Age-unverified visitors denied" />
@@ -213,43 +213,43 @@
                         </Border>
 
                         <!-- Permissions (edit mode) -->
-                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="12"
+                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}"
                                 IsVisible="{Binding IsEditing}">
-                            <StackPanel Spacing="8">
+                            <StackPanel Spacing="{DynamicResource SpacingM}">
                                 <TextBlock Text="Permissions" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
                                 <WrapPanel HorizontalAlignment="Left">
                                     <CheckBox Content="Allow Fly" IsChecked="{Binding EditAllowFly}"
-                                              Margin="0,0,16,4" AutomationProperties.Name="Allow fly" />
+                                              Margin="{DynamicResource GutterRight16Bottom4}" AutomationProperties.Name="Allow fly" />
                                     <CheckBox Content="Allow Scripts" IsChecked="{Binding EditAllowScripts}"
-                                              Margin="0,0,16,4" AutomationProperties.Name="Allow scripts" />
+                                              Margin="{DynamicResource GutterRight16Bottom4}" AutomationProperties.Name="Allow scripts" />
                                     <CheckBox Content="Allow Build" IsChecked="{Binding EditAllowBuild}"
-                                              Margin="0,0,16,4" AutomationProperties.Name="Allow build" />
+                                              Margin="{DynamicResource GutterRight16Bottom4}" AutomationProperties.Name="Allow build" />
                                     <CheckBox Content="Allow Landmark" IsChecked="{Binding EditAllowLandmark}"
-                                              Margin="0,0,16,4" AutomationProperties.Name="Allow landmark" />
+                                              Margin="{DynamicResource GutterRight16Bottom4}" AutomationProperties.Name="Allow landmark" />
                                     <CheckBox Content="Allow Voice" IsChecked="{Binding EditAllowVoice}"
-                                              Margin="0,0,16,4" AutomationProperties.Name="Allow voice" />
+                                              Margin="{DynamicResource GutterRight16Bottom4}" AutomationProperties.Name="Allow voice" />
                                     <CheckBox Content="Allow Damage" IsChecked="{Binding EditAllowDamage}"
-                                              Margin="0,0,16,4" AutomationProperties.Name="Allow damage" />
+                                              Margin="{DynamicResource GutterRight16Bottom4}" AutomationProperties.Name="Allow damage" />
                                     <CheckBox Content="Allow Group Scripts" IsChecked="{Binding EditAllowGroupScripts}"
-                                              Margin="0,0,16,4" AutomationProperties.Name="Allow group scripts" />
+                                              Margin="{DynamicResource GutterRight16Bottom4}" AutomationProperties.Name="Allow group scripts" />
                                     <CheckBox Content="Sound Local" IsChecked="{Binding EditSoundLocal}"
-                                              Margin="0,0,16,4" AutomationProperties.Name="Restrict sounds to parcel" />
+                                              Margin="{DynamicResource GutterRight16Bottom4}" AutomationProperties.Name="Restrict sounds to parcel" />
                                     <CheckBox Content="Restrict Push" IsChecked="{Binding EditRestrictPushObject}"
-                                              Margin="0,0,16,4" AutomationProperties.Name="Restrict push objects" />
+                                              Margin="{DynamicResource GutterRight16Bottom4}" AutomationProperties.Name="Restrict push objects" />
                                     <CheckBox Content="Deny Anonymous" IsChecked="{Binding EditDenyAnonymous}"
-                                              Margin="0,0,16,4" AutomationProperties.Name="Deny unidentified visitors" />
+                                              Margin="{DynamicResource GutterRight16Bottom4}" AutomationProperties.Name="Deny unidentified visitors" />
                                     <CheckBox Content="Deny Age Unverified" IsChecked="{Binding EditDenyAgeUnverified}"
-                                              Margin="0,0,16,4" AutomationProperties.Name="Deny age-unverified visitors" />
+                                              Margin="{DynamicResource GutterRight16Bottom4}" AutomationProperties.Name="Deny age-unverified visitors" />
                                 </WrapPanel>
                             </StackPanel>
                         </Border>
 
                         <!-- Classification (edit mode) -->
-                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="12"
+                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}"
                                 IsVisible="{Binding IsEditing}">
-                            <StackPanel Spacing="8">
+                            <StackPanel Spacing="{DynamicResource SpacingM}">
                                 <TextBlock Text="Classification" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
-                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingM}">
                                     <TextBlock Text="Category:" FontWeight="SemiBold" VerticalAlignment="Center" />
                                     <ComboBox ItemsSource="{Binding CategoryOptions}"
                                               SelectedItem="{Binding EditCategory}"
@@ -268,11 +268,11 @@
                         </Border>
 
                         <!-- Auto-Return (edit mode) -->
-                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="12"
+                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}"
                                 IsVisible="{Binding IsEditing}">
-                            <StackPanel Spacing="8">
+                            <StackPanel Spacing="{DynamicResource SpacingM}">
                                 <TextBlock Text="Auto-Return" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
-                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingM}">
                                     <TextBlock Text="Return after (min, 0 = off):" VerticalAlignment="Center" />
                                     <NumericUpDown Value="{Binding EditAutoReturn}" Minimum="0" Maximum="43200"
                                                    FormatString="N0" Width="120"
@@ -282,9 +282,9 @@
                         </Border>
 
                         <!-- Streams (edit mode) -->
-                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="12"
+                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}"
                                 IsVisible="{Binding IsEditing}">
-                            <StackPanel Spacing="8">
+                            <StackPanel Spacing="{DynamicResource SpacingM}">
                                 <TextBlock Text="Streams" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
                                 <TextBlock Text="Music Stream URL:" FontWeight="SemiBold" />
                                 <TextBox Text="{Binding EditMusicUrl}" PlaceholderText="http://…"
@@ -296,9 +296,9 @@
                         </Border>
 
                         <!-- For Sale (view mode) -->
-                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="12"
+                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}"
                                 IsVisible="{Binding IsForSale}">
-                            <StackPanel Spacing="4">
+                            <StackPanel Spacing="{DynamicResource SpacingXS}">
                                 <TextBlock Text="For Sale" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
                                 <TextBlock Text="{Binding SalePriceDisplay, StringFormat=Price: {0}}"
                                            AutomationProperties.Name="Sale price" />
@@ -306,14 +306,14 @@
                         </Border>
 
                         <!-- For Sale (edit mode) -->
-                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="12"
+                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}"
                                 IsVisible="{Binding IsEditingOwnParcel}">
-                            <StackPanel Spacing="8">
+                            <StackPanel Spacing="{DynamicResource SpacingM}">
                                 <TextBlock Text="Sale Settings" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
                                 <CheckBox Content="List For Sale" IsChecked="{Binding EditForSale}"
                                           AutomationProperties.Name="List parcel for sale" />
-                                <StackPanel Spacing="6" IsVisible="{Binding ShowSalePriceEdit}">
-                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                <StackPanel Spacing="{DynamicResource SpacingS}" IsVisible="{Binding ShowSalePriceEdit}">
+                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingM}">
                                         <TextBlock Text="Price (L$):" VerticalAlignment="Center" FontWeight="SemiBold" />
                                         <NumericUpDown Value="{Binding EditSalePrice}" Minimum="0" Maximum="999999999"
                                                        FormatString="N0" Width="140"
@@ -321,9 +321,9 @@
                                     </StackPanel>
                                     <CheckBox Content="Sell to Anyone" IsChecked="{Binding EditSellToAnyone}"
                                               AutomationProperties.Name="Sell to anyone or specific buyer" />
-                                    <StackPanel Spacing="4" IsVisible="{Binding ShowAuthBuyerEdit}">
+                                    <StackPanel Spacing="{DynamicResource SpacingXS}" IsVisible="{Binding ShowAuthBuyerEdit}">
                                         <TextBlock Text="Authorized Buyer:" FontWeight="SemiBold" />
-                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingM}">
                                             <TextBox Text="{Binding EditAuthBuyerIdText}"
                                                      PlaceholderText="Paste UUID or use Pick&#x2026;"
                                                      MinWidth="220"
@@ -337,13 +337,13 @@
                         </Border>
 
                         <!-- Deed to Group (edit mode) -->
-                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="12"
+                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}"
                                 IsVisible="{Binding IsEditingOwnParcel}">
-                            <StackPanel Spacing="8">
+                            <StackPanel Spacing="{DynamicResource SpacingM}">
                                 <TextBlock Text="Deed to Group" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
                                 <TextBlock Text="No groups available." FontStyle="Italic" Opacity="0.6"
                                            IsVisible="{Binding !HasAgentGroups}" />
-                                <StackPanel Spacing="8" IsVisible="{Binding HasAgentGroups}">
+                                <StackPanel Spacing="{DynamicResource SpacingM}" IsVisible="{Binding HasAgentGroups}">
                                     <ComboBox ItemsSource="{Binding AgentGroups}"
                                               SelectedItem="{Binding SelectedGroupForDeed}"
                                               MinWidth="200"
@@ -361,9 +361,9 @@
                         </Border>
 
                         <!-- Abandon parcel (edit mode) -->
-                        <Border Background="#30FF4444" CornerRadius="6" Padding="12"
+                        <Border Background="#30FF4444" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}"
                                 IsVisible="{Binding IsEditingOwnParcel}">
-                            <StackPanel Spacing="6">
+                            <StackPanel Spacing="{DynamicResource SpacingS}">
                                 <TextBlock Text="Danger Zone" FontWeight="SemiBold" FontSize="13" Foreground="Tomato" />
                                 <TextBlock Text="Releasing a parcel returns it to Linden Lab. This cannot be undone."
                                            TextWrapping="Wrap" Opacity="0.8" />
@@ -374,11 +374,11 @@
                         </Border>
 
                         <!-- Start Auction (estate managers and parcel owners when auctions are enabled) -->
-                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="12"
+                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}"
                                 IsVisible="{Binding CanStartAuction}">
-                            <StackPanel Spacing="8">
+                            <StackPanel Spacing="{DynamicResource SpacingM}">
                                 <TextBlock Text="Start Auction" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
-                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingM}">
                                     <TextBlock Text="Starting Bid (L$):" VerticalAlignment="Center" FontWeight="SemiBold" />
                                     <NumericUpDown Value="{Binding AuctionStartingBid}"
                                                    Minimum="1" Maximum="999999999"
@@ -394,13 +394,13 @@
                         </Border>
 
                         <!-- Parcel Audio -->
-                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="12"
+                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}"
                                 IsVisible="{Binding HasMusicUrl}">
-                            <StackPanel Spacing="6">
+                            <StackPanel Spacing="{DynamicResource SpacingS}">
                                 <TextBlock Text="Parcel Audio" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
                                 <TextBlock Text="{Binding MusicUrl}" TextTrimming="CharacterEllipsis" Opacity="0.8"
                                            AutomationProperties.Name="Music stream URL" />
-                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingM}">
                                     <Button Content="&#x25B6; Play" Command="{Binding PlayParcelMusicCommand}"
                                             AutomationProperties.Name="Play parcel music" />
                                     <Button Content="&#x25A0; Stop" Command="{Binding StopParcelMusicCommand}"
@@ -415,17 +415,17 @@
 
             <!-- Access tab: access restrictions, whitelist, banlist, pass settings -->
             <TabItem Header="Access">
-                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="8">
-                    <StackPanel Spacing="12" MaxWidth="640" HorizontalAlignment="Left">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="{DynamicResource PanelInset}">
+                    <StackPanel Spacing="{DynamicResource SpacingXL}" MaxWidth="640" HorizontalAlignment="Left">
 
                         <TextBlock Text="Loading access list…" IsVisible="{Binding IsAccessListLoading}"
                                    FontStyle="Italic" Opacity="0.6"
                                    AutomationProperties.Name="Access list loading" />
 
                         <!-- Access type summary (view mode) -->
-                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="12"
+                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}"
                                 IsVisible="{Binding IsNotEditing}">
-                            <StackPanel Spacing="4">
+                            <StackPanel Spacing="{DynamicResource SpacingXS}">
                                 <TextBlock Text="Access Restrictions" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
                                 <Grid ColumnDefinitions="Auto,8,Auto" RowDefinitions="Auto,Auto,Auto,Auto">
                                     <TextBlock Grid.Row="0" Grid.Column="0" Text="Group Access:" FontWeight="SemiBold" />
@@ -452,9 +452,9 @@
                         </Border>
 
                         <!-- Access type (edit mode) -->
-                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="12"
+                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}"
                                 IsVisible="{Binding IsEditing}">
-                            <StackPanel Spacing="8">
+                            <StackPanel Spacing="{DynamicResource SpacingM}">
                                 <TextBlock Text="Access Restrictions" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
                                 <CheckBox Content="Group Access (group members only)"
                                           IsChecked="{Binding EditRestrictToGroup}"
@@ -468,14 +468,14 @@
                                 <CheckBox Content="Require Pass"
                                           IsChecked="{Binding EditPassEnabled}"
                                           AutomationProperties.Name="Require an access pass to enter" />
-                                <StackPanel Spacing="6" IsVisible="{Binding ShowPassSettings}" Margin="20,0,0,0">
-                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                <StackPanel Spacing="{DynamicResource SpacingS}" IsVisible="{Binding ShowPassSettings}" Margin="20,0,0,0">
+                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingM}">
                                         <TextBlock Text="Pass Price (L$):" VerticalAlignment="Center" FontWeight="SemiBold" />
                                         <NumericUpDown Value="{Binding EditPassPrice}" Minimum="0" Maximum="999999"
                                                        FormatString="N0" Width="120"
                                                        AutomationProperties.Name="Access pass price in Linden dollars" />
                                     </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingM}">
                                         <TextBlock Text="Pass Hours:" VerticalAlignment="Center" FontWeight="SemiBold" />
                                         <NumericUpDown Value="{Binding EditPassHours}" Minimum="0" Maximum="8760"
                                                        Increment="0.5" FormatString="0.##" Width="120"
@@ -486,9 +486,9 @@
                         </Border>
 
                         <!-- Allowed residents (whitelist) -->
-                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="12">
-                            <StackPanel Spacing="6">
-                                <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}">
+                            <StackPanel Spacing="{DynamicResource SpacingS}">
+                                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingM}">
                                     <TextBlock Text="Allowed Residents" FontWeight="SemiBold" FontSize="13" Opacity="0.7"
                                                VerticalAlignment="Center" />
                                     <Button Content="+ Add"
@@ -511,7 +511,7 @@
                                          AutomationProperties.Name="Allowed residents list">
                                     <ListBox.ItemTemplate>
                                         <DataTemplate x:DataType="vm:AccessEntryViewModel">
-                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingM}">
                                                 <TextBlock Text="{Binding DisplayName}" VerticalAlignment="Center" />
                                                 <TextBlock Text="{Binding DisplayTime}" Opacity="0.6" FontSize="11"
                                                            VerticalAlignment="Center"
@@ -524,9 +524,9 @@
                         </Border>
 
                         <!-- Banned residents (banlist) -->
-                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="12">
-                            <StackPanel Spacing="6">
-                                <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}">
+                            <StackPanel Spacing="{DynamicResource SpacingS}">
+                                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingM}">
                                     <TextBlock Text="Banned Residents" FontWeight="SemiBold" FontSize="13" Opacity="0.7"
                                                VerticalAlignment="Center" />
                                     <Button Content="+ Add"
@@ -549,7 +549,7 @@
                                          AutomationProperties.Name="Banned residents list">
                                     <ListBox.ItemTemplate>
                                         <DataTemplate x:DataType="vm:AccessEntryViewModel">
-                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingM}">
                                                 <TextBlock Text="{Binding DisplayName}" VerticalAlignment="Center" />
                                                 <TextBlock Text="{Binding DisplayTime}" Opacity="0.6" FontSize="11"
                                                            VerticalAlignment="Center"
@@ -567,38 +567,38 @@
 
             <!-- Objects tab: prim owners and return objects -->
             <TabItem Header="Objects">
-                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="8">
-                    <StackPanel Spacing="12" MaxWidth="640" HorizontalAlignment="Left">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="{DynamicResource PanelInset}">
+                    <StackPanel Spacing="{DynamicResource SpacingXL}" MaxWidth="640" HorizontalAlignment="Left">
 
                         <TextBlock Text="Loading object owners…" IsVisible="{Binding IsObjectsLoading}"
                                    FontStyle="Italic" Opacity="0.6"
                                    AutomationProperties.Name="Objects loading" />
 
                         <!-- Return all buttons (only shown when user can edit) -->
-                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="12"
+                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}"
                                 IsVisible="{Binding CanEditParcel}">
-                            <StackPanel Spacing="6">
+                            <StackPanel Spacing="{DynamicResource SpacingS}">
                                 <TextBlock Text="Return Objects" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
                                 <WrapPanel Orientation="Horizontal">
                                     <Button Content="Return Owner Objects"
                                             Command="{Binding ReturnAllOwnedObjectsCommand}"
-                                            Margin="0,0,8,4"
+                                            Margin="{DynamicResource GutterRightBottom8}"
                                             AutomationProperties.Name="Return all owner-owned objects" />
                                     <Button Content="Return Group Objects"
                                             Command="{Binding ReturnAllGroupObjectsCommand}"
-                                            Margin="0,0,8,4"
+                                            Margin="{DynamicResource GutterRightBottom8}"
                                             AutomationProperties.Name="Return all group-owned objects" />
                                     <Button Content="Return Other Objects"
                                             Command="{Binding ReturnAllOtherObjectsCommand}"
-                                            Margin="0,0,8,4"
+                                            Margin="{DynamicResource GutterRightBottom8}"
                                             AutomationProperties.Name="Return objects not owned by parcel owner or group" />
                                 </WrapPanel>
                             </StackPanel>
                         </Border>
 
                         <!-- Prim owners list -->
-                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="12">
-                            <StackPanel Spacing="6">
+                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}">
+                            <StackPanel Spacing="{DynamicResource SpacingS}">
                                 <TextBlock Text="Object Owners" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
                                 <TextBlock Text="No objects found on this parcel." FontStyle="Italic" Opacity="0.6"
                                            IsVisible="{Binding !IsObjectsLoading}" />
@@ -637,16 +637,16 @@
 
             <!-- Experiences tab: region-level trusted, blocked, contributing -->
             <TabItem Header="Experiences">
-                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="8">
-                    <StackPanel Spacing="12" MaxWidth="640" HorizontalAlignment="Left">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="{DynamicResource PanelInset}">
+                    <StackPanel Spacing="{DynamicResource SpacingXL}" MaxWidth="640" HorizontalAlignment="Left">
 
                         <TextBlock Text="Loading region experiences..." IsVisible="{Binding IsExperienceLoading}"
                                    FontStyle="Italic" Opacity="0.6"
                                    AutomationProperties.Name="Experiences loading" />
 
                         <!-- Trusted experiences -->
-                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="12">
-                            <StackPanel Spacing="6">
+                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}">
+                            <StackPanel Spacing="{DynamicResource SpacingS}">
                                 <TextBlock Text="Trusted" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
                                 <TextBlock Text="None." FontStyle="Italic" Opacity="0.6"
                                            IsVisible="{Binding !IsExperienceLoading}" />
@@ -663,8 +663,8 @@
                         </Border>
 
                         <!-- Blocked experiences -->
-                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="12">
-                            <StackPanel Spacing="6">
+                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}">
+                            <StackPanel Spacing="{DynamicResource SpacingS}">
                                 <TextBlock Text="Blocked" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
                                 <TextBlock Text="None." FontStyle="Italic" Opacity="0.6"
                                            IsVisible="{Binding !IsExperienceLoading}" />
@@ -681,8 +681,8 @@
                         </Border>
 
                         <!-- Contributing experiences -->
-                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="12">
-                            <StackPanel Spacing="6">
+                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}">
+                            <StackPanel Spacing="{DynamicResource SpacingS}">
                                 <TextBlock Text="Contributing" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
                                 <TextBlock Text="None." FontStyle="Italic" Opacity="0.6"
                                            IsVisible="{Binding !IsExperienceLoading}" />
@@ -704,23 +704,23 @@
 
             <!-- Environment tab: EEP and legacy WindLight -->
             <TabItem Header="Environment">
-                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="8">
-                    <StackPanel Spacing="12" MaxWidth="640" HorizontalAlignment="Left">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="{DynamicResource PanelInset}">
+                    <StackPanel Spacing="{DynamicResource SpacingXL}" MaxWidth="640" HorizontalAlignment="Left">
 
                         <TextBlock Text="Loading environment data..." IsVisible="{Binding IsEnvironmentLoading}"
                                    FontStyle="Italic" Opacity="0.6"
                                    AutomationProperties.Name="Environment loading" />
 
                         <!-- EEP parcel environment -->
-                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="12">
-                            <StackPanel Spacing="6">
+                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}">
+                            <StackPanel Spacing="{DynamicResource SpacingS}">
                                 <TextBlock Text="EEP Environment" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
                                 <TextBlock Text="Using region default environment." Opacity="0.8"
                                            IsVisible="{Binding !EnvIsCustom}"
                                            AutomationProperties.Name="Parcel uses region environment" />
-                                <StackPanel Spacing="4" IsVisible="{Binding EnvIsCustom}">
+                                <StackPanel Spacing="{DynamicResource SpacingXS}" IsVisible="{Binding EnvIsCustom}">
                                     <TextBlock Text="This parcel has a custom EEP environment." Opacity="0.8" />
-                                    <Grid ColumnDefinitions="Auto,8,*" RowDefinitions="Auto,Auto" Margin="0,4,0,0">
+                                    <Grid ColumnDefinitions="Auto,8,*" RowDefinitions="Auto,Auto" Margin="{DynamicResource GutterTop4}">
                                         <TextBlock Grid.Row="0" Grid.Column="0" Text="Day Length:" FontWeight="SemiBold" />
                                         <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding EnvDayLength}"
                                                    AutomationProperties.Name="Day length" />
@@ -733,10 +733,10 @@
                         </Border>
 
                         <!-- Legacy WindLight -->
-                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="12">
-                            <StackPanel Spacing="4">
+                        <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}">
+                            <StackPanel Spacing="{DynamicResource SpacingXS}">
                                 <TextBlock Text="Legacy WindLight" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
-                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingS}">
                                     <TextBlock Text="&#x2713;" IsVisible="{Binding EnvHasLegacyWindLight}" Foreground="LimeGreen" />
                                     <TextBlock Text="&#x2717;" IsVisible="{Binding !EnvHasLegacyWindLight}" Foreground="Tomato" />
                                     <TextBlock Text="Available" IsVisible="{Binding EnvHasLegacyWindLight}"

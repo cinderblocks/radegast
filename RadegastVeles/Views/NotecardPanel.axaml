@@ -11,16 +11,16 @@
              x:DataType="vm:NotecardViewModel"
              AutomationProperties.Name="Notecard editor">
     <DockPanel DragDrop.AllowDrop="True">
-        <Border DockPanel.Dock="Top" BorderThickness="0,0,0,1" Padding="4,2">
+        <Border DockPanel.Dock="Top" BorderThickness="0,0,0,1" Padding="{DynamicResource ControlPaddingTight}">
             <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
-                <TextBlock Text="{Binding NotecardName}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,8,0" AutomationProperties.Name="Notecard name" />
-                <Button Content="Save" Command="{Binding SaveCommand}" Margin="0,0,4,0" MinWidth="60" AutomationProperties.Name="Save notecard" />
-                <Button Content="Refresh" Command="{Binding RefreshCommand}" Margin="0,0,8,0" MinWidth="60" AutomationProperties.Name="Refresh notecard" />
-                <Button x:Name="BtnDetach" Content="&#x23CF; Detach" Margin="0,0,4,0" MinWidth="72" AutomationProperties.Name="Detach notecard editor to its own window" />
-                <Button x:Name="BtnClose" Content="&#x2715; Close" Margin="0,0,4,0" MinWidth="64" AutomationProperties.Name="Close notecard editor" />
+                <TextBlock Text="{Binding NotecardName}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="{DynamicResource GutterRight8}" AutomationProperties.Name="Notecard name" />
+                <Button Content="Save" Command="{Binding SaveCommand}" Margin="{DynamicResource GutterRight4}" MinWidth="60" AutomationProperties.Name="Save notecard" />
+                <Button Content="Refresh" Command="{Binding RefreshCommand}" Margin="{DynamicResource GutterRight8}" MinWidth="60" AutomationProperties.Name="Refresh notecard" />
+                <Button x:Name="BtnDetach" Content="&#x23CF; Detach" Margin="{DynamicResource GutterRight4}" MinWidth="72" AutomationProperties.Name="Detach notecard editor to its own window" />
+                <Button x:Name="BtnClose" Content="&#x2715; Close" Margin="{DynamicResource GutterRight4}" MinWidth="64" AutomationProperties.Name="Close notecard editor" />
             </WrapPanel>
         </Border>
-        <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto" Margin="4,2">
+        <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto" Margin="{DynamicResource ControlPaddingTight}">
             <TextBlock Grid.Column="0" Text="{Binding StatusText}" VerticalAlignment="Center" AutomationProperties.Name="Notecard editor status" />
             <ProgressBar Grid.Column="1" IsVisible="{Binding IsLoading}" IsIndeterminate="True" Width="80" Height="8" VerticalAlignment="Center" AutomationProperties.Name="Loading indicator" />
         </Grid>
@@ -33,14 +33,14 @@
         </ContentControl>
         <Border DockPanel.Dock="Bottom"
                 IsVisible="{Binding HasEmbeddedItems}"
-                Background="#14FFFFFF" BorderThickness="0,1,0,0" Padding="6,4"
+                Background="#14FFFFFF" BorderThickness="0,1,0,0" Padding="{DynamicResource ControlPaddingMedium}"
                 AutomationProperties.Name="Embedded items">
-            <StackPanel Spacing="4">
+            <StackPanel Spacing="{DynamicResource SpacingXS}">
                 <TextBlock Text="Embedded Items" FontSize="11" Foreground="{DynamicResource VelesMutedForeground}" FontWeight="SemiBold" />
                 <ItemsControl ItemsSource="{Binding EmbeddedItems}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="vm:EmbeddedNotecardItem">
-                            <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,2">
+                            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingS}" Margin="{DynamicResource ListItemMarginTight}">
                                 <TextBlock Text="{Binding TypeLabel}" FontSize="11" Foreground="{DynamicResource VelesMutedForeground}"
                                            VerticalAlignment="Center" MinWidth="60" />
                                 <TextBlock Text="{Binding Name}" VerticalAlignment="Center"

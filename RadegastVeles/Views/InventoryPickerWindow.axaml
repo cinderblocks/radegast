@@ -19,9 +19,9 @@
     <DockPanel>
 
         <!-- Bottom action bar -->
-        <Border DockPanel.Dock="Bottom" Padding="10,8" Background="#18FFFFFF">
+        <Border DockPanel.Dock="Bottom" Padding="{DynamicResource ControlPaddingLarge}" Background="#18FFFFFF">
             <DockPanel>
-                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="{DynamicResource SpacingM}">
                     <Button Content="Select" Command="{Binding SelectCommand}" MinWidth="80"
                             IsDefault="True"
                             AutomationProperties.Name="Select item" />
@@ -36,7 +36,7 @@
         </Border>
 
         <!-- Top: filter box + loading + status -->
-        <StackPanel DockPanel.Dock="Top" Margin="8,8,8,4" Spacing="4">
+        <StackPanel DockPanel.Dock="Top" Margin="8,8,8,4" Spacing="{DynamicResource SpacingXS}">
             <TextBox x:Name="FilterBox"
                      Text="{Binding FilterText}"
                      PlaceholderText="Filter by name&#x2026;"

@@ -11,8 +11,8 @@
              AutomationProperties.Name="Land holdings panel">
 
     <DockPanel>
-        <Border DockPanel.Dock="Top" Background="#18FFFFFF" Padding="8">
-            <StackPanel Orientation="Horizontal" Spacing="8">
+        <Border DockPanel.Dock="Top" Background="#18FFFFFF" Padding="{DynamicResource PanelInset}">
+            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingM}">
                 <TextBlock Text="My Land Holdings" FontSize="16" FontWeight="SemiBold"
                            VerticalAlignment="Center" />
                 <Button Content="Refresh" Command="{Binding RefreshCommand}"
@@ -24,7 +24,7 @@
             </StackPanel>
         </Border>
 
-        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="12">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="{DynamicResource PanelInsetXL}">
             <StackPanel Spacing="16">
 
                 <TextBlock Text="Searching…" IsVisible="{Binding IsLoading}"
@@ -32,7 +32,7 @@
                            AutomationProperties.Name="Loading indicator" />
 
                 <!-- Personal Land -->
-                <StackPanel Spacing="4">
+                <StackPanel Spacing="{DynamicResource SpacingXS}">
                     <TextBlock Text="Personal Land" FontSize="14" FontWeight="SemiBold" />
                     <TextBlock Text="No personal land." Opacity="0.6" FontStyle="Italic"
                                IsVisible="{Binding !HasPersonalParcels}"
@@ -41,16 +41,16 @@
                                   IsVisible="{Binding HasPersonalParcels}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="vm:LandHoldingEntry">
-                                <Border Background="#18FFFFFF" CornerRadius="6" Padding="10" Margin="0,0,0,4">
+                                <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetL}" Margin="{DynamicResource GutterBottom4}">
                                     <Grid ColumnDefinitions="*,Auto">
-                                        <StackPanel Grid.Column="0" Spacing="2">
+                                        <StackPanel Grid.Column="0" Spacing="{DynamicResource SpacingXXS}">
                                             <TextBlock Text="{Binding Name}" FontWeight="Bold"
                                                        TextWrapping="Wrap"
                                                        AutomationProperties.Name="Parcel name" />
                                             <TextBlock Text="{Binding LocationDisplay}" FontSize="11" Opacity="0.7"
                                                        AutomationProperties.Name="Parcel location" />
                                         </StackPanel>
-                                        <StackPanel Grid.Column="1" Spacing="2" HorizontalAlignment="Right">
+                                        <StackPanel Grid.Column="1" Spacing="{DynamicResource SpacingXXS}" HorizontalAlignment="Right">
                                             <TextBlock Text="{Binding AreaDisplay}" FontSize="12"
                                                        HorizontalAlignment="Right"
                                                        AutomationProperties.Name="Parcel area" />
@@ -66,7 +66,7 @@
                 </StackPanel>
 
                 <!-- Group Land -->
-                <StackPanel Spacing="4">
+                <StackPanel Spacing="{DynamicResource SpacingXS}">
                     <TextBlock Text="Group Land" FontSize="14" FontWeight="SemiBold" />
                     <TextBlock Text="(none)" Opacity="0.6" FontStyle="Italic"
                                IsVisible="{Binding !HasGroupParcels}"
@@ -75,9 +75,9 @@
                                   IsVisible="{Binding HasGroupParcels}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="vm:LandHoldingEntry">
-                                <Border Background="#18FFFFFF" CornerRadius="6" Padding="10" Margin="0,0,0,4">
+                                <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetL}" Margin="{DynamicResource GutterBottom4}">
                                     <Grid ColumnDefinitions="*,Auto">
-                                        <StackPanel Grid.Column="0" Spacing="2">
+                                        <StackPanel Grid.Column="0" Spacing="{DynamicResource SpacingXXS}">
                                             <TextBlock Text="{Binding Name}" FontWeight="Bold"
                                                        TextWrapping="Wrap"
                                                        AutomationProperties.Name="Parcel name" />
@@ -87,7 +87,7 @@
                                                        FontStyle="Italic"
                                                        AutomationProperties.Name="Group name" />
                                         </StackPanel>
-                                        <StackPanel Grid.Column="1" Spacing="2" HorizontalAlignment="Right">
+                                        <StackPanel Grid.Column="1" Spacing="{DynamicResource SpacingXXS}" HorizontalAlignment="Right">
                                             <TextBlock Text="{Binding AreaDisplay}" FontSize="12"
                                                        HorizontalAlignment="Right"
                                                        AutomationProperties.Name="Parcel area" />
@@ -103,12 +103,12 @@
                 </StackPanel>
 
                 <!-- Group Land Contributions -->
-                <StackPanel Spacing="4" IsVisible="{Binding HasGroupContributions}">
+                <StackPanel Spacing="{DynamicResource SpacingXS}" IsVisible="{Binding HasGroupContributions}">
                     <TextBlock Text="Group Land Contributions" FontSize="14" FontWeight="SemiBold" />
                     <ItemsControl ItemsSource="{Binding GroupContributions}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="vm:GroupContributionEntry">
-                                <Border Background="#18FFFFFF" CornerRadius="6" Padding="10" Margin="0,0,0,4">
+                                <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetL}" Margin="{DynamicResource GutterBottom4}">
                                     <Grid ColumnDefinitions="*,Auto">
                                         <TextBlock Grid.Column="0" Text="{Binding GroupName}"
                                                    VerticalAlignment="Center"

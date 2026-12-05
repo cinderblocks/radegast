@@ -14,7 +14,7 @@
     <DockPanel>
 
         <!-- Toolbar -->
-        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="6" Margin="6,4">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="{DynamicResource SpacingS}" Margin="{DynamicResource ControlPaddingMedium}">
             <Button Content="Sync Listings"
                     Command="{Binding SyncListingsCommand}"
                     AutomationProperties.Name="Sync marketplace listings" />
@@ -23,17 +23,17 @@
         </StackPanel>
 
         <!-- Detail panel for selected listing -->
-        <Border DockPanel.Dock="Right" Width="260" Padding="8"
+        <Border DockPanel.Dock="Right" Width="260" Padding="{DynamicResource PanelInset}"
                 BorderThickness="1,0,0,0" BorderBrush="{DynamicResource SystemBaseMediumLowColor}">
             <ScrollViewer>
-                <StackPanel Spacing="6">
+                <StackPanel Spacing="{DynamicResource SpacingS}">
                     <TextBlock Text="Listing Details" FontWeight="SemiBold" FontSize="13" />
 
                     <TextBlock Text="{Binding SelectedListing.FolderName, TargetNullValue='(none selected)', FallbackValue='(none selected)'}"
                                FontSize="12" TextWrapping="Wrap"
                                AutomationProperties.Name="Selected listing folder name" />
 
-                    <StackPanel Orientation="Horizontal" Spacing="4"
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}"
                                 IsVisible="{Binding SelectedListing, Converter={x:Static ObjectConverters.IsNotNull}}">
                         <TextBlock Text="{Binding SelectedListing.StatusBadgeText}" FontSize="11" VerticalAlignment="Center" />
                         <TextBlock Text="{Binding SelectedListing.StatusLabel}" FontSize="11" VerticalAlignment="Center"
@@ -42,7 +42,7 @@
 
                     <Separator IsVisible="{Binding SelectedListing, Converter={x:Static ObjectConverters.IsNotNull}}" />
 
-                    <StackPanel Spacing="4"
+                    <StackPanel Spacing="{DynamicResource SpacingXS}"
                                 IsVisible="{Binding SelectedListing, Converter={x:Static ObjectConverters.IsNotNull}}">
                         <TextBlock Text="{Binding SelectedListing.LocalStockCount, StringFormat='Local stock: {0}', FallbackValue=''}"
                                    AutomationProperties.Name="Local stock count" />
@@ -55,7 +55,7 @@
                                    AutomationProperties.Name="Last sync time" />
                     </StackPanel>
 
-                    <Border Background="DarkOrange" CornerRadius="3" Padding="6,4"
+                    <Border Background="DarkOrange" CornerRadius="3" Padding="{DynamicResource ControlPaddingMedium}"
                             IsVisible="{Binding SelectedListing.HasValidationWarnings, FallbackValue=False}">
                         <TextBlock Text="{Binding SelectedListing.ValidationSummary}" FontSize="10"
                                    Foreground="White" TextWrapping="Wrap"
@@ -73,27 +73,27 @@
                         <Button Content="Activate"
                                 Command="{Binding ActivateListingCommand}"
                                 CommandParameter="{Binding SelectedListing}"
-                                Margin="0,0,4,4"
+                                Margin="{DynamicResource GutterRightBottom4}"
                                 AutomationProperties.Name="Activate listing" />
                         <Button Content="Deactivate"
                                 Command="{Binding DeactivateListingCommand}"
                                 CommandParameter="{Binding SelectedListing}"
-                                Margin="0,0,4,4"
+                                Margin="{DynamicResource GutterRightBottom4}"
                                 AutomationProperties.Name="Deactivate listing" />
                         <Button Content="Register"
                                 Command="{Binding CreateListingCommand}"
                                 CommandParameter="{Binding SelectedListing}"
-                                Margin="0,0,4,4"
+                                Margin="{DynamicResource GutterRightBottom4}"
                                 AutomationProperties.Name="Register listing with SLM" />
                         <Button Content="Delete"
                                 Command="{Binding DeleteListingCommand}"
                                 CommandParameter="{Binding SelectedListing}"
-                                Margin="0,0,4,4"
+                                Margin="{DynamicResource GutterRightBottom4}"
                                 AutomationProperties.Name="Delete listing from SLM" />
                         <Button Content="Web"
                                 Command="{Binding OpenListingOnWebCommand}"
                                 CommandParameter="{Binding SelectedListing}"
-                                Margin="0,0,4,4"
+                                Margin="{DynamicResource GutterRightBottom4}"
                                 AutomationProperties.Name="Open listing on marketplace website" />
                     </WrapPanel>
                 </StackPanel>
@@ -114,7 +114,7 @@
                      SelectedItem="{Binding SelectedListing}"
                      IsVisible="{Binding SelectedFilterIndex, Converter={x:Static vm:MarketplaceFilterConverters.IsAll}}"
                      AutomationProperties.Name="All listings"
-                     Margin="4,0">
+                     Margin="{DynamicResource SideInset4}">
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:MarketplaceListingRecord">
                         <views:MarketplaceListingRow />
@@ -126,7 +126,7 @@
                      SelectedItem="{Binding SelectedListing}"
                      IsVisible="{Binding SelectedFilterIndex, Converter={x:Static vm:MarketplaceFilterConverters.IsActive}}"
                      AutomationProperties.Name="Active listings"
-                     Margin="4,0">
+                     Margin="{DynamicResource SideInset4}">
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:MarketplaceListingRecord">
                         <views:MarketplaceListingRow />
@@ -138,7 +138,7 @@
                      SelectedItem="{Binding SelectedListing}"
                      IsVisible="{Binding SelectedFilterIndex, Converter={x:Static vm:MarketplaceFilterConverters.IsInactive}}"
                      AutomationProperties.Name="Inactive listings"
-                     Margin="4,0">
+                     Margin="{DynamicResource SideInset4}">
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:MarketplaceListingRecord">
                         <views:MarketplaceListingRow />
@@ -150,7 +150,7 @@
                      SelectedItem="{Binding SelectedListing}"
                      IsVisible="{Binding SelectedFilterIndex, Converter={x:Static vm:MarketplaceFilterConverters.IsUnassociated}}"
                      AutomationProperties.Name="Unregistered listings"
-                     Margin="4,0">
+                     Margin="{DynamicResource SideInset4}">
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:MarketplaceListingRecord">
                         <views:MarketplaceListingRow />

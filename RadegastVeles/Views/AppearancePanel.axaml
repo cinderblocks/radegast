@@ -16,11 +16,11 @@
 
         <!-- Hover height + action bar -->
         <Border DockPanel.Dock="Bottom" Padding="6,6,6,4">
-            <StackPanel Spacing="6">
+            <StackPanel Spacing="{DynamicResource SpacingS}">
                 <Grid ColumnDefinitions="Auto,*,8,52,8,Auto" VerticalAlignment="Center"
                       AutomationProperties.Name="Hover height">
                     <TextBlock Grid.Column="0" Text="Hover Height"
-                               VerticalAlignment="Center" Margin="0,0,8,0"
+                               VerticalAlignment="Center" Margin="{DynamicResource GutterRight8}"
                                FontSize="12" />
                     <Slider Grid.Column="1"
                             Minimum="-2" Maximum="2"
@@ -41,15 +41,15 @@
                 </Grid>
                 <Grid ColumnDefinitions="Auto,Auto,Auto,*">
                     <Button Grid.Column="0" Content="⟳ Refresh" Command="{Binding RefreshCommand}"
-                            Margin="0,0,4,0" AutomationProperties.Name="Refresh appearance" />
+                            Margin="{DynamicResource GutterRight4}" AutomationProperties.Name="Refresh appearance" />
                     <Button Grid.Column="1" Content="Rebake" Command="{Binding RebakeTexturesCommand}"
                             ToolTip.Tip="Rebake avatar textures"
                             AutomationProperties.Name="Rebake textures" />
                     <Border Grid.Column="2"
                             IsVisible="{Binding ReportedComplexityText, Converter={x:Static sconv:StringConverters.IsNotNullOrEmpty}}"
-                            Background="#12FFFFFF" CornerRadius="4" Padding="6,3" Margin="8,0,0,0"
+                            Background="#12FFFFFF" CornerRadius="4" Padding="{DynamicResource ControlPaddingMedium}" Margin="{DynamicResource GutterLeft8}"
                             ToolTip.Tip="Your rendering complexity as reported back by nearby viewers via the region's AvatarRenderInfo capability — matches Second Life's Appearance floater. Blank if no one nearby has reported you yet.">
-                        <StackPanel Orientation="Horizontal" Spacing="4">
+                        <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
                             <TextBlock Text="Reported Complexity:" FontSize="11"
                                        Foreground="{DynamicResource VelesMutedForeground}" />
                             <TextBlock Text="{Binding ReportedComplexityText}" FontSize="11" FontFamily="Monospace"
@@ -57,7 +57,7 @@
                         </StackPanel>
                     </Border>
                     <TextBlock Grid.Column="3" Text="{Binding StatusText}"
-                               VerticalAlignment="Center" Margin="8,0,0,0"
+                               VerticalAlignment="Center" Margin="{DynamicResource GutterLeft8}"
                                FontSize="11" Foreground="{DynamicResource VelesMutedForeground}"
                                TextTrimming="CharacterEllipsis"
                                AutomationProperties.Name="Appearance status" />
@@ -66,12 +66,12 @@
         </Border>
 
         <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-            <StackPanel Spacing="6" Margin="6">
+            <StackPanel Spacing="{DynamicResource SpacingS}" Margin="6">
 
                 <!-- Body Parts -->
                 <Border IsVisible="{Binding HasBodyParts}"
-                        Background="#12FFFFFF" CornerRadius="6" Padding="8">
-                    <StackPanel Spacing="4">
+                        Background="#12FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInset}">
+                    <StackPanel Spacing="{DynamicResource SpacingXS}">
                         <TextBlock Text="BODY PARTS"
                                    FontSize="11" FontWeight="SemiBold" Opacity="0.6"
                                    AutomationProperties.Name="Body parts section" />
@@ -79,11 +79,11 @@
                                       AutomationProperties.Name="Body parts list">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="vm:AppearanceItem">
-                                    <Grid ColumnDefinitions="22,*,28" VerticalAlignment="Center" Margin="0,2">
+                                    <Grid ColumnDefinitions="22,*,28" VerticalAlignment="Center" Margin="{DynamicResource ListItemMarginTight}">
                                         <TextBlock Grid.Column="0" Text="{Binding Icon}"
                                                    FontSize="13" VerticalAlignment="Center"
                                                    AutomationProperties.Name="{Binding SlotLabel}" />
-                                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0">
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="{DynamicResource SideInset4}">
                                             <TextBlock Text="{Binding Name}"
                                                        TextTrimming="CharacterEllipsis"
                                                        AutomationProperties.Name="{Binding Name}" />
@@ -101,8 +101,8 @@
 
                 <!-- Clothing -->
                 <Border IsVisible="{Binding HasClothing}"
-                        Background="#12FFFFFF" CornerRadius="6" Padding="8">
-                    <StackPanel Spacing="4">
+                        Background="#12FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInset}">
+                    <StackPanel Spacing="{DynamicResource SpacingXS}">
                         <TextBlock Text="CLOTHING"
                                    FontSize="11" FontWeight="SemiBold" Opacity="0.6"
                                    AutomationProperties.Name="Clothing section" />
@@ -110,11 +110,11 @@
                                       AutomationProperties.Name="Clothing list">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="vm:AppearanceItem">
-                                    <Grid ColumnDefinitions="22,*,28" VerticalAlignment="Center" Margin="0,2">
+                                    <Grid ColumnDefinitions="22,*,28" VerticalAlignment="Center" Margin="{DynamicResource ListItemMarginTight}">
                                         <TextBlock Grid.Column="0" Text="{Binding Icon}"
                                                    FontSize="13" VerticalAlignment="Center"
                                                    AutomationProperties.Name="{Binding SlotLabel}" />
-                                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0">
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="{DynamicResource SideInset4}">
                                             <TextBlock Text="{Binding Name}"
                                                        TextTrimming="CharacterEllipsis"
                                                        AutomationProperties.Name="{Binding Name}" />
@@ -139,8 +139,8 @@
 
                 <!-- Attachments -->
                 <Border IsVisible="{Binding HasAttachments}"
-                        Background="#12FFFFFF" CornerRadius="6" Padding="8">
-                    <StackPanel Spacing="4">
+                        Background="#12FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInset}">
+                    <StackPanel Spacing="{DynamicResource SpacingXS}">
                         <TextBlock Text="ATTACHMENTS"
                                    FontSize="11" FontWeight="SemiBold" Opacity="0.6"
                                    AutomationProperties.Name="Attachments section" />
@@ -148,11 +148,11 @@
                                       AutomationProperties.Name="Attachments list">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="vm:AppearanceItem">
-                                    <Grid ColumnDefinitions="22,*,28" VerticalAlignment="Center" Margin="0,2">
+                                    <Grid ColumnDefinitions="22,*,28" VerticalAlignment="Center" Margin="{DynamicResource ListItemMarginTight}">
                                         <TextBlock Grid.Column="0" Text="{Binding Icon}"
                                                    FontSize="13" VerticalAlignment="Center"
                                                    AutomationProperties.Name="{Binding SlotLabel}" />
-                                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0">
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="{DynamicResource SideInset4}">
                                             <TextBlock Text="{Binding Name}"
                                                        TextTrimming="CharacterEllipsis"
                                                        AutomationProperties.Name="{Binding Name}" />

@@ -28,19 +28,19 @@
         <!-- Right panel -->
         <DockPanel Grid.Column="2">
             <!-- Status -->
-            <StackPanel DockPanel.Dock="Bottom" Margin="4">
-                <TextBlock Text="{Binding StatusText}" Margin="0,4" AutomationProperties.Name="Map status" />
+            <StackPanel DockPanel.Dock="Bottom" Margin="{DynamicResource RowInset4}">
+                <TextBlock Text="{Binding StatusText}" Margin="{DynamicResource ListItemMargin}" AutomationProperties.Name="Map status" />
                 <ProgressBar IsIndeterminate="{Binding IsTeleporting}" IsVisible="{Binding IsTeleporting}" Height="8" AutomationProperties.Name="Teleport progress" />
             </StackPanel>
 
             <!-- Main controls -->
-            <ScrollViewer Padding="4">
-                <StackPanel Spacing="8">
+            <ScrollViewer Padding="{DynamicResource RowInset4}">
+                <StackPanel Spacing="{DynamicResource SpacingM}">
                     <!-- Region search -->
                     <TextBlock Text="Region Search" FontWeight="SemiBold" />
                     <Grid ColumnDefinitions="*,Auto">
                         <TextBox Grid.Column="0" x:Name="TxtRegionSearch" Text="{Binding RegionSearch, Mode=TwoWay}" PlaceholderText="Region name..." AutomationProperties.Name="Region search input" />
-                        <Button Grid.Column="1" Content="Search" Command="{Binding SearchCommand}" Margin="4,0,0,0" AutomationProperties.Name="Search for region" />
+                        <Button Grid.Column="1" Content="Search" Command="{Binding SearchCommand}" Margin="{DynamicResource GutterLeft4}" AutomationProperties.Name="Search for region" />
                     </Grid>
 
                     <!-- Region results -->
@@ -66,22 +66,22 @@
                     <!-- Coordinates -->
                     <TextBlock Text="Coordinates" FontWeight="SemiBold" />
                     <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto">
-                        <TextBlock Grid.Row="0" Grid.Column="0" Text="X" Margin="0,0,4,0" />
-                        <TextBlock Grid.Row="0" Grid.Column="1" Text="Y" Margin="4,0,4,0" />
-                        <TextBlock Grid.Row="0" Grid.Column="2" Text="Z" Margin="4,0,0,0" />
-                        <NumericUpDown Grid.Row="1" Grid.Column="0" Value="{Binding CoordX}" Minimum="0" Maximum="256" ShowButtonSpinner="False" Margin="0,0,4,0" AutomationProperties.Name="X coordinate" />
-                        <NumericUpDown Grid.Row="1" Grid.Column="1" Value="{Binding CoordY}" Minimum="0" Maximum="256" ShowButtonSpinner="False" Margin="4,0,4,0" AutomationProperties.Name="Y coordinate" />
-                        <NumericUpDown Grid.Row="1" Grid.Column="2" Value="{Binding CoordZ}" Minimum="0" Maximum="4096" ShowButtonSpinner="False" Margin="4,0,0,0" AutomationProperties.Name="Z coordinate" />
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="X" Margin="{DynamicResource GutterRight4}" />
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="Y" Margin="{DynamicResource SideInset4}" />
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="Z" Margin="{DynamicResource GutterLeft4}" />
+                        <NumericUpDown Grid.Row="1" Grid.Column="0" Value="{Binding CoordX}" Minimum="0" Maximum="256" ShowButtonSpinner="False" Margin="{DynamicResource GutterRight4}" AutomationProperties.Name="X coordinate" />
+                        <NumericUpDown Grid.Row="1" Grid.Column="1" Value="{Binding CoordY}" Minimum="0" Maximum="256" ShowButtonSpinner="False" Margin="{DynamicResource SideInset4}" AutomationProperties.Name="Y coordinate" />
+                        <NumericUpDown Grid.Row="1" Grid.Column="2" Value="{Binding CoordZ}" Minimum="0" Maximum="4096" ShowButtonSpinner="False" Margin="{DynamicResource GutterLeft4}" AutomationProperties.Name="Z coordinate" />
                     </Grid>
 
                     <!-- Action buttons -->
                     <WrapPanel Orientation="Horizontal" HorizontalAlignment="Stretch">
-                        <Button Content="&#x2708; Teleport" Command="{Binding TeleportCommand}" IsEnabled="{Binding CanTeleport}" Margin="0,0,4,4" MinWidth="80" AutomationProperties.Name="Teleport to destination" />
-                        <Button Content="Go Home" Command="{Binding GoHomeCommand}" Margin="0,0,4,4" MinWidth="80" AutomationProperties.Name="Teleport home" />
+                        <Button Content="&#x2708; Teleport" Command="{Binding TeleportCommand}" IsEnabled="{Binding CanTeleport}" Margin="{DynamicResource GutterRightBottom4}" MinWidth="80" AutomationProperties.Name="Teleport to destination" />
+                        <Button Content="Go Home" Command="{Binding GoHomeCommand}" Margin="{DynamicResource GutterRightBottom4}" MinWidth="80" AutomationProperties.Name="Teleport home" />
                     </WrapPanel>
                     <WrapPanel Orientation="Horizontal" HorizontalAlignment="Stretch">
-                        <Button Content="My Position" Command="{Binding GoToMyPositionCommand}" Margin="0,0,4,4" MinWidth="80" AutomationProperties.Name="Center map on my position" />
-                        <Button Content="Destination" Command="{Binding GoToDestinationCommand}" Margin="0,0,4,4" MinWidth="80" AutomationProperties.Name="Center map on destination" />
+                        <Button Content="My Position" Command="{Binding GoToMyPositionCommand}" Margin="{DynamicResource GutterRightBottom4}" MinWidth="80" AutomationProperties.Name="Center map on my position" />
+                        <Button Content="Destination" Command="{Binding GoToDestinationCommand}" Margin="{DynamicResource GutterRightBottom4}" MinWidth="80" AutomationProperties.Name="Center map on destination" />
                     </WrapPanel>
                     <Button Content="Refresh" Command="{Binding RefreshCommand}" MinWidth="80" AutomationProperties.Name="Refresh map data" />
 

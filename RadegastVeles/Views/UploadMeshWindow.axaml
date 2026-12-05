@@ -17,9 +17,9 @@
     <DockPanel LastChildFill="True">
 
         <!-- Bottom button bar -->
-        <Border DockPanel.Dock="Bottom" Padding="8" BorderThickness="0,1,0,0"
+        <Border DockPanel.Dock="Bottom" Padding="{DynamicResource PanelInset}" BorderThickness="0,1,0,0"
                 BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}">
-            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingM}" HorizontalAlignment="Right">
                 <Button x:Name="BrowseButton"
                         Content="Browse..."
                         MinWidth="90"
@@ -43,7 +43,7 @@
         </Border>
 
         <!-- Main content -->
-        <StackPanel Margin="10" Spacing="8">
+        <StackPanel Margin="{DynamicResource PanelInsetL}" Spacing="{DynamicResource SpacingM}">
 
             <!-- Include images option -->
             <CheckBox IsChecked="{Binding IncludeImages, Mode=TwoWay}"

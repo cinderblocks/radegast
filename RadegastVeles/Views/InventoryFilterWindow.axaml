@@ -13,22 +13,22 @@
         CanResize="True"
         AutomationProperties.Name="Inventory filter">
     <ScrollViewer>
-        <StackPanel Margin="12" Spacing="10">
+        <StackPanel Margin="{DynamicResource PanelInsetXL}" Spacing="{DynamicResource SpacingL}">
 
             <!-- Item types -->
             <TextBlock Text="Show Item Types" FontWeight="SemiBold" />
             <WrapPanel Orientation="Horizontal">
-                <CheckBox Content="Textures"      IsChecked="{Binding ShowTextures}"      Margin="0,0,8,4" />
-                <CheckBox Content="Snapshots"     IsChecked="{Binding ShowSnapshots}"     Margin="0,0,8,4" />
-                <CheckBox Content="Scripts"       IsChecked="{Binding ShowScripts}"       Margin="0,0,8,4" />
-                <CheckBox Content="Notecards"     IsChecked="{Binding ShowNotecards}"     Margin="0,0,8,4" />
-                <CheckBox Content="Sounds"        IsChecked="{Binding ShowSounds}"        Margin="0,0,8,4" />
-                <CheckBox Content="Objects"       IsChecked="{Binding ShowObjects}"       Margin="0,0,8,4" />
-                <CheckBox Content="Animations"    IsChecked="{Binding ShowAnimations}"    Margin="0,0,8,4" />
-                <CheckBox Content="Gestures"      IsChecked="{Binding ShowGestures}"      Margin="0,0,8,4" />
-                <CheckBox Content="Wearables"     IsChecked="{Binding ShowWearables}"     Margin="0,0,8,4" />
-                <CheckBox Content="Landmarks"     IsChecked="{Binding ShowLandmarks}"     Margin="0,0,8,4" />
-                <CheckBox Content="Calling Cards" IsChecked="{Binding ShowCallingCards}"  Margin="0,0,8,4" />
+                <CheckBox Content="Textures"      IsChecked="{Binding ShowTextures}"      Margin="{DynamicResource GutterRightBottom8}" />
+                <CheckBox Content="Snapshots"     IsChecked="{Binding ShowSnapshots}"     Margin="{DynamicResource GutterRightBottom8}" />
+                <CheckBox Content="Scripts"       IsChecked="{Binding ShowScripts}"       Margin="{DynamicResource GutterRightBottom8}" />
+                <CheckBox Content="Notecards"     IsChecked="{Binding ShowNotecards}"     Margin="{DynamicResource GutterRightBottom8}" />
+                <CheckBox Content="Sounds"        IsChecked="{Binding ShowSounds}"        Margin="{DynamicResource GutterRightBottom8}" />
+                <CheckBox Content="Objects"       IsChecked="{Binding ShowObjects}"       Margin="{DynamicResource GutterRightBottom8}" />
+                <CheckBox Content="Animations"    IsChecked="{Binding ShowAnimations}"    Margin="{DynamicResource GutterRightBottom8}" />
+                <CheckBox Content="Gestures"      IsChecked="{Binding ShowGestures}"      Margin="{DynamicResource GutterRightBottom8}" />
+                <CheckBox Content="Wearables"     IsChecked="{Binding ShowWearables}"     Margin="{DynamicResource GutterRightBottom8}" />
+                <CheckBox Content="Landmarks"     IsChecked="{Binding ShowLandmarks}"     Margin="{DynamicResource GutterRightBottom8}" />
+                <CheckBox Content="Calling Cards" IsChecked="{Binding ShowCallingCards}"  Margin="{DynamicResource GutterRightBottom8}" />
             </WrapPanel>
 
             <Separator />
@@ -36,9 +36,9 @@
             <!-- Date range -->
             <CheckBox Content="Filter by Creation Date" IsChecked="{Binding FilterByDate}" FontWeight="SemiBold" />
             <Grid ColumnDefinitions="40,*" RowDefinitions="Auto,Auto" IsEnabled="{Binding FilterByDate}" Margin="16,0,0,0">
-                <TextBlock Grid.Row="0" Grid.Column="0" Text="From:" VerticalAlignment="Center" Margin="0,0,4,4" />
-                <CalendarDatePicker Grid.Row="0" Grid.Column="1" SelectedDate="{Binding DateFrom}" Margin="0,0,0,4" />
-                <TextBlock Grid.Row="1" Grid.Column="0" Text="To:" VerticalAlignment="Center" Margin="0,0,4,0" />
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="From:" VerticalAlignment="Center" Margin="{DynamicResource GutterRightBottom4}" />
+                <CalendarDatePicker Grid.Row="0" Grid.Column="1" SelectedDate="{Binding DateFrom}" Margin="{DynamicResource GutterBottom4}" />
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="To:" VerticalAlignment="Center" Margin="{DynamicResource GutterRight4}" />
                 <CalendarDatePicker Grid.Row="1" Grid.Column="1" SelectedDate="{Binding DateTo}" />
             </Grid>
 
@@ -55,7 +55,7 @@
 
             <!-- Permissions -->
             <CheckBox Content="Filter by Owner Permissions" IsChecked="{Binding FilterByPermissions}" FontWeight="SemiBold" />
-            <StackPanel IsEnabled="{Binding FilterByPermissions}" Margin="16,0,0,0" Spacing="4">
+            <StackPanel IsEnabled="{Binding FilterByPermissions}" Margin="16,0,0,0" Spacing="{DynamicResource SpacingXS}">
                 <CheckBox Content="Must have Modify"   IsChecked="{Binding MustHaveModify}" />
                 <CheckBox Content="Must have Copy"     IsChecked="{Binding MustHaveCopy}" />
                 <CheckBox Content="Must have Transfer" IsChecked="{Binding MustHaveTransfer}" />
@@ -65,7 +65,7 @@
 
             <!-- Links -->
             <TextBlock Text="Links" FontWeight="SemiBold" />
-            <StackPanel Spacing="4">
+            <StackPanel Spacing="{DynamicResource SpacingXS}">
                 <CheckBox Content="Links only (show only linked items)" IsChecked="{Binding LinksOnly}" />
                 <CheckBox Content="Hide links (exclude linked items)"   IsChecked="{Binding HideLinks}" />
             </StackPanel>
@@ -73,7 +73,7 @@
             <Separator />
 
             <!-- Actions -->
-            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingM}" HorizontalAlignment="Right">
                 <Button Content="Clear Filter" Command="{Binding ClearCommand}"
                         MinWidth="100" AutomationProperties.Name="Clear inventory filter" />
                 <Button Content="Apply Filter" Command="{Binding ApplyCommand}"

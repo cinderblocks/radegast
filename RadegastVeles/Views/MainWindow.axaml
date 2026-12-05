@@ -18,7 +18,7 @@
     <DockPanel>
         <!-- Menu bar, with compact global audio controls docked to the right -->
         <DockPanel DockPanel.Dock="Top">
-            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="2"
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="{DynamicResource SpacingXXS}"
                         Margin="6,0" VerticalAlignment="Center"
                         AutomationProperties.Name="Global audio controls">
                 <!-- Parcel audio play/pause -->
@@ -37,7 +37,7 @@
                         AutomationProperties.Name="Audio volume and mute">
                     <Button.Flyout>
                         <Flyout Placement="BottomEdgeAlignedRight">
-                            <StackPanel Width="180" Spacing="8" Margin="4">
+                            <StackPanel Width="180" Spacing="{DynamicResource SpacingM}" Margin="{DynamicResource RowInset4}">
                                 <Grid ColumnDefinitions="*,40">
                                     <Slider Grid.Column="0" Minimum="0" Maximum="100"
                                             Value="{Binding Media.MasterVolume}"
@@ -177,7 +177,7 @@
         </DockPanel>
 
         <!-- Status bar -->
-        <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto,Auto" Margin="4,2" AutomationProperties.Name="Status bar">
+        <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto,Auto" Margin="{DynamicResource ControlPaddingTight}" AutomationProperties.Name="Status bar">
             <Grid.Styles>
                 <Style Selector="Button.locationLink">
                     <Setter Property="Background" Value="Transparent" />
@@ -217,14 +217,14 @@
                 </Style>
             </Grid.Styles>
 
-            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="{DynamicResource SpacingS}" VerticalAlignment="Center">
                 <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" AutomationProperties.Name="Status message" AutomationProperties.LiveSetting="Polite" />
-                <Border Background="Goldenrod" CornerRadius="3" Padding="4,1"
+                <Border Background="Goldenrod" CornerRadius="3" Padding="{DynamicResource ControlPaddingThin}"
                         IsVisible="{Binding IsAway}" VerticalAlignment="Center"
                         AutomationProperties.Name="Away status indicator">
                     <TextBlock Text="Away" FontSize="10" Foreground="White" FontWeight="SemiBold" />
                 </Border>
-                <Border Background="Firebrick" CornerRadius="3" Padding="4,1"
+                <Border Background="Firebrick" CornerRadius="3" Padding="{DynamicResource ControlPaddingThin}"
                         IsVisible="{Binding IsBusy}" VerticalAlignment="Center"
                         AutomationProperties.Name="Busy status indicator">
                     <TextBlock Text="Busy" FontSize="10" Foreground="White" FontWeight="SemiBold" />
@@ -232,8 +232,8 @@
             </StackPanel>
 
             <!-- Voice controls (always visible when voice hardware is available and enabled) -->
-            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center"
-                        Margin="0,0,8,0"
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" VerticalAlignment="Center"
+                        Margin="{DynamicResource GutterRight8}"
                         IsVisible="{Binding Voice.IsVisibleInUI}"
                         AutomationProperties.Name="Voice controls">
                 <!-- Speaking participants (compact icons, only when connected) -->
@@ -241,7 +241,7 @@
                               IsVisible="{Binding Voice.IsConnected}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
-                            <StackPanel Orientation="Horizontal" Spacing="2" />
+                            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXXS}" />
                         </ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
@@ -258,7 +258,7 @@
                         IsVisible="{Binding Voice.PushToTalkButtonVisible}"
                         Classes="ptt"
                         Classes.active="{Binding Voice.IsPushToTalking}"
-                        MinHeight="22" Padding="8,2" FontSize="11"
+                        MinHeight="22" Padding="{DynamicResource ControlPaddingDefault}" FontSize="11"
                         ToolTip.Tip="{Binding Voice.PttButtonTooltip}"
                         AutomationProperties.Name="Push to talk"
                         PointerPressed="OnPttPointerPressed"
@@ -289,7 +289,7 @@
                         AutomationProperties.Name="{Binding Voice.ConnectLabel}" />
             </StackPanel>
 
-            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center"
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" VerticalAlignment="Center"
                         AutomationProperties.Name="Current location">
                 <TextBlock Text="{Binding BalanceText}" VerticalAlignment="Center" FontWeight="SemiBold"
                            IsVisible="{Binding BalanceText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
@@ -311,7 +311,7 @@
                         AutomationProperties.Name="{Binding Chat.ParcelName, StringFormat=Open parcel info for {0}}">
                     <TextBlock Text="{Binding Chat.ParcelName}" />
                 </Button>
-                <Border Background="{Binding Chat.MaturityBrush}" CornerRadius="3" Padding="4,1"
+                <Border Background="{Binding Chat.MaturityBrush}" CornerRadius="3" Padding="{DynamicResource ControlPaddingThin}"
                         IsVisible="{Binding Chat.HasRegionName}" VerticalAlignment="Center">
                     <TextBlock Text="{Binding Chat.MaturityText}" FontSize="10" Foreground="White" />
                 </Border>
@@ -323,13 +323,13 @@
         <TabControl x:Name="MainTabControl" SelectedIndex="{Binding SelectedTabIndex}" AutomationProperties.Name="Console tabs">
             <TabItem AutomationProperties.Name="{Binding Chat.UnreadTabLabel}">
                 <TabItem.Header>
-                    <StackPanel Orientation="Horizontal" Spacing="4">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
                         <TextBlock Text="Nearby" VerticalAlignment="Center" />
                         <TextBlock Text="●" Foreground="OrangeRed" FontSize="8"
                                    VerticalAlignment="Center"
                                    IsVisible="{Binding Chat.HasUnread}"
                                    AutomationProperties.Name="" />
-                        <Button Content="⏏" FontSize="10" Padding="2"
+                        <Button Content="⏏" FontSize="10" Padding="{DynamicResource RowInset2}"
                                 Click="OnUndockChatClick"
                                 ToolTip.Tip="Detach panel to own window"
                                 AutomationProperties.Name="Detach chat panel" />
@@ -345,13 +345,13 @@
             </TabItem>
             <TabItem AutomationProperties.Name="{Binding IM.UnreadTabLabel}">
                 <TabItem.Header>
-                    <StackPanel Orientation="Horizontal" Spacing="4">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
                         <TextBlock Text="IMs" VerticalAlignment="Center" />
                         <TextBlock Text="●" Foreground="OrangeRed" FontSize="8"
                                    VerticalAlignment="Center"
                                    IsVisible="{Binding IM.HasUnread}"
                                    AutomationProperties.Name="" />
-                        <Button Content="⏏" FontSize="10" Padding="2"
+                        <Button Content="⏏" FontSize="10" Padding="{DynamicResource RowInset2}"
                                 Click="OnUndockIMClick"
                                 ToolTip.Tip="Detach panel to own window"
                                 AutomationProperties.Name="Detach IM panel" />
@@ -367,9 +367,9 @@
             </TabItem>
             <TabItem AutomationProperties.Name="World map tab">
                 <TabItem.Header>
-                    <StackPanel Orientation="Horizontal" Spacing="4">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
                         <TextBlock Text="World Map" VerticalAlignment="Center" />
-                        <Button Content="⏏" FontSize="10" Padding="2"
+                        <Button Content="⏏" FontSize="10" Padding="{DynamicResource RowInset2}"
                                 Click="OnUndockMapClick"
                                 ToolTip.Tip="Detach panel to own window"
                                 AutomationProperties.Name="Detach map panel" />
@@ -385,9 +385,9 @@
             </TabItem>
             <TabItem AutomationProperties.Name="Objects tab">
                 <TabItem.Header>
-                    <StackPanel Orientation="Horizontal" Spacing="4">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
                         <TextBlock Text="Objects" VerticalAlignment="Center" />
-                        <Button Content="⏏" FontSize="10" Padding="2"
+                        <Button Content="⏏" FontSize="10" Padding="{DynamicResource RowInset2}"
                                 Click="OnUndockObjectsClick"
                                 ToolTip.Tip="Detach panel to own window"
                                 AutomationProperties.Name="Detach objects panel" />
@@ -403,9 +403,9 @@
             </TabItem>
             <TabItem AutomationProperties.Name="Inventory tab">
                 <TabItem.Header>
-                    <StackPanel Orientation="Horizontal" Spacing="4">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
                         <TextBlock Text="Inventory" VerticalAlignment="Center" />
-                        <Button Content="⏏" FontSize="10" Padding="2"
+                        <Button Content="⏏" FontSize="10" Padding="{DynamicResource RowInset2}"
                                 Click="OnUndockInventoryClick"
                                 ToolTip.Tip="Detach panel to own window"
                                 AutomationProperties.Name="Detach inventory panel" />
@@ -421,9 +421,9 @@
             </TabItem>
             <TabItem AutomationProperties.Name="Friends tab">
                 <TabItem.Header>
-                    <StackPanel Orientation="Horizontal" Spacing="4">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
                         <TextBlock Text="Friends" VerticalAlignment="Center" />
-                        <Button Content="⏏" FontSize="10" Padding="2"
+                        <Button Content="⏏" FontSize="10" Padding="{DynamicResource RowInset2}"
                                 Click="OnUndockFriendsClick"
                                 ToolTip.Tip="Detach panel to own window"
                                 AutomationProperties.Name="Detach friends panel" />
@@ -439,9 +439,9 @@
             </TabItem>
             <TabItem AutomationProperties.Name="Groups tab">
                 <TabItem.Header>
-                    <StackPanel Orientation="Horizontal" Spacing="4">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
                         <TextBlock Text="Groups" VerticalAlignment="Center" />
-                        <Button Content="⏏" FontSize="10" Padding="2"
+                        <Button Content="⏏" FontSize="10" Padding="{DynamicResource RowInset2}"
                                 Click="OnUndockGroupsClick"
                                 ToolTip.Tip="Detach panel to own window"
                                 AutomationProperties.Name="Detach groups panel" />
@@ -458,9 +458,9 @@
             <TabItem AutomationProperties.Name="Region performance tab"
                      IsVisible="{Binding IsRegionTabOpen}">
                 <TabItem.Header>
-                    <StackPanel Orientation="Horizontal" Spacing="4">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
                         <TextBlock Text="Region" VerticalAlignment="Center" />
-                        <Button Content="✕" FontSize="10" Padding="2"
+                        <Button Content="✕" FontSize="10" Padding="{DynamicResource RowInset2}"
                                 Click="OnCloseRegionClick"
                                 ToolTip.Tip="Close region performance dashboard"
                                 AutomationProperties.Name="Close region performance tab" />
@@ -477,9 +477,9 @@
             <TabItem AutomationProperties.Name="Appearance tab"
                      IsVisible="{Binding IsAppearanceOpen}">
                 <TabItem.Header>
-                    <StackPanel Orientation="Horizontal" Spacing="4">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
                         <TextBlock Text="Appearance" VerticalAlignment="Center" />
-                        <Button Content="✕" FontSize="10" Padding="2"
+                        <Button Content="✕" FontSize="10" Padding="{DynamicResource RowInset2}"
                                 Click="OnCloseAppearanceClick"
                                 ToolTip.Tip="Close appearance panel"
                                 AutomationProperties.Name="Close appearance tab" />
@@ -496,13 +496,13 @@
             <TabItem AutomationProperties.Name="Scene viewer tab"
                      IsVisible="{Binding IsSceneViewerOpen}">
                 <TabItem.Header>
-                    <StackPanel Orientation="Horizontal" Spacing="4">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
                         <TextBlock Text="Scene Viewer" VerticalAlignment="Center" />
-                        <Button Content="⏏" FontSize="10" Padding="2"
+                        <Button Content="⏏" FontSize="10" Padding="{DynamicResource RowInset2}"
                                 Click="OnUndockSceneViewerClick"
                                 ToolTip.Tip="Detach to its own window (closes and reopens fresh there)"
                                 AutomationProperties.Name="Detach scene viewer panel" />
-                        <Button Content="✕" FontSize="10" Padding="2"
+                        <Button Content="✕" FontSize="10" Padding="{DynamicResource RowInset2}"
                                 Click="OnCloseSceneViewerClick"
                                 ToolTip.Tip="Close scene viewer (releases GPU resources)"
                                 AutomationProperties.Name="Close scene viewer" />
@@ -522,7 +522,7 @@
         <ContentControl Content="{Binding Notifications}"
             HorizontalAlignment="Right"
             VerticalAlignment="Bottom"
-            Margin="0,0,8,8"
+            Margin="{DynamicResource GutterRightBottom8}"
             AutomationProperties.Name="Notifications">
             <ContentControl.ContentTemplate>
                 <DataTemplate x:DataType="vm:NotificationQueueViewModel">

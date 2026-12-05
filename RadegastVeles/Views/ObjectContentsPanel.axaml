@@ -17,39 +17,39 @@
         <!-- Toolbar -->
         <Border DockPanel.Dock="Top" BorderThickness="0,0,0,1" Padding="4,3">
             <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
-                <TextBlock Text="&#x1F4E6;" VerticalAlignment="Center" Margin="0,0,4,0" FontSize="14" />
+                <TextBlock Text="&#x1F4E6;" VerticalAlignment="Center" Margin="{DynamicResource GutterRight4}" FontSize="14" />
                 <TextBlock Text="{Binding ObjectName}" FontWeight="SemiBold" VerticalAlignment="Center"
-                           Margin="0,0,12,0" AutomationProperties.Name="Object name" />
+                           Margin="{DynamicResource GutterRight12}" AutomationProperties.Name="Object name" />
                 <Button Content="&#x1F4CB; Copy to Inventory"
                         Command="{Binding CopyToInventoryCommand}"
                         IsEnabled="{Binding CanCopySelected}"
-                        Margin="0,0,4,0" MinWidth="140"
+                        Margin="{DynamicResource GutterRight4}" MinWidth="140"
                         AutomationProperties.Name="Copy selected item to inventory" />
                 <Button Content="&#x1F4C2; Open"
                         Command="{Binding OpenItemCommand}"
                         IsEnabled="{Binding CanOpenSelected}"
                         IsVisible="{Binding CanOpenSelected}"
-                        Margin="0,0,4,0" MinWidth="72"
+                        Margin="{DynamicResource GutterRight4}" MinWidth="72"
                         AutomationProperties.Name="Open selected item" />
                 <Button Content="&#x1F5D1; Delete"
                         Command="{Binding DeleteItemCommand}"
                         IsEnabled="{Binding CanDeleteSelected}"
-                        Margin="0,0,4,0" MinWidth="76"
+                        Margin="{DynamicResource GutterRight4}" MinWidth="76"
                         AutomationProperties.Name="Delete selected item from object" />
                 <Button Content="&#x1F504; Refresh"
                         Command="{Binding RefreshCommand}"
-                        Margin="0,0,4,0" MinWidth="76"
+                        Margin="{DynamicResource GutterRight4}" MinWidth="76"
                         AutomationProperties.Name="Refresh contents" />
             </WrapPanel>
         </Border>
 
         <!-- Status bar -->
-        <TextBlock DockPanel.Dock="Bottom" Text="{Binding StatusText}" Margin="4,2"
+        <TextBlock DockPanel.Dock="Bottom" Text="{Binding StatusText}" Margin="{DynamicResource ControlPaddingTight}"
                    VerticalAlignment="Center" AutomationProperties.Name="Status" />
 
         <!-- Loading indicator -->
         <TextBlock DockPanel.Dock="Top" Text="Loading contents…" FontStyle="Italic" Foreground="{DynamicResource VelesMutedForeground}"
-                   IsVisible="{Binding IsLoading}" Margin="8,4"
+                   IsVisible="{Binding IsLoading}" Margin="{DynamicResource ControlPaddingWide}"
                    AutomationProperties.Name="Loading indicator" />
 
         <!-- Item list -->

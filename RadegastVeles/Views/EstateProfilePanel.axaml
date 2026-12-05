@@ -10,12 +10,12 @@
              x:DataType="vm:EstateProfileViewModel"
              AutomationProperties.Name="Estate profile panel">
 
-    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="12">
-        <StackPanel Spacing="12" MaxWidth="640" HorizontalAlignment="Left">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="{DynamicResource PanelInsetXL}">
+        <StackPanel Spacing="{DynamicResource SpacingXL}" MaxWidth="640" HorizontalAlignment="Left">
 
             <!-- Region header -->
-            <Border Background="#18FFFFFF" CornerRadius="6" Padding="12">
-                <StackPanel Spacing="4">
+            <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}">
+                <StackPanel Spacing="{DynamicResource SpacingXS}">
                     <TextBlock Text="{Binding RegionName}" FontSize="20" FontWeight="Bold" TextWrapping="Wrap"
                                AutomationProperties.Name="Region name" />
                     <TextBlock Text="{Binding RegionType}" Opacity="0.7"
@@ -34,10 +34,10 @@
             </Border>
 
             <!-- Agents and objects -->
-            <Border Background="#18FFFFFF" CornerRadius="6" Padding="12">
-                <StackPanel Spacing="6">
+            <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}">
+                <StackPanel Spacing="{DynamicResource SpacingS}">
                     <TextBlock Text="Population" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
-                    <Grid ColumnDefinitions="Auto,8,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" Margin="0,4,0,0">
+                    <Grid ColumnDefinitions="Auto,8,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" Margin="{DynamicResource GutterTop4}">
                         <TextBlock Grid.Row="0" Grid.Column="0" Text="FPS:" FontWeight="SemiBold" />
                         <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding Fps}" AutomationProperties.Name="Frames per second" />
                         <TextBlock Grid.Row="1" Grid.Column="0" Text="Dilation:" FontWeight="SemiBold" />
@@ -57,10 +57,10 @@
             </Border>
 
             <!-- Frame timing -->
-            <Border Background="#18FFFFFF" CornerRadius="6" Padding="12">
-                <StackPanel Spacing="6">
+            <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}">
+                <StackPanel Spacing="{DynamicResource SpacingS}">
                     <TextBlock Text="Frame Timing" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
-                    <Grid ColumnDefinitions="Auto,8,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" Margin="0,4,0,0">
+                    <Grid ColumnDefinitions="Auto,8,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" Margin="{DynamicResource GutterTop4}">
                         <TextBlock Grid.Row="0" Grid.Column="0" Text="Total:" FontWeight="SemiBold" />
                         <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding TotalTime}" AutomationProperties.Name="Total frame time" />
                         <TextBlock Grid.Row="1" Grid.Column="0" Text="Net:" FontWeight="SemiBold" />
@@ -82,10 +82,10 @@
             </Border>
 
             <!-- Network -->
-            <Border Background="#18FFFFFF" CornerRadius="6" Padding="12">
-                <StackPanel Spacing="6">
+            <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}">
+                <StackPanel Spacing="{DynamicResource SpacingS}">
                     <TextBlock Text="Network" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
-                    <Grid ColumnDefinitions="Auto,8,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" Margin="0,4,0,0">
+                    <Grid ColumnDefinitions="Auto,8,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" Margin="{DynamicResource GutterTop4}">
                         <TextBlock Grid.Row="0" Grid.Column="0" Text="Pending Downloads:" FontWeight="SemiBold" />
                         <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding PendingDownloads}" AutomationProperties.Name="Pending downloads" />
                         <TextBlock Grid.Row="1" Grid.Column="0" Text="Pending Uploads:" FontWeight="SemiBold" />
@@ -101,41 +101,41 @@
             </Border>
 
             <!-- Region flags (view mode) -->
-            <Border Background="#18FFFFFF" CornerRadius="6" Padding="12"
+            <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}"
                     IsVisible="{Binding !IsEditingEstate}">
-                <StackPanel Spacing="6">
+                <StackPanel Spacing="{DynamicResource SpacingS}">
                     <TextBlock Text="Region Settings" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
                     <WrapPanel Orientation="Horizontal">
-                        <CheckBox IsChecked="{Binding FlagAllowDamage}"    IsEnabled="False" Content="Damage Enabled"   Margin="0,0,8,4" AutomationProperties.Name="Allow damage flag" />
-                        <CheckBox IsChecked="{Binding FlagNoFly}"          IsEnabled="False" Content="No Fly"           Margin="0,0,8,4" AutomationProperties.Name="No fly flag" />
-                        <CheckBox IsChecked="{Binding FlagAllowVoice}"     IsEnabled="False" Content="Voice Enabled"    Margin="0,0,8,4" AutomationProperties.Name="Voice enabled flag" />
-                        <CheckBox IsChecked="{Binding FlagSunFixed}"       IsEnabled="False" Content="Fixed Sun"        Margin="0,0,8,4" AutomationProperties.Name="Fixed sun flag" />
-                        <CheckBox IsChecked="{Binding FlagBlockTerraform}" IsEnabled="False" Content="Block Terraform"  Margin="0,0,8,4" AutomationProperties.Name="Block terraform flag" />
-                        <CheckBox IsChecked="{Binding FlagDirectTeleport}" IsEnabled="False" Content="Direct Teleport"  Margin="0,0,8,4" AutomationProperties.Name="Allow direct teleport flag" />
-                        <CheckBox IsChecked="{Binding FlagRestrictPush}"   IsEnabled="False" Content="Restrict Push"    Margin="0,0,8,4" AutomationProperties.Name="Restrict push flag" />
-                        <CheckBox IsChecked="{Binding FlagSkipScripts}"    IsEnabled="False" Content="Scripts Disabled" Margin="0,0,8,4" AutomationProperties.Name="Skip scripts flag" />
-                        <CheckBox IsChecked="{Binding FlagSkipPhysics}"    IsEnabled="False" Content="Physics Disabled" Margin="0,0,8,0" AutomationProperties.Name="Skip physics flag" />
+                        <CheckBox IsChecked="{Binding FlagAllowDamage}"    IsEnabled="False" Content="Damage Enabled"   Margin="{DynamicResource GutterRightBottom8}" AutomationProperties.Name="Allow damage flag" />
+                        <CheckBox IsChecked="{Binding FlagNoFly}"          IsEnabled="False" Content="No Fly"           Margin="{DynamicResource GutterRightBottom8}" AutomationProperties.Name="No fly flag" />
+                        <CheckBox IsChecked="{Binding FlagAllowVoice}"     IsEnabled="False" Content="Voice Enabled"    Margin="{DynamicResource GutterRightBottom8}" AutomationProperties.Name="Voice enabled flag" />
+                        <CheckBox IsChecked="{Binding FlagSunFixed}"       IsEnabled="False" Content="Fixed Sun"        Margin="{DynamicResource GutterRightBottom8}" AutomationProperties.Name="Fixed sun flag" />
+                        <CheckBox IsChecked="{Binding FlagBlockTerraform}" IsEnabled="False" Content="Block Terraform"  Margin="{DynamicResource GutterRightBottom8}" AutomationProperties.Name="Block terraform flag" />
+                        <CheckBox IsChecked="{Binding FlagDirectTeleport}" IsEnabled="False" Content="Direct Teleport"  Margin="{DynamicResource GutterRightBottom8}" AutomationProperties.Name="Allow direct teleport flag" />
+                        <CheckBox IsChecked="{Binding FlagRestrictPush}"   IsEnabled="False" Content="Restrict Push"    Margin="{DynamicResource GutterRightBottom8}" AutomationProperties.Name="Restrict push flag" />
+                        <CheckBox IsChecked="{Binding FlagSkipScripts}"    IsEnabled="False" Content="Scripts Disabled" Margin="{DynamicResource GutterRightBottom8}" AutomationProperties.Name="Skip scripts flag" />
+                        <CheckBox IsChecked="{Binding FlagSkipPhysics}"    IsEnabled="False" Content="Physics Disabled" Margin="{DynamicResource GutterRight8}" AutomationProperties.Name="Skip physics flag" />
                     </WrapPanel>
                 </StackPanel>
             </Border>
 
             <!-- Region flags (edit mode) -->
-            <Border Background="#18FFFFFF" CornerRadius="6" Padding="12"
+            <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}"
                     IsVisible="{Binding IsEditingEstate}">
-                <StackPanel Spacing="8">
+                <StackPanel Spacing="{DynamicResource SpacingM}">
                     <TextBlock Text="Region Settings" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
                     <WrapPanel Orientation="Horizontal">
-                        <CheckBox IsChecked="{Binding EditAllowDamage}"    Content="Damage Enabled"   Margin="0,0,8,4" AutomationProperties.Name="Edit allow damage" />
-                        <CheckBox IsChecked="{Binding EditNoFly}"          Content="No Fly"           Margin="0,0,8,4" AutomationProperties.Name="Edit no fly" />
-                        <CheckBox IsChecked="{Binding EditAllowVoice}"     Content="Voice Enabled"    Margin="0,0,8,4" AutomationProperties.Name="Edit voice enabled" />
-                        <CheckBox IsChecked="{Binding EditSunFixed}"       Content="Fixed Sun"        Margin="0,0,8,4" AutomationProperties.Name="Edit fixed sun" />
-                        <CheckBox IsChecked="{Binding EditBlockTerraform}" Content="Block Terraform"  Margin="0,0,8,4" AutomationProperties.Name="Edit block terraform" />
-                        <CheckBox IsChecked="{Binding EditDirectTeleport}" Content="Direct Teleport"  Margin="0,0,8,4" AutomationProperties.Name="Edit direct teleport" />
-                        <CheckBox IsChecked="{Binding EditRestrictPush}"   Content="Restrict Push"    Margin="0,0,8,4" AutomationProperties.Name="Edit restrict push" />
-                        <CheckBox IsChecked="{Binding EditSkipScripts}"    Content="Scripts Disabled" Margin="0,0,8,4" AutomationProperties.Name="Edit skip scripts" />
-                        <CheckBox IsChecked="{Binding EditSkipPhysics}"    Content="Physics Disabled" Margin="0,0,8,0" AutomationProperties.Name="Edit skip physics" />
+                        <CheckBox IsChecked="{Binding EditAllowDamage}"    Content="Damage Enabled"   Margin="{DynamicResource GutterRightBottom8}" AutomationProperties.Name="Edit allow damage" />
+                        <CheckBox IsChecked="{Binding EditNoFly}"          Content="No Fly"           Margin="{DynamicResource GutterRightBottom8}" AutomationProperties.Name="Edit no fly" />
+                        <CheckBox IsChecked="{Binding EditAllowVoice}"     Content="Voice Enabled"    Margin="{DynamicResource GutterRightBottom8}" AutomationProperties.Name="Edit voice enabled" />
+                        <CheckBox IsChecked="{Binding EditSunFixed}"       Content="Fixed Sun"        Margin="{DynamicResource GutterRightBottom8}" AutomationProperties.Name="Edit fixed sun" />
+                        <CheckBox IsChecked="{Binding EditBlockTerraform}" Content="Block Terraform"  Margin="{DynamicResource GutterRightBottom8}" AutomationProperties.Name="Edit block terraform" />
+                        <CheckBox IsChecked="{Binding EditDirectTeleport}" Content="Direct Teleport"  Margin="{DynamicResource GutterRightBottom8}" AutomationProperties.Name="Edit direct teleport" />
+                        <CheckBox IsChecked="{Binding EditRestrictPush}"   Content="Restrict Push"    Margin="{DynamicResource GutterRightBottom8}" AutomationProperties.Name="Edit restrict push" />
+                        <CheckBox IsChecked="{Binding EditSkipScripts}"    Content="Scripts Disabled" Margin="{DynamicResource GutterRightBottom8}" AutomationProperties.Name="Edit skip scripts" />
+                        <CheckBox IsChecked="{Binding EditSkipPhysics}"    Content="Physics Disabled" Margin="{DynamicResource GutterRight8}" AutomationProperties.Name="Edit skip physics" />
                     </WrapPanel>
-                    <Grid ColumnDefinitions="Auto,8,Auto,20,Auto,8,Auto" Margin="0,4,0,0">
+                    <Grid ColumnDefinitions="Auto,8,Auto,20,Auto,8,Auto" Margin="{DynamicResource GutterTop4}">
                         <TextBlock Grid.Column="0" Text="Agent Limit:" FontWeight="SemiBold" VerticalAlignment="Center" />
                         <NumericUpDown Grid.Column="2" Value="{Binding EditAgentLimit}" Minimum="0" Maximum="500"
                                        FormatString="N0" Width="90"
@@ -149,19 +149,19 @@
             </Border>
 
             <!-- Region environment (EEP / legacy WindLight) -->
-            <Border Background="#18FFFFFF" CornerRadius="6" Padding="12">
-                <StackPanel Spacing="6">
+            <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}">
+                <StackPanel Spacing="{DynamicResource SpacingS}">
                     <TextBlock Text="Environment" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
                     <TextBlock Text="Loading environment data..." IsVisible="{Binding IsEnvironmentLoading}"
                                FontStyle="Italic" Opacity="0.6"
                                AutomationProperties.Name="Environment loading" />
-                    <StackPanel IsVisible="{Binding !IsEnvironmentLoading}" Spacing="4">
+                    <StackPanel IsVisible="{Binding !IsEnvironmentLoading}" Spacing="{DynamicResource SpacingXS}">
                         <TextBlock Text="Using grid default environment." Opacity="0.8"
                                    IsVisible="{Binding !EnvIsCustom}"
                                    AutomationProperties.Name="Region uses grid environment" />
-                        <StackPanel IsVisible="{Binding EnvIsCustom}" Spacing="4">
+                        <StackPanel IsVisible="{Binding EnvIsCustom}" Spacing="{DynamicResource SpacingXS}">
                             <TextBlock Text="Custom EEP environment is set." Opacity="0.8" />
-                            <Grid ColumnDefinitions="Auto,8,*" RowDefinitions="Auto,Auto" Margin="0,4,0,0">
+                            <Grid ColumnDefinitions="Auto,8,*" RowDefinitions="Auto,Auto" Margin="{DynamicResource GutterTop4}">
                                 <TextBlock Grid.Row="0" Grid.Column="0" Text="Day Length:" FontWeight="SemiBold" />
                                 <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding EnvDayLength}"
                                            AutomationProperties.Name="Day length" />
@@ -170,7 +170,7 @@
                                            AutomationProperties.Name="Day offset" />
                             </Grid>
                         </StackPanel>
-                        <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,4,0,0">
+                        <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingS}" Margin="{DynamicResource GutterTop4}">
                             <TextBlock Text="Legacy WindLight:" FontWeight="SemiBold" VerticalAlignment="Center" />
                             <TextBlock Text="&#x2713;" IsVisible="{Binding EnvHasLegacyWindLight}" Foreground="LimeGreen" VerticalAlignment="Center" />
                             <TextBlock Text="&#x2717;" IsVisible="{Binding !EnvHasLegacyWindLight}" Foreground="Tomato" VerticalAlignment="Center" />
@@ -184,8 +184,8 @@
             </Border>
 
             <!-- Covenant -->
-            <Border Background="#18FFFFFF" CornerRadius="6" Padding="12">
-                <StackPanel Spacing="6">
+            <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}">
+                <StackPanel Spacing="{DynamicResource SpacingS}">
                     <TextBlock Text="Covenant" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
                     <TextBlock Text="Loading covenant..." IsVisible="{Binding IsCovenantLoading}"
                                FontStyle="Italic" Opacity="0.6"
@@ -200,7 +200,7 @@
                 </StackPanel>
             </Border>
 
-            <StackPanel Orientation="Horizontal" Spacing="6">
+            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingS}">
                 <Button Content="Edit Region Settings" Command="{Binding BeginEditEstateCommand}"
                         IsVisible="{Binding CanEditEstate}"
                         AutomationProperties.Name="Edit region settings" />

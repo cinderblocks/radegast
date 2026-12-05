@@ -12,15 +12,15 @@
              x:DataType="vm:ScriptEditorViewModel"
              AutomationProperties.Name="Script editor">
     <Grid RowDefinitions="Auto,*,Auto,Auto,Auto">
-        <Border Grid.Row="0" BorderThickness="0,0,0,1" Padding="4,2">
+        <Border Grid.Row="0" BorderThickness="0,0,0,1" Padding="{DynamicResource ControlPaddingThin}">
             <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
-                <TextBlock Text="{Binding ScriptName}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,8,0" AutomationProperties.Name="Script name" />
-                <Button Content="Save to SL" Command="{Binding SaveCommand}" Margin="0,0,4,0" MinWidth="76" AutomationProperties.Name="Save script to Second Life" />
-                <Button x:Name="BtnSaveFile" Content="Save to File" Margin="0,0,4,0" MinWidth="80" AutomationProperties.Name="Save script to local file" />
-                <Button x:Name="BtnLoadFile" Content="Load from File" Margin="0,0,8,0" MinWidth="96" AutomationProperties.Name="Load script from local file" />
-                <Button x:Name="BtnDetach" Content="&#x23CF; Detach" Margin="0,0,4,0" MinWidth="72" AutomationProperties.Name="Detach script editor to its own window" />
-                <Button x:Name="BtnClose" Content="&#x2715; Close" Margin="0,0,8,0" MinWidth="64" AutomationProperties.Name="Close script editor" />
-                <TextBlock Text="{Binding CursorLine, StringFormat={}Ln {0}}" VerticalAlignment="Center" Margin="0,0,6,0" AutomationProperties.Name="Cursor line number" />
+                <TextBlock Text="{Binding ScriptName}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="{DynamicResource GutterRight8}" AutomationProperties.Name="Script name" />
+                <Button Content="Save to SL" Command="{Binding SaveCommand}" Margin="{DynamicResource GutterRight4}" MinWidth="76" AutomationProperties.Name="Save script to Second Life" />
+                <Button x:Name="BtnSaveFile" Content="Save to File" Margin="{DynamicResource GutterRight4}" MinWidth="80" AutomationProperties.Name="Save script to local file" />
+                <Button x:Name="BtnLoadFile" Content="Load from File" Margin="{DynamicResource GutterRight8}" MinWidth="96" AutomationProperties.Name="Load script from local file" />
+                <Button x:Name="BtnDetach" Content="&#x23CF; Detach" Margin="{DynamicResource GutterRight4}" MinWidth="72" AutomationProperties.Name="Detach script editor to its own window" />
+                <Button x:Name="BtnClose" Content="&#x2715; Close" Margin="{DynamicResource GutterRight8}" MinWidth="64" AutomationProperties.Name="Close script editor" />
+                <TextBlock Text="{Binding CursorLine, StringFormat={}Ln {0}}" VerticalAlignment="Center" Margin="{DynamicResource GutterRight6}" AutomationProperties.Name="Cursor line number" />
                 <TextBlock Text="{Binding CursorColumn, StringFormat={}Col {0}}" VerticalAlignment="Center" AutomationProperties.Name="Cursor column number" />
             </WrapPanel>
         </Border>
@@ -32,7 +32,7 @@
                                  WordWrap="False"
                                  AutomationProperties.Name="Script text editor"
                                  Margin="0" />
-        <Border Grid.Row="2" IsVisible="{Binding HasCompileOutput}" BorderThickness="0,1,0,0" MaxHeight="120" Padding="4">
+        <Border Grid.Row="2" IsVisible="{Binding HasCompileOutput}" BorderThickness="0,1,0,0" MaxHeight="120" Padding="{DynamicResource RowInset4}">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <TextBlock Text="{Binding CompileOutput}" FontFamily="Courier New, Consolas, Monospace" TextWrapping="Wrap" AutomationProperties.Name="Compile output" />
             </ScrollViewer>
@@ -44,7 +44,7 @@
                 </DataTemplate>
             </ContentControl.ContentTemplate>
         </ContentControl>
-        <Grid Grid.Row="4" ColumnDefinitions="*,Auto" Margin="4,2">
+        <Grid Grid.Row="4" ColumnDefinitions="*,Auto" Margin="{DynamicResource ControlPaddingThin}">
             <TextBlock Grid.Column="0"
                        Text="{Binding StatusText}"
                        VerticalAlignment="Center"

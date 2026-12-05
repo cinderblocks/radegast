@@ -10,11 +10,11 @@
              x:DataType="vm:MediaViewModel"
              AutomationProperties.Name="Media panel">
     <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="8" Spacing="12">
+        <StackPanel Margin="{DynamicResource PanelInset}" Spacing="{DynamicResource SpacingXL}">
 
             <!-- Sound System Status -->
             <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumBrush}"
-                    BorderThickness="1" CornerRadius="4" Padding="8">
+                    BorderThickness="1" CornerRadius="4" Padding="{DynamicResource PanelInset}">
                 <DockPanel>
                     <TextBlock DockPanel.Dock="Left" Text="{Binding SoundSystemStatus}"
                                VerticalAlignment="Center"
@@ -29,34 +29,34 @@
 
             <!-- Parcel Audio Streaming -->
             <TextBlock Text="Parcel Audio Stream" FontWeight="SemiBold" FontSize="14" />
-            <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="0,0,0,4">
-                <TextBlock Grid.Column="0" Text="URL:" VerticalAlignment="Center" Margin="0,0,6,0" />
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="{DynamicResource GutterBottom4}">
+                <TextBlock Grid.Column="0" Text="URL:" VerticalAlignment="Center" Margin="{DynamicResource GutterRight6}" />
                 <TextBox Grid.Column="1" Text="{Binding StreamUrl}" PlaceholderText="Stream URL"
                          IsEnabled="{Binding SoundSystemAvailable}"
                          AutomationProperties.Name="Stream URL" />
-                <Button Grid.Column="2" Content="Play" Margin="4,0,0,0"
+                <Button Grid.Column="2" Content="Play" Margin="{DynamicResource GutterLeft4}"
                         Command="{Binding PlayStreamCommand}"
                         IsEnabled="{Binding SoundSystemAvailable}"
                         ToolTip.Tip="Play stream"
                         AutomationProperties.Name="Play stream" />
-                <Button Grid.Column="3" Content="Stop" Margin="4,0,0,0"
+                <Button Grid.Column="3" Content="Stop" Margin="{DynamicResource GutterLeft4}"
                         Command="{Binding StopStreamCommand}"
                         IsEnabled="{Binding SoundSystemAvailable}"
                         ToolTip.Tip="Stop stream"
                         AutomationProperties.Name="Stop stream" />
             </Grid>
-            <StackPanel Orientation="Horizontal" Spacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXL}">
                 <CheckBox Content="Auto-play" IsChecked="{Binding AutoPlay}"
                           AutomationProperties.Name="Auto-play parcel audio" />
                 <CheckBox Content="Keep URL on parcel change" IsChecked="{Binding KeepUrl}"
                           AutomationProperties.Name="Keep URL on parcel change" />
             </StackPanel>
-            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" Margin="0,4,0,0">
+            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" Margin="{DynamicResource GutterTop4}">
                 <TextBlock Grid.Row="0" Grid.Column="0" Text="Station:" Margin="0,0,6,2" />
                 <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding StationName, TargetNullValue='(none)'}"
                            TextTrimming="CharacterEllipsis"
                            AutomationProperties.Name="Station name" />
-                <TextBlock Grid.Row="1" Grid.Column="0" Text="Now Playing:" Margin="0,0,6,0" />
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Now Playing:" Margin="{DynamicResource GutterRight6}" />
                 <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SongTitle, TargetNullValue='(none)'}"
                            TextTrimming="CharacterEllipsis"
                            AutomationProperties.Name="Song title" />
@@ -111,7 +111,7 @@
                         AutomationProperties.Name="Master volume slider" />
                 <TextBlock Grid.Column="2" Text="{Binding MasterVolume, StringFormat='{}{0}%'}"
                            VerticalAlignment="Center" HorizontalAlignment="Right" />
-                <Button Grid.Column="3" Margin="8,0,0,0"
+                <Button Grid.Column="3" Margin="{DynamicResource GutterLeft8}"
                         Command="{Binding ToggleMuteCommand}"
                         IsEnabled="{Binding SoundSystemAvailable}"
                         AutomationProperties.Name="Toggle mute">

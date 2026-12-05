@@ -8,17 +8,17 @@
              xmlns:vm="using:Radegast.Veles.ViewModels"
              x:Class="Radegast.Veles.Views.MarketplaceListingRow"
              x:DataType="vm:MarketplaceListingRecord">
-    <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="2">
+    <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="{DynamicResource RowInset2}">
         <!-- Status badge -->
         <TextBlock Grid.Column="0" Text="{Binding StatusBadgeText}" FontSize="10"
-                   VerticalAlignment="Center" Margin="0,0,4,0"
+                   VerticalAlignment="Center" Margin="{DynamicResource GutterRight4}"
                    AutomationProperties.Name="Status badge" />
         <!-- Folder name -->
         <TextBlock Grid.Column="1" Text="{Binding FolderName}" TextTrimming="CharacterEllipsis"
                    VerticalAlignment="Center" AutomationProperties.Name="{Binding FolderName}" />
         <!-- Validation warning dot -->
         <TextBlock Grid.Column="2" Text="&#x26A0;" FontSize="10" Foreground="DarkOrange"
-                   VerticalAlignment="Center" Margin="4,0"
+                   VerticalAlignment="Center" Margin="{DynamicResource SideInset4}"
                    IsVisible="{Binding HasValidationWarnings}"
                    ToolTip.Tip="{Binding ValidationSummary}"
                    AutomationProperties.Name="Has validation warnings" />

@@ -12,11 +12,11 @@
         AutomationProperties.Name="Detached panel window">
 
     <DockPanel>
-        <Border DockPanel.Dock="Top" Padding="4,2"
+        <Border DockPanel.Dock="Top" Padding="{DynamicResource ControlPaddingTight}"
                 Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}">
             <Button Content="&#x2B05; Dock" Click="OnDockClick"
                     HorizontalAlignment="Left"
-                    Padding="8,4"
+                    Padding="{DynamicResource ControlPaddingWide}"
                     FontSize="12"
                     AutomationProperties.Name="Dock panel back to main window" />
         </Border>

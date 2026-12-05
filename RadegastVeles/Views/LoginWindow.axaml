@@ -73,8 +73,8 @@
                            AutomationProperties.Name="Radegast Veles" />
                 </Border>
 
-                <Border Padding="10,8">
-                    <StackPanel Spacing="8">
+                <Border Padding="{DynamicResource ControlPaddingLarge}">
+                    <StackPanel Spacing="{DynamicResource SpacingM}">
 
                         <!-- Version -->
                         <StackPanel Spacing="1">
@@ -90,7 +90,7 @@
                         </StackPanel>
 
                         <!-- Grid status -->
-                        <StackPanel Spacing="2" IsVisible="{Binding HasGridStatus}">
+                        <StackPanel Spacing="{DynamicResource SpacingXXS}" IsVisible="{Binding HasGridStatus}">
                             <StackPanel Orientation="Horizontal" Spacing="5">
                                 <Ellipse Width="8" Height="8" Fill="{Binding GridStatusBrush}" VerticalAlignment="Center" />
                                 <TextBlock Classes="sidebarInfo" Text="{Binding GridStatusText}" />
@@ -104,7 +104,7 @@
                                             <ItemsControl ItemsSource="{Binding RecentIncidents}">
                                                 <ItemsControl.ItemTemplate>
                                                     <DataTemplate x:DataType="velescore:IncidentSummary">
-                                                        <StackPanel Margin="0,0,0,8" Spacing="2">
+                                                        <StackPanel Margin="{DynamicResource GutterBottom8}" Spacing="{DynamicResource SpacingXXS}">
                                                             <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap" FontSize="12" />
                                                             <TextBlock Text="{Binding CreatedAt, StringFormat='{}{0:MMM d, yyyy}'}"
                                                                        FontSize="11" Opacity="0.7" />
@@ -120,7 +120,7 @@
                         </StackPanel>
 
                         <!-- News -->
-                        <StackPanel Spacing="2" IsVisible="{Binding HasNews}">
+                        <StackPanel Spacing="{DynamicResource SpacingXXS}" IsVisible="{Binding HasNews}">
                             <TextBlock Classes="sidebarInfo" Text="Latest News" FontWeight="SemiBold" Opacity="0.8" />
                             <Button Classes="linkButton" Command="{Binding OpenNewsCommand}"
                                     AutomationProperties.Name="Open latest Radegast news">
@@ -154,7 +154,7 @@
                         </ComboBox>
                         <Button Grid.Column="1" Content="✕"
                                 Command="{Binding RemoveSavedAccountCommand}"
-                                Margin="4,0,0,0" Padding="6,4"
+                                Margin="{DynamicResource GutterLeft4}" Padding="{DynamicResource ControlPaddingMedium}"
                                 ToolTip.Tip="Remove saved account"
                                 AutomationProperties.Name="Remove saved account" />
                     </Grid>
@@ -250,7 +250,7 @@
                     <ProgressBar IsIndeterminate="True"
                                  IsVisible="{Binding IsLoggingIn}"
                                  Height="4"
-                                 Margin="0,2,0,0"
+                                 Margin="{DynamicResource RowMarginTight}"
                                  AutomationProperties.Name="Login progress indicator" />
                     <TextBlock Text="{Binding StatusText}"
                                FontSize="12"
