@@ -124,6 +124,14 @@
                         <CheckBox Content="Make avatar names clickable links"
                                   IsChecked="{Binding AvNameLink}"
                                   AutomationProperties.Name="Make avatar names clickable links" />
+                        <Grid ColumnDefinitions="Auto,*">
+                            <TextBlock Grid.Column="0" Text="Display name format" VerticalAlignment="Center" Margin="{DynamicResource GutterRight8}" />
+                            <ComboBox Grid.Column="1"
+                                      ItemsSource="{Binding NameDisplayModeItems}"
+                                      SelectedIndex="{Binding NameCacheDisplayModeIndex}"
+                                      HorizontalAlignment="Stretch"
+                                      AutomationProperties.Name="Display name format" />
+                        </Grid>
 
                         <Separator />
                         <TextBlock Text="Behaviour" FontWeight="SemiBold" FontSize="14" />
@@ -902,14 +910,9 @@
                         <TextBlock Text="Name Cache" FontWeight="SemiBold" FontSize="14" />
                         <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource VelesMutedForeground}" FontSize="11"
                                    Text="Avatar names are cached on disk so they can be resolved instantly across sessions without contacting the server." />
-                        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" Margin="{DynamicResource GutterTop4}">
-                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Display name format" VerticalAlignment="Center" Margin="{DynamicResource GutterRight8}" />
-                            <ComboBox Grid.Row="0" Grid.Column="1"
-                                      ItemsSource="{Binding NameDisplayModeItems}"
-                                      SelectedIndex="{Binding NameCacheDisplayModeIndex}"
-                                      AutomationProperties.Name="Display name format" />
-                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Display name max age" VerticalAlignment="Center" Margin="0,8,8,0" />
-                            <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Spacing="{DynamicResource SpacingS}" Margin="{DynamicResource GutterTop8}">
+                        <Grid ColumnDefinitions="Auto,*" Margin="{DynamicResource GutterTop4}">
+                            <TextBlock Grid.Column="0" Text="Display name max age" VerticalAlignment="Center" Margin="{DynamicResource GutterRight8}" />
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="{DynamicResource SpacingS}">
                                 <Slider Minimum="1" Maximum="168"
                                         Value="{Binding NameCacheDisplayNameMaxAgeHours}"
                                         Width="180"
