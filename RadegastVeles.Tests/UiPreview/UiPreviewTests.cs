@@ -86,7 +86,7 @@ public sealed class UiPreviewTests
         prefs.Show();
 
         var tabs = prefs.FindControl<TabControl>("PreferencesTabs");
-        string[] names = ["General", "Chat", "Appearance", "Accessibility", "Notifications", "Voice", "Audio", "Graphics", "Grids", "Advanced"];
+        string[] names = ["General", "Chat", "UI", "Accessibility", "Notifications", "Voice", "Audio", "Graphics", "Grids", "Advanced"];
         for (int i = 0; i < names.Length && tabs != null; i++)
         {
             tabs.SelectedIndex = i;
@@ -142,8 +142,8 @@ public sealed class UiPreviewTests
             prefs.Show();
 
             var tabs = prefs.FindControl<TabControl>("PreferencesTabs");
-            if (tabs != null) tabs.SelectedIndex = 2; // Appearance
-            Capture(prefs, "Compact_Preferences_Appearance.png");
+            if (tabs != null) tabs.SelectedIndex = 2; // UI
+            Capture(prefs, "Compact_Preferences_UI.png");
 
             prefs.Close();
             window.Close();

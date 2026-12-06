@@ -161,8 +161,8 @@
                 </ScrollViewer>
             </TabItem>
 
-            <!-- ═══════════════════════════════════════════════════ APPEARANCE -->
-            <TabItem Header="Appearance" AutomationProperties.Name="Appearance preferences">
+            <!-- ═══════════════════════════════════════════════════ UI -->
+            <TabItem Header="UI" AutomationProperties.Name="UI preferences">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="{DynamicResource PanelInset}" Spacing="{DynamicResource SpacingXL}">
 
