@@ -7,6 +7,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:Radegast.Veles.ViewModels"
         xmlns:views="using:Radegast.Veles.Views"
+        xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
         x:Class="Radegast.Veles.Views.MainWindow"
         FontFamily="{DynamicResource UiFontFamily}"
         x:DataType="vm:MainViewModel"
@@ -23,19 +24,20 @@
                         Margin="6,0" VerticalAlignment="Center"
                         AutomationProperties.Name="Global audio controls">
                 <!-- Parcel audio play/pause -->
-                <Button Content="{Binding Media.PlayPauseIcon}"
-                        Command="{Binding Media.ToggleStreamCommand}"
+                <Button Command="{Binding Media.ToggleStreamCommand}"
                         IsEnabled="{Binding Media.SoundSystemAvailable}"
                         Background="Transparent" BorderThickness="0"
-                        MinWidth="28" MinHeight="28" Padding="0" FontSize="13"
+                        MinWidth="28" MinHeight="28" Padding="0"
                         ToolTip.Tip="{Binding Media.StreamTooltip}"
-                        AutomationProperties.Name="Toggle parcel audio playback" />
+                        AutomationProperties.Name="Toggle parcel audio playback">
+                    <materialIcons:MaterialIcon Kind="{Binding Media.PlayPauseIcon}" Width="14" Height="14" />
+                </Button>
                 <!-- Master volume / mute -->
-                <Button Content="{Binding Media.SpeakerIcon}"
-                        Background="Transparent" BorderThickness="0"
-                        MinWidth="28" MinHeight="28" Padding="0" FontSize="13"
+                <Button Background="Transparent" BorderThickness="0"
+                        MinWidth="28" MinHeight="28" Padding="0"
                         ToolTip.Tip="{Binding Media.SpeakerTooltip}"
                         AutomationProperties.Name="Audio volume and mute">
+                    <materialIcons:MaterialIcon Kind="{Binding Media.SpeakerIcon}" Width="14" Height="14" />
                     <Button.Flyout>
                         <Flyout Placement="BottomEdgeAlignedRight">
                             <StackPanel Width="180" Spacing="{DynamicResource SpacingM}" Margin="{DynamicResource RowInset4}">
@@ -247,7 +249,7 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="vm:VoiceParticipant">
-                            <TextBlock Text="{Binding SpeakingIcon}" FontSize="11" VerticalAlignment="Center"
+                            <materialIcons:MaterialIcon Kind="{Binding SpeakingIcon}" Width="12" Height="12" VerticalAlignment="Center"
                                        IsVisible="{Binding IsSpeaking}"
                                        ToolTip.Tip="{Binding Name}"
                                        AutomationProperties.Name="{Binding Name, StringFormat='{}{0} is speaking'}" />
@@ -326,14 +328,16 @@
                 <TabItem.Header>
                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
                         <TextBlock Text="Nearby" VerticalAlignment="Center" />
-                        <TextBlock Text="●" Foreground="OrangeRed" FontSize="8"
+                        <materialIcons:MaterialIcon Kind="Circle" Width="8" Height="8" Foreground="OrangeRed"
                                    VerticalAlignment="Center"
                                    IsVisible="{Binding Chat.HasUnread}"
                                    AutomationProperties.Name="" />
-                        <Button Content="⏏" FontSize="10" Padding="{DynamicResource RowInset2}"
+                        <Button Padding="{DynamicResource RowInset2}"
                                 Click="OnUndockChatClick"
                                 ToolTip.Tip="Detach panel to own window"
-                                AutomationProperties.Name="Detach chat panel" />
+                                AutomationProperties.Name="Detach chat panel">
+                            <materialIcons:MaterialIcon Kind="OpenInNew" Width="10" Height="10" />
+                        </Button>
                     </StackPanel>
                 </TabItem.Header>
                 <ContentControl Content="{Binding Chat}">
@@ -348,14 +352,16 @@
                 <TabItem.Header>
                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
                         <TextBlock Text="IMs" VerticalAlignment="Center" />
-                        <TextBlock Text="●" Foreground="OrangeRed" FontSize="8"
+                        <materialIcons:MaterialIcon Kind="Circle" Width="8" Height="8" Foreground="OrangeRed"
                                    VerticalAlignment="Center"
                                    IsVisible="{Binding IM.HasUnread}"
                                    AutomationProperties.Name="" />
-                        <Button Content="⏏" FontSize="10" Padding="{DynamicResource RowInset2}"
+                        <Button Padding="{DynamicResource RowInset2}"
                                 Click="OnUndockIMClick"
                                 ToolTip.Tip="Detach panel to own window"
-                                AutomationProperties.Name="Detach IM panel" />
+                                AutomationProperties.Name="Detach IM panel">
+                            <materialIcons:MaterialIcon Kind="OpenInNew" Width="10" Height="10" />
+                        </Button>
                     </StackPanel>
                 </TabItem.Header>
                 <ContentControl Content="{Binding IM}">
@@ -370,10 +376,12 @@
                 <TabItem.Header>
                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
                         <TextBlock Text="World Map" VerticalAlignment="Center" />
-                        <Button Content="⏏" FontSize="10" Padding="{DynamicResource RowInset2}"
+                        <Button Padding="{DynamicResource RowInset2}"
                                 Click="OnUndockMapClick"
                                 ToolTip.Tip="Detach panel to own window"
-                                AutomationProperties.Name="Detach map panel" />
+                                AutomationProperties.Name="Detach map panel">
+                            <materialIcons:MaterialIcon Kind="OpenInNew" Width="10" Height="10" />
+                        </Button>
                     </StackPanel>
                 </TabItem.Header>
                 <ContentControl Content="{Binding Map}">
@@ -388,10 +396,12 @@
                 <TabItem.Header>
                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
                         <TextBlock Text="Objects" VerticalAlignment="Center" />
-                        <Button Content="⏏" FontSize="10" Padding="{DynamicResource RowInset2}"
+                        <Button Padding="{DynamicResource RowInset2}"
                                 Click="OnUndockObjectsClick"
                                 ToolTip.Tip="Detach panel to own window"
-                                AutomationProperties.Name="Detach objects panel" />
+                                AutomationProperties.Name="Detach objects panel">
+                            <materialIcons:MaterialIcon Kind="OpenInNew" Width="10" Height="10" />
+                        </Button>
                     </StackPanel>
                 </TabItem.Header>
                 <ContentControl Content="{Binding Objects}">
@@ -406,10 +416,12 @@
                 <TabItem.Header>
                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
                         <TextBlock Text="Inventory" VerticalAlignment="Center" />
-                        <Button Content="⏏" FontSize="10" Padding="{DynamicResource RowInset2}"
+                        <Button Padding="{DynamicResource RowInset2}"
                                 Click="OnUndockInventoryClick"
                                 ToolTip.Tip="Detach panel to own window"
-                                AutomationProperties.Name="Detach inventory panel" />
+                                AutomationProperties.Name="Detach inventory panel">
+                            <materialIcons:MaterialIcon Kind="OpenInNew" Width="10" Height="10" />
+                        </Button>
                     </StackPanel>
                 </TabItem.Header>
                 <ContentControl Content="{Binding Inventory}">
@@ -424,10 +436,12 @@
                 <TabItem.Header>
                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
                         <TextBlock Text="Friends" VerticalAlignment="Center" />
-                        <Button Content="⏏" FontSize="10" Padding="{DynamicResource RowInset2}"
+                        <Button Padding="{DynamicResource RowInset2}"
                                 Click="OnUndockFriendsClick"
                                 ToolTip.Tip="Detach panel to own window"
-                                AutomationProperties.Name="Detach friends panel" />
+                                AutomationProperties.Name="Detach friends panel">
+                            <materialIcons:MaterialIcon Kind="OpenInNew" Width="10" Height="10" />
+                        </Button>
                     </StackPanel>
                 </TabItem.Header>
                 <ContentControl Content="{Binding Friends}">
@@ -442,10 +456,12 @@
                 <TabItem.Header>
                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
                         <TextBlock Text="Groups" VerticalAlignment="Center" />
-                        <Button Content="⏏" FontSize="10" Padding="{DynamicResource RowInset2}"
+                        <Button Padding="{DynamicResource RowInset2}"
                                 Click="OnUndockGroupsClick"
                                 ToolTip.Tip="Detach panel to own window"
-                                AutomationProperties.Name="Detach groups panel" />
+                                AutomationProperties.Name="Detach groups panel">
+                            <materialIcons:MaterialIcon Kind="OpenInNew" Width="10" Height="10" />
+                        </Button>
                     </StackPanel>
                 </TabItem.Header>
                 <ContentControl Content="{Binding Groups}">
@@ -461,10 +477,12 @@
                 <TabItem.Header>
                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
                         <TextBlock Text="Region" VerticalAlignment="Center" />
-                        <Button Content="✕" FontSize="10" Padding="{DynamicResource RowInset2}"
+                        <Button Padding="{DynamicResource RowInset2}"
                                 Click="OnCloseRegionClick"
                                 ToolTip.Tip="Close region performance dashboard"
-                                AutomationProperties.Name="Close region performance tab" />
+                                AutomationProperties.Name="Close region performance tab">
+                            <materialIcons:MaterialIcon Kind="Close" Width="10" Height="10" />
+                        </Button>
                     </StackPanel>
                 </TabItem.Header>
                 <ContentControl Content="{Binding Region}">
@@ -480,10 +498,12 @@
                 <TabItem.Header>
                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
                         <TextBlock Text="Appearance" VerticalAlignment="Center" />
-                        <Button Content="✕" FontSize="10" Padding="{DynamicResource RowInset2}"
+                        <Button Padding="{DynamicResource RowInset2}"
                                 Click="OnCloseAppearanceClick"
                                 ToolTip.Tip="Close appearance panel"
-                                AutomationProperties.Name="Close appearance tab" />
+                                AutomationProperties.Name="Close appearance tab">
+                            <materialIcons:MaterialIcon Kind="Close" Width="10" Height="10" />
+                        </Button>
                     </StackPanel>
                 </TabItem.Header>
                 <ContentControl Content="{Binding Appearance}">
@@ -499,14 +519,18 @@
                 <TabItem.Header>
                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
                         <TextBlock Text="Scene Viewer" VerticalAlignment="Center" />
-                        <Button Content="⏏" FontSize="10" Padding="{DynamicResource RowInset2}"
+                        <Button Padding="{DynamicResource RowInset2}"
                                 Click="OnUndockSceneViewerClick"
                                 ToolTip.Tip="Detach to its own window (closes and reopens fresh there)"
-                                AutomationProperties.Name="Detach scene viewer panel" />
-                        <Button Content="✕" FontSize="10" Padding="{DynamicResource RowInset2}"
+                                AutomationProperties.Name="Detach scene viewer panel">
+                            <materialIcons:MaterialIcon Kind="OpenInNew" Width="10" Height="10" />
+                        </Button>
+                        <Button Padding="{DynamicResource RowInset2}"
                                 Click="OnCloseSceneViewerClick"
                                 ToolTip.Tip="Close scene viewer (releases GPU resources)"
-                                AutomationProperties.Name="Close scene viewer" />
+                                AutomationProperties.Name="Close scene viewer">
+                            <materialIcons:MaterialIcon Kind="Close" Width="10" Height="10" />
+                        </Button>
                     </StackPanel>
                 </TabItem.Header>
                 <ContentControl Content="{Binding SceneViewer}">

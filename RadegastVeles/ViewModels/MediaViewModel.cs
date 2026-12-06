@@ -23,6 +23,7 @@ using System.Threading;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Material.Icons;
 using LibreMetaverse;
 using LibreMetaverse.StructuredData;
 using Radegast.Media;
@@ -83,7 +84,7 @@ public partial class MediaViewModel : InstanceViewModelBase, IDisposable
     private bool _isPlaying;
 
     /// <summary>Icon for the compact global play/pause toggle.</summary>
-    public string PlayPauseIcon => IsPlaying ? "⏸" : "▶";
+    public MaterialIconKind PlayPauseIcon => IsPlaying ? MaterialIconKind.Pause : MaterialIconKind.Play;
 
     /// <summary>Tooltip for the compact global play/pause toggle: stream URL + now-playing title.</summary>
     public string StreamTooltip
@@ -123,7 +124,7 @@ public partial class MediaViewModel : InstanceViewModelBase, IDisposable
     private bool _isMuted;
 
     /// <summary>Icon for the compact global speaker/mute toggle.</summary>
-    public string SpeakerIcon => IsMuted ? "🔇" : "🔊";
+    public MaterialIconKind SpeakerIcon => IsMuted ? MaterialIconKind.VolumeMute : MaterialIconKind.VolumeHigh;
 
     /// <summary>Tooltip for the compact global speaker/mute toggle: current master volume.</summary>
     public string SpeakerTooltip => IsMuted ? $"Muted ({MasterVolume}%)" : $"Volume: {MasterVolume}%";

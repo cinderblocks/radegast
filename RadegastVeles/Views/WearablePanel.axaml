@@ -7,6 +7,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Radegast.Veles.ViewModels"
              xmlns:views="using:Radegast.Veles.Views"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              x:Class="Radegast.Veles.Views.WearablePanel"
              x:DataType="vm:WearableViewModel"
              AutomationProperties.Name="Wearable viewer">
@@ -46,8 +47,8 @@
 
         <!-- Center content -->
         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="{DynamicResource SpacingXL}" Margin="24">
-            <TextBlock Text="{Binding WearableTypeIcon}" FontSize="48" HorizontalAlignment="Center"
-                       AutomationProperties.Name="Wearable icon" />
+            <materialIcons:MaterialIcon Kind="{Binding WearableTypeIcon}" Width="48" Height="48"
+                       HorizontalAlignment="Center" AutomationProperties.Name="Wearable icon" />
             <TextBlock Text="{Binding WearableName}" FontSize="14" FontWeight="SemiBold"
                        HorizontalAlignment="Center" TextWrapping="Wrap"
                        AutomationProperties.Name="Wearable name label" />

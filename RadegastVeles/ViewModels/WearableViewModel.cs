@@ -27,6 +27,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LibreMetaverse;
 using LibreMetaverse.Assets;
+using Material.Icons;
 using Radegast.Veles.Core;
 
 namespace Radegast.Veles.ViewModels;
@@ -43,7 +44,7 @@ public partial class WearableViewModel : ObservableObject, IDisposable
     [ObservableProperty] private string _wearableName = string.Empty;
     [ObservableProperty] private string _wearableTypeText = string.Empty;
     [ObservableProperty] private string _wearableCategoryText = string.Empty;
-    [ObservableProperty] private string _wearableTypeIcon = string.Empty;
+    [ObservableProperty] private MaterialIconKind _wearableTypeIcon;
     [ObservableProperty] private string _statusText = string.Empty;
     [ObservableProperty] private bool _isWorn;
 
@@ -58,7 +59,7 @@ public partial class WearableViewModel : ObservableObject, IDisposable
         WearableName = item.Name;
         WearableTypeText = item.WearableType.ToString();
         WearableCategoryText = GetCategory(item.WearableType);
-        WearableTypeIcon = GetTypeIcon(item.WearableType);
+        WearableTypeIcon = WearableTypeIcons.Resolve(item.WearableType);
         Metadata = new ItemMetadataViewModel(instance, item);
 
         Client.Appearance.AppearanceSet += Appearance_AppearanceSet;
@@ -155,28 +156,6 @@ public partial class WearableViewModel : ObservableObject, IDisposable
         WearableType.Physics     => "Physics Layer",
         WearableType.Universal   => "Universal Layer",
         _                        => "Wearable"
-    };
-
-    private static string GetTypeIcon(WearableType type) => type switch
-    {
-        WearableType.Shape      => "\U0001F9D1", // 🧑 person silhouette
-        WearableType.Skin       => "\U0001F642", // 🙂 face (skin texture)
-        WearableType.Hair       => "\U0001F9B1", // 🦱 curly hair
-        WearableType.Eyes       => "\U0001F441", // 👁 eye
-        WearableType.Shirt      => "\U0001F455", // 👕 t-shirt
-        WearableType.Pants      => "\U0001F456", // 👖 jeans
-        WearableType.Shoes      => "\U0001F45F", // 👟 sneaker
-        WearableType.Socks      => "\U0001F9E6", // 🧦 socks
-        WearableType.Jacket     => "\U0001F9E5", // 🧥 coat
-        WearableType.Gloves     => "\U0001F9E4", // 🧤 gloves
-        WearableType.Undershirt => "\U0001F455", // 👕 (undershirt = shirt-like)
-        WearableType.Underpants => "\U0001FA72", // 🩲 briefs
-        WearableType.Skirt      => "\U0001F457", // 👗 dress/skirt
-        WearableType.Alpha      => "\U0001F50D", // 🔍 transparency mask
-        WearableType.Tattoo     => "\U0001F3A8", // 🎨 tattoo layer
-        WearableType.Physics    => "\u2699\uFE0F", // ⚙️ physics
-        WearableType.Universal  => "\u2728",     // ✨ universal
-        _                       => "\U0001F457"  // 👗 fallback
     };
 
     public void Dispose()

@@ -29,6 +29,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LibreMetaverse;
 using LibreMetaverse.StructuredData;
+using Material.Icons;
 using Radegast.Veles.Core;
 using RadegastSettingsEventArgs = Radegast.SettingsEventArgs;
 
@@ -1475,23 +1476,24 @@ public record NearbyAvatar(UUID Id, string Name, int Distance, bool IsSelf, stri
         }
     }
 
-    /// <summary>Mic icon shown when the avatar is in the same voice channel.</summary>
-    public string VoiceIcon => IsSpeaking ? "🔊" : IsInVoice ? "🎙" : string.Empty;
+    /// <summary>Mic icon shown when the avatar is in the same voice channel. ShowVoiceIcon gates
+    /// visibility, so the Kind value when neither condition holds is never actually rendered.</summary>
+    public MaterialIconKind VoiceIcon => IsSpeaking ? MaterialIconKind.VolumeHigh : MaterialIconKind.Microphone;
     public bool ShowVoiceIcon => IsInVoice || IsSpeaking;
     /// <summary>Typing indicator icon.</summary>
-    public string TypingIcon => IsTyping ? "✍" : string.Empty;
+    public MaterialIconKind TypingIcon => MaterialIconKind.Pencil;
     public bool ShowTypingIcon => IsTyping;
     /// <summary>Away indicator icon.</summary>
-    public string AwayIcon => IsAway ? "💤" : string.Empty;
+    public MaterialIconKind AwayIcon => MaterialIconKind.Sleep;
     public bool ShowAwayIcon => IsAway;
     /// <summary>Busy (Do Not Disturb) indicator icon.</summary>
-    public string BusyIcon => IsBusy ? "⛔" : string.Empty;
+    public MaterialIconKind BusyIcon => MaterialIconKind.MinusCircle;
     public bool ShowBusyIcon => IsBusy;
     /// <summary>Flying indicator icon.</summary>
-    public string FlyingIcon => IsFlying ? "✈" : string.Empty;
+    public MaterialIconKind FlyingIcon => MaterialIconKind.Airplane;
     public bool ShowFlyingIcon => IsFlying;
     /// <summary>Sitting indicator icon.</summary>
-    public string SittingIcon => IsSitting ? "🪑" : string.Empty;
+    public MaterialIconKind SittingIcon => MaterialIconKind.Seat;
     public bool ShowSittingIcon => IsSitting;
 }
 

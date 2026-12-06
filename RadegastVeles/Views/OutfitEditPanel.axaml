@@ -6,6 +6,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Radegast.Veles.ViewModels"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              x:Class="Radegast.Veles.Views.OutfitEditPanel"
              x:DataType="vm:OutfitEditViewModel"
              AutomationProperties.Name="Current outfit editor">
@@ -22,7 +23,7 @@
             <ListBox.ItemTemplate>
                 <DataTemplate x:DataType="vm:OutfitWornItem">
                     <Grid ColumnDefinitions="26,*,28" VerticalAlignment="Center" Margin="0,1">
-                        <TextBlock Grid.Column="0" Text="{Binding TypeIcon}" VerticalAlignment="Center" FontSize="14" AutomationProperties.Name="{Binding TypeIcon}" />
+                        <materialIcons:MaterialIcon Grid.Column="0" Kind="{Binding TypeIcon}" Width="14" Height="14" VerticalAlignment="Center" AutomationProperties.Name="{Binding TypeIcon}" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="{DynamicResource SideInset4}">
                             <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" AutomationProperties.Name="{Binding Name}" />
                             <TextBlock Text="{Binding SlotLabel}" FontSize="10" Foreground="{DynamicResource VelesMutedForeground}" AutomationProperties.Name="{Binding SlotLabel}" />

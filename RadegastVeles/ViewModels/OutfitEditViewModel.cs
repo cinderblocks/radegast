@@ -27,6 +27,7 @@ using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LibreMetaverse;
+using Material.Icons;
 using Radegast.Veles.Core;
 
 namespace Radegast.Veles.ViewModels;
@@ -37,7 +38,7 @@ namespace Radegast.Veles.ViewModels;
 public class OutfitWornItem
 {
     public string Name { get; init; } = string.Empty;
-    public string TypeIcon { get; init; } = string.Empty;
+    public MaterialIconKind TypeIcon { get; init; }
     public string SlotLabel { get; init; } = string.Empty;
     public bool CanRemove { get; init; }
     public UUID ItemId { get; init; }
@@ -137,7 +138,7 @@ public partial class OutfitEditViewModel : ClientAwareViewModelBase
                 static int Rank(OutfitWornItem x)
                 {
                     if (!x.CanRemove) return 0;
-                    if (x.TypeIcon == "📦" || x.TypeIcon == "🤌") return 2;
+                    if (x.TypeIcon is MaterialIconKind.Package or MaterialIconKind.Gesture) return 2;
                     return 1;
                 }
                 return Rank(a).CompareTo(Rank(b));
@@ -210,28 +211,13 @@ public partial class OutfitEditViewModel : ClientAwareViewModelBase
         VelesNotificationService.Show("Outfit", $"Saved '{name}' to My Outfits.");
     }
 
-    private static string GetTypeIcon(string typeName) => typeName switch
+    private static MaterialIconKind GetTypeIcon(string typeName) => typeName switch
     {
-        "Shape"      => "🧍",
-        "Skin"       => "🎨",
-        "Hair"       => "💇",
-        "Eyes"       => "👁",
-        "Shirt"      => "👕",
-        "Pants"      => "👖",
-        "Shoes"      => "👟",
-        "Socks"      => "🧦",
-        "Jacket"     => "🧥",
-        "Gloves"     => "🧤",
-        "Undershirt" => "👚",
-        "Underpants" => "🩲",
-        "Skirt"      => "👗",
-        "Alpha"      => "⬜",
-        "Tattoo"     => "✏",
-        "Physics"    => "🔧",
-        "Universal"  => "✨",
-        "Object"     => "📦",
-        "Gesture"    => "🤌",
-        _            => "📎"
+        "Object"  => MaterialIconKind.Package,
+        "Gesture" => MaterialIconKind.Gesture,
+        _ => Enum.TryParse<WearableType>(typeName, out var wearableType)
+            ? WearableTypeIcons.Resolve(wearableType)
+            : MaterialIconKind.Paperclip,
     };
 
     private static string GetSlotLabel(string typeName, InventoryBase item) => typeName switch

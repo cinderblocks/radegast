@@ -22,6 +22,7 @@ using Avalonia.Headless;
 using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Themes.Fluent;
+using Material.Icons.Avalonia;
 
 [assembly: AvaloniaTestApplication(typeof(Radegast.Veles.Tests.UiPreview.PreviewTestApp))]
 
@@ -31,19 +32,26 @@ namespace Radegast.Veles.Tests.UiPreview;
 /// Headless Application for UI preview tests. Deliberately NOT the real Radegast.Veles.App -
 /// its OnFrameworkInitializationCompleted shows a real LoginWindow, sets up a tray icon, and does
 /// a single-instance named-pipe check, none of which belong here. Re-declares just the handful
-/// of custom resources App.axaml defines, since AvaloniaXamlLoader can only load App.axaml for
-/// the exact Radegast.Veles.App type, not a stand-in - keep this in sync if App.axaml's
-/// Application.Resources changes meaningfully. (FontFamilyPreference's "UiFontFamily" resource
-/// doesn't need anything here - it's consumed via a local FontFamily="{DynamicResource ...}"
-/// attribute on each Window's own root element, not an App-level style, precisely because a
-/// style-based DynamicResource turned out not to live-update an already-open window's
-/// already-realized descendant content - see FontFamilyPreference.cs's doc comment.)
+/// of custom resources/styles App.axaml defines, since AvaloniaXamlLoader can only load App.axaml
+/// for the exact Radegast.Veles.App type, not a stand-in - keep this in sync if App.axaml's
+/// Application.Resources or Application.Styles changes meaningfully. Missing the
+/// MaterialIconStyles here is exactly why MaterialIcon controls first rendered as blank gray
+/// boxes in a preview screenshot - no control template without it, even though the
+/// Kind/Foreground/etc. properties were all set correctly. (FontFamilyPreference's
+/// "UiFontFamily" resource doesn't need anything here - it's consumed via a local
+/// FontFamily="{DynamicResource ...}" attribute on each Window's own root element, not an
+/// App-level style, precisely because a style-based DynamicResource turned out not to live-update
+/// an already-open window's already-realized descendant content - see
+/// FontFamilyPreference.cs's doc comment. That's a different concern from MaterialIconStyles,
+/// which just supplies a control template every window needs from first render, live-update
+/// or not.)
 /// </summary>
 public sealed class PreviewTestApp : Application
 {
     public override void Initialize()
     {
         Styles.Add(new FluentTheme());
+        Styles.Add(new MaterialIconStyles(null));
         RequestedThemeVariant = ThemeVariant.Dark;
 
         Resources["VelesMutedForeground"] = new SolidColorBrush(Color.Parse("#99FFFFFF"));

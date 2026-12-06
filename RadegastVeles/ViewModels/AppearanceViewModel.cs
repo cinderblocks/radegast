@@ -29,14 +29,15 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LibreMetaverse;
 using LibreMetaverse.StructuredData;
+using Material.Icons;
 using Radegast.Veles.Core;
 
 namespace Radegast.Veles.ViewModels;
 
 public class AppearanceItem
 {
-    public UUID    ItemId      { get; init; }
-    public string  Icon        { get; init; } = string.Empty;
+    public UUID           ItemId      { get; init; }
+    public MaterialIconKind Icon      { get; init; }
     public string  Name        { get; init; } = string.Empty;
     public string  SlotLabel   { get; init; } = string.Empty;
     public bool    CanRemove   { get; init; }
@@ -198,7 +199,7 @@ public partial class AppearanceViewModel : ObservableObject, IDisposable
                 var entry = new AppearanceItem
                 {
                     ItemId    = w.ItemID,
-                    Icon      = GetWearableIcon(w.WearableType),
+                    Icon      = WearableTypeIcons.Resolve(w.WearableType),
                     Name      = GetWearableName(w),
                     SlotLabel = w.WearableType.ToString(),
                     CanRemove = !isBodyPart,
@@ -221,7 +222,7 @@ public partial class AppearanceViewModel : ObservableObject, IDisposable
                 attachList.Add(new AppearanceItem
                 {
                     ItemId    = invItem.UUID,
-                    Icon      = IsHudPoint(point) ? "🖥" : "📦",
+                    Icon      = IsHudPoint(point) ? MaterialIconKind.Monitor : MaterialIconKind.Package,
                     Name      = string.IsNullOrEmpty(invItem.Name) ? "Attachment" : invItem.Name,
                     SlotLabel = AttachPointLabel(point),
                     CanRemove = true,
@@ -366,28 +367,6 @@ public partial class AppearanceViewModel : ObservableObject, IDisposable
         AttachmentPoint.LeftHindFoot    => "Left Hind Foot",
         AttachmentPoint.RightHindFoot   => "Right Hind Foot",
         _ => p.ToString(),
-    };
-
-    private static string GetWearableIcon(WearableType t) => t switch
-    {
-        WearableType.Shape      => "🧍",
-        WearableType.Skin       => "🎨",
-        WearableType.Hair       => "💇",
-        WearableType.Eyes       => "👁",
-        WearableType.Shirt      => "👕",
-        WearableType.Pants      => "👖",
-        WearableType.Shoes      => "👟",
-        WearableType.Socks      => "🧦",
-        WearableType.Jacket     => "🧥",
-        WearableType.Gloves     => "🧤",
-        WearableType.Undershirt => "👚",
-        WearableType.Underpants => "🩲",
-        WearableType.Skirt      => "👗",
-        WearableType.Alpha      => "⬜",
-        WearableType.Tattoo     => "✏",
-        WearableType.Physics    => "🔧",
-        WearableType.Universal  => "✨",
-        _ => "📎",
     };
 
     public void Dispose()

@@ -25,6 +25,7 @@ using Avalonia.Input;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Material.Icons;
 using LibreMetaverse.Voice.WebRTC;
 using LibreMetaverse;
 using LibreMetaverse.StructuredData;
@@ -977,17 +978,15 @@ public partial class VoiceParticipant : ObservableObject
     public UUID Id { get; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(SpeakingIcon))]
     private string _name;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(SpeakingIcon))]
     private bool _isSpeaking;
 
     [ObservableProperty]
     private bool _isMuted;
 
-    public string SpeakingIcon => IsSpeaking ? "🔊" : "   ";
+    public MaterialIconKind SpeakingIcon => MaterialIconKind.VolumeHigh;
 
     public VoiceParticipant(UUID id, string name)
     {

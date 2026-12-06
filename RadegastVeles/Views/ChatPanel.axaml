@@ -7,6 +7,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Radegast.Veles.ViewModels"
              xmlns:controls="using:Radegast.Veles.Controls"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              x:Class="Radegast.Veles.Views.ChatPanel"
              x:DataType="vm:NearbyViewModel"
              AutomationProperties.Name="Chat panel">
@@ -27,10 +28,13 @@
                   IsVisible="{Binding HasPrecedingHistory}"
                   Margin="{DynamicResource LogInset}"
                   AutomationProperties.Name="Chat history indicator">
-                <TextBlock IsVisible="{Binding !IsLoadingHistory}"
-                           Text="▲  Earlier messages · scroll up to load more"
-                           HorizontalAlignment="Center" FontSize="11" Opacity="0.6"
-                           AutomationProperties.Name="Earlier messages available above" />
+                <StackPanel IsVisible="{Binding !IsLoadingHistory}"
+                            Orientation="Horizontal" HorizontalAlignment="Center" Spacing="{DynamicResource SpacingXXS}"
+                            AutomationProperties.Name="Earlier messages available above">
+                    <materialIcons:MaterialIcon Kind="ChevronUp" Width="12" Height="12" Opacity="0.6" VerticalAlignment="Center" />
+                    <TextBlock Text="Earlier messages · scroll up to load more"
+                               FontSize="11" Opacity="0.6" VerticalAlignment="Center" />
+                </StackPanel>
                 <StackPanel IsVisible="{Binding IsLoadingHistory}"
                             Orientation="Horizontal" HorizontalAlignment="Center" Spacing="{DynamicResource SpacingS}">
                     <ProgressBar IsIndeterminate="True" Width="40" Height="3" VerticalAlignment="Center" />
@@ -141,10 +145,18 @@
                 </Border.Styles>
                 <StackPanel Spacing="{DynamicResource SpacingXXS}">
                     <Grid ColumnDefinitions="32,2,32,2,32" RowDefinitions="28,2,28" HorizontalAlignment="Center">
-                        <Button x:Name="BtnForward"  Classes="movementBtn" Grid.Row="0" Grid.Column="2" Content="&#x25B2;" Width="{DynamicResource IconButtonWidth}" Height="{DynamicResource IconButtonHeight}" Padding="0" HorizontalContentAlignment="Center" AutomationProperties.Name="Move forward" />
-                        <Button x:Name="BtnLeft"     Classes="movementBtn" Grid.Row="2" Grid.Column="0" Content="&#x25C0;" Width="{DynamicResource IconButtonWidth}" Height="{DynamicResource IconButtonHeight}" Padding="0" HorizontalContentAlignment="Center" AutomationProperties.Name="Turn left" />
-                        <Button x:Name="BtnBackward" Classes="movementBtn" Grid.Row="2" Grid.Column="2" Content="&#x25BC;" Width="{DynamicResource IconButtonWidth}" Height="{DynamicResource IconButtonHeight}" Padding="0" HorizontalContentAlignment="Center" AutomationProperties.Name="Move backward" />
-                        <Button x:Name="BtnRight"    Classes="movementBtn" Grid.Row="2" Grid.Column="4" Content="&#x25B6;" Width="{DynamicResource IconButtonWidth}" Height="{DynamicResource IconButtonHeight}" Padding="0" HorizontalContentAlignment="Center" AutomationProperties.Name="Turn right" />
+                        <Button x:Name="BtnForward"  Classes="movementBtn" Grid.Row="0" Grid.Column="2" Width="{DynamicResource IconButtonWidth}" Height="{DynamicResource IconButtonHeight}" Padding="0" HorizontalContentAlignment="Center" AutomationProperties.Name="Move forward">
+                            <materialIcons:MaterialIcon Kind="ArrowUpBold" Width="14" Height="14" />
+                        </Button>
+                        <Button x:Name="BtnLeft"     Classes="movementBtn" Grid.Row="2" Grid.Column="0" Width="{DynamicResource IconButtonWidth}" Height="{DynamicResource IconButtonHeight}" Padding="0" HorizontalContentAlignment="Center" AutomationProperties.Name="Turn left">
+                            <materialIcons:MaterialIcon Kind="ArrowLeftBold" Width="14" Height="14" />
+                        </Button>
+                        <Button x:Name="BtnBackward" Classes="movementBtn" Grid.Row="2" Grid.Column="2" Width="{DynamicResource IconButtonWidth}" Height="{DynamicResource IconButtonHeight}" Padding="0" HorizontalContentAlignment="Center" AutomationProperties.Name="Move backward">
+                            <materialIcons:MaterialIcon Kind="ArrowDownBold" Width="14" Height="14" />
+                        </Button>
+                        <Button x:Name="BtnRight"    Classes="movementBtn" Grid.Row="2" Grid.Column="4" Width="{DynamicResource IconButtonWidth}" Height="{DynamicResource IconButtonHeight}" Padding="0" HorizontalContentAlignment="Center" AutomationProperties.Name="Turn right">
+                            <materialIcons:MaterialIcon Kind="ArrowRightBold" Width="14" Height="14" />
+                        </Button>
                     </Grid>
                     <WrapPanel HorizontalAlignment="Center" Orientation="Horizontal">
                         <Button x:Name="BtnJump"   Classes="movementBtn" Content="Jump"  Margin="{DynamicResource ButtonChipMargin}" MinWidth="44" Padding="{DynamicResource ControlPaddingTight}" AutomationProperties.Name="Jump" />
@@ -171,65 +183,65 @@
                                     ToolTip.Tip="Avatar health"
                                     AutomationProperties.Name="{Binding HealthAccessibleText}"
                                     Margin="{DynamicResource GutterRight6}">
-                            <TextBlock Text="♥" Foreground="#CC2222" FontSize="12" VerticalAlignment="Center" AutomationProperties.Name="" />
+                            <materialIcons:MaterialIcon Kind="Heart" Foreground="#CC2222" Width="13" Height="13" VerticalAlignment="Center" />
                             <TextBlock Text="{Binding Health, StringFormat='{}{0:0}%'}" FontSize="11"
                                        Foreground="#CC2222" VerticalAlignment="Center" AutomationProperties.Name="" />
                         </StackPanel>
 
                         <!-- Fly -->
-                        <TextBlock Text="✈" FontSize="13" Foreground="#44BB44"
+                        <materialIcons:MaterialIcon Kind="Airplane" Width="14" Height="14" Foreground="#44BB44"
                                    IsVisible="{Binding CanFly}"
                                    ToolTip.Tip="Flying allowed"
                                    AutomationProperties.Name="Flying allowed"
                                    Margin="{DynamicResource GutterRight6}" />
-                        <TextBlock Text="✈" FontSize="13" Foreground="#CC2222"
+                        <materialIcons:MaterialIcon Kind="Airplane" Width="14" Height="14" Foreground="#CC2222"
                                    IsVisible="{Binding !CanFly}"
                                    ToolTip.Tip="Flying not allowed"
                                    AutomationProperties.Name="Flying not allowed"
                                    Margin="{DynamicResource GutterRight6}" />
 
                         <!-- Build -->
-                        <TextBlock Text="⚒" FontSize="13" Foreground="#44BB44"
+                        <materialIcons:MaterialIcon Kind="Hammer" Width="14" Height="14" Foreground="#44BB44"
                                    IsVisible="{Binding CanBuild}"
                                    ToolTip.Tip="Building allowed"
                                    AutomationProperties.Name="Building allowed"
                                    Margin="{DynamicResource GutterRight6}" />
-                        <TextBlock Text="⚒" FontSize="13" Foreground="#CC2222"
+                        <materialIcons:MaterialIcon Kind="Hammer" Width="14" Height="14" Foreground="#CC2222"
                                    IsVisible="{Binding !CanBuild}"
                                    ToolTip.Tip="Building not allowed"
                                    AutomationProperties.Name="Building not allowed"
                                    Margin="{DynamicResource GutterRight6}" />
 
                         <!-- Scripts -->
-                        <TextBlock Text="⚙" FontSize="13" Foreground="#44BB44"
+                        <materialIcons:MaterialIcon Kind="Cog" Width="14" Height="14" Foreground="#44BB44"
                                    IsVisible="{Binding ScriptsAllowed}"
                                    ToolTip.Tip="Scripts allowed"
                                    AutomationProperties.Name="Scripts allowed"
                                    Margin="{DynamicResource GutterRight6}" />
-                        <TextBlock Text="⚙" FontSize="13" Foreground="#CC2222"
+                        <materialIcons:MaterialIcon Kind="Cog" Width="14" Height="14" Foreground="#CC2222"
                                    IsVisible="{Binding !ScriptsAllowed}"
                                    ToolTip.Tip="Scripts not allowed"
                                    AutomationProperties.Name="Scripts not allowed"
                                    Margin="{DynamicResource GutterRight6}" />
 
                         <!-- Push -->
-                        <TextBlock Text="↑" FontSize="13" Foreground="#44BB44"
+                        <materialIcons:MaterialIcon Kind="ArrowUpBold" Width="14" Height="14" Foreground="#44BB44"
                                    IsVisible="{Binding PushAllowed}"
                                    ToolTip.Tip="Avatar push allowed"
                                    AutomationProperties.Name="Avatar push allowed"
                                    Margin="{DynamicResource GutterRight6}" />
-                        <TextBlock Text="↑" FontSize="13" Foreground="#CC2222"
+                        <materialIcons:MaterialIcon Kind="ArrowUpBold" Width="14" Height="14" Foreground="#CC2222"
                                    IsVisible="{Binding !PushAllowed}"
                                    ToolTip.Tip="Avatar push restricted"
                                    AutomationProperties.Name="Avatar push restricted"
                                    Margin="{DynamicResource GutterRight6}" />
 
                         <!-- Voice -->
-                        <TextBlock Text="♪" FontSize="13" Foreground="#44BB44"
+                        <materialIcons:MaterialIcon Kind="Music" Width="14" Height="14" Foreground="#44BB44"
                                    IsVisible="{Binding VoiceAllowed}"
                                    ToolTip.Tip="Voice chat allowed"
                                    AutomationProperties.Name="Voice chat allowed" />
-                        <TextBlock Text="♪" FontSize="13" Foreground="#CC2222"
+                        <materialIcons:MaterialIcon Kind="Music" Width="14" Height="14" Foreground="#CC2222"
                                    IsVisible="{Binding !VoiceAllowed}"
                                    ToolTip.Tip="Voice chat not allowed"
                                    AutomationProperties.Name="Voice chat not allowed" />
@@ -266,34 +278,34 @@
                                                 <TextBlock Text="{Binding DisplayText}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" AutomationProperties.Name="" />
                                             </Button>
                                             <!-- Status icons: visible for sighted users, silenced for screen readers (AccessibleText has the combined description) -->
-                                            <TextBlock Text="{Binding VoiceIcon}"
+                                            <materialIcons:MaterialIcon Kind="{Binding VoiceIcon}"
                                                        IsVisible="{Binding ShowVoiceIcon}"
-                                                       FontSize="11" VerticalAlignment="Center"
+                                                       Width="12" Height="12" VerticalAlignment="Center"
                                                        Margin="{DynamicResource GutterLeft3}" ToolTip.Tip="In voice channel"
                                                        AutomationProperties.Name="" />
-                                            <TextBlock Text="{Binding TypingIcon}"
+                                            <materialIcons:MaterialIcon Kind="{Binding TypingIcon}"
                                                        IsVisible="{Binding ShowTypingIcon}"
-                                                       FontSize="11" VerticalAlignment="Center"
+                                                       Width="12" Height="12" VerticalAlignment="Center"
                                                        Margin="{DynamicResource GutterLeft3}" ToolTip.Tip="Typing"
                                                        AutomationProperties.Name="" />
-                                            <TextBlock Text="{Binding AwayIcon}"
+                                            <materialIcons:MaterialIcon Kind="{Binding AwayIcon}"
                                                        IsVisible="{Binding ShowAwayIcon}"
-                                                       FontSize="11" VerticalAlignment="Center"
+                                                       Width="12" Height="12" VerticalAlignment="Center"
                                                        Margin="{DynamicResource GutterLeft3}" ToolTip.Tip="Away"
                                                        AutomationProperties.Name="" />
-                                            <TextBlock Text="{Binding BusyIcon}"
+                                            <materialIcons:MaterialIcon Kind="{Binding BusyIcon}"
                                                        IsVisible="{Binding ShowBusyIcon}"
-                                                       FontSize="11" VerticalAlignment="Center"
+                                                       Width="12" Height="12" VerticalAlignment="Center"
                                                        Margin="{DynamicResource GutterLeft3}" ToolTip.Tip="Busy / Do Not Disturb"
                                                        AutomationProperties.Name="" />
-                                            <TextBlock Text="{Binding FlyingIcon}"
+                                            <materialIcons:MaterialIcon Kind="{Binding FlyingIcon}"
                                                        IsVisible="{Binding ShowFlyingIcon}"
-                                                       FontSize="11" VerticalAlignment="Center"
+                                                       Width="12" Height="12" VerticalAlignment="Center"
                                                        Margin="{DynamicResource GutterLeft3}" ToolTip.Tip="Flying"
                                                        AutomationProperties.Name="" />
-                                            <TextBlock Text="{Binding SittingIcon}"
+                                            <materialIcons:MaterialIcon Kind="{Binding SittingIcon}"
                                                        IsVisible="{Binding ShowSittingIcon}"
-                                                       FontSize="11" VerticalAlignment="Center"
+                                                       Width="12" Height="12" VerticalAlignment="Center"
                                                        Margin="{DynamicResource GutterLeft3}" ToolTip.Tip="Sitting"
                                                        AutomationProperties.Name="" />
                                         </WrapPanel>

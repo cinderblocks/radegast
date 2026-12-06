@@ -7,6 +7,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Radegast.Veles.ViewModels"
              xmlns:sconv="using:Avalonia.Data.Converters"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              x:Class="Radegast.Veles.Views.AppearancePanel"
              x:DataType="vm:AppearanceViewModel"
              AutomationProperties.Name="Appearance panel">
@@ -80,8 +81,8 @@
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="vm:AppearanceItem">
                                     <Grid ColumnDefinitions="22,*,28" VerticalAlignment="Center" Margin="{DynamicResource ListItemMarginTight}">
-                                        <TextBlock Grid.Column="0" Text="{Binding Icon}"
-                                                   FontSize="13" VerticalAlignment="Center"
+                                        <materialIcons:MaterialIcon Grid.Column="0" Kind="{Binding Icon}"
+                                                   Width="14" Height="14" VerticalAlignment="Center"
                                                    AutomationProperties.Name="{Binding SlotLabel}" />
                                         <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="{DynamicResource SideInset4}">
                                             <TextBlock Text="{Binding Name}"
@@ -111,8 +112,8 @@
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="vm:AppearanceItem">
                                     <Grid ColumnDefinitions="22,*,28" VerticalAlignment="Center" Margin="{DynamicResource ListItemMarginTight}">
-                                        <TextBlock Grid.Column="0" Text="{Binding Icon}"
-                                                   FontSize="13" VerticalAlignment="Center"
+                                        <materialIcons:MaterialIcon Grid.Column="0" Kind="{Binding Icon}"
+                                                   Width="14" Height="14" VerticalAlignment="Center"
                                                    AutomationProperties.Name="{Binding SlotLabel}" />
                                         <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="{DynamicResource SideInset4}">
                                             <TextBlock Text="{Binding Name}"
@@ -149,8 +150,8 @@
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="vm:AppearanceItem">
                                     <Grid ColumnDefinitions="22,*,28" VerticalAlignment="Center" Margin="{DynamicResource ListItemMarginTight}">
-                                        <TextBlock Grid.Column="0" Text="{Binding Icon}"
-                                                   FontSize="13" VerticalAlignment="Center"
+                                        <materialIcons:MaterialIcon Grid.Column="0" Kind="{Binding Icon}"
+                                                   Width="14" Height="14" VerticalAlignment="Center"
                                                    AutomationProperties.Name="{Binding SlotLabel}" />
                                         <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="{DynamicResource SideInset4}">
                                             <TextBlock Text="{Binding Name}"
