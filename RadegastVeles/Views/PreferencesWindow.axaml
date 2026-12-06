@@ -22,6 +22,11 @@
             <Button Content="Cancel" Click="OnCancelClick" IsCancel="True" AutomationProperties.Name="Cancel" />
         </StackPanel>
         <TabControl x:Name="PreferencesTabs" Margin="8,8,8,4" AutomationProperties.Name="Preferences tabs">
+            <TabControl.Styles>
+                <Style Selector="TabItem">
+                    <Setter Property="FontSize" Value="13" />
+                </Style>
+            </TabControl.Styles>
 
             <!-- ═══════════════════════════════════════════════════ GENERAL -->
             <TabItem Header="General" AutomationProperties.Name="General preferences">
