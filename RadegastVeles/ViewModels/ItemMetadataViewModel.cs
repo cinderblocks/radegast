@@ -23,6 +23,7 @@ using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LibreMetaverse;
+using Material.Icons;
 using Radegast.Veles.Core;
 
 namespace Radegast.Veles.ViewModels;
@@ -36,23 +37,23 @@ public partial class ItemMetadataViewModel : ObservableObject, IDisposable
     [ObservableProperty] private bool _isWorn;
     [ObservableProperty] private string _wornSlotText = string.Empty;
 
-    public string TypeIcon => _item switch
+    public MaterialIconKind TypeIcon => _item switch
     {
-        InventoryNotecard    => "\U0001F4DD",
-        InventoryLSL         => "\U0001F4DC",
-        InventoryTexture     => "\U0001F5BC",
-        InventorySnapshot    => "\U0001F4F7",
-        InventoryObject      => "\U0001F4E6",
-        InventoryAttachment  => "\U0001F4CE",   // 📎 attachment
-        InventorySound       => "\U0001F50A",
-        InventoryAnimation   => "\U0001F3AC",
-        InventoryGesture     => "\U0001F44B",
-        InventoryLandmark    => "\U0001F4CD",
-        InventoryCallingCard => "\U0001F4C7",
-        InventoryWearable    => "\U0001F457",
-        InventoryMaterial    => "\U0001F48E",   // 💎 PBR material
-        InventorySettings    => "\U0001F324",   // 🌤 environment settings
-        _                    => "\U0001F4C4"
+        InventoryNotecard    => MaterialIconKind.FileDocumentOutline,
+        InventoryLSL         => MaterialIconKind.ScriptText,
+        InventoryTexture     => MaterialIconKind.Image,
+        InventorySnapshot    => MaterialIconKind.Camera,
+        InventoryObject      => MaterialIconKind.Package,
+        InventoryAttachment  => MaterialIconKind.Paperclip,
+        InventorySound       => MaterialIconKind.VolumeHigh,
+        InventoryAnimation   => MaterialIconKind.Movie,
+        InventoryGesture     => MaterialIconKind.Gesture,
+        InventoryLandmark    => MaterialIconKind.MapMarker,
+        InventoryCallingCard => MaterialIconKind.CardAccountDetails,
+        InventoryWearable w  => WearableTypeIcons.Resolve(w.WearableType),
+        InventoryMaterial    => MaterialIconKind.DiamondStone,
+        InventorySettings    => MaterialIconKind.WeatherPartlyCloudy,
+        _                    => MaterialIconKind.FileDocument
     };
 
     public string CreationDateText => _item.CreationDate > DateTime.MinValue

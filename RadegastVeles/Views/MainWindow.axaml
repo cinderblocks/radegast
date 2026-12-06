@@ -266,7 +266,10 @@
                         AutomationProperties.Name="Push to talk"
                         PointerPressed="OnPttPointerPressed"
                         PointerReleased="OnPttPointerReleased">
-                    <TextBlock Text="{Binding Voice.PttButtonLabel}" />
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                        <materialIcons:MaterialIcon Kind="{Binding Voice.PttIcon}" Width="12" Height="12" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding Voice.PttButtonLabel}" VerticalAlignment="Center" />
+                    </StackPanel>
                 </Button>
                 <!-- Mic mute toggle (only when connected and PTT mode off) -->
                 <Button Content="{Binding Voice.MicIcon}"

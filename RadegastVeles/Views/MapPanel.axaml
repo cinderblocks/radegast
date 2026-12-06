@@ -4,7 +4,7 @@
   All rights reserved.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              xmlns:vm="using:Radegast.Veles.ViewModels"
              xmlns:controls="using:Radegast.Veles.Controls"
              x:Class="Radegast.Veles.Views.MapPanel"
@@ -76,7 +76,7 @@
 
                     <!-- Action buttons -->
                     <WrapPanel Orientation="Horizontal" HorizontalAlignment="Stretch">
-                        <Button Content="&#x2708; Teleport" Command="{Binding TeleportCommand}" IsEnabled="{Binding CanTeleport}" Margin="{DynamicResource GutterRightBottom4}" MinWidth="80" AutomationProperties.Name="Teleport to destination" />
+                        <Button  Command="{Binding TeleportCommand}" IsEnabled="{Binding CanTeleport}" Margin="{DynamicResource GutterRightBottom4}" MinWidth="80" AutomationProperties.Name="Teleport to destination" ><StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}"><materialIcons:MaterialIcon Kind="Airplane" Width="12" Height="12" VerticalAlignment="Center" /><TextBlock Text="Teleport" VerticalAlignment="Center" /></StackPanel></Button>
                         <Button Content="Go Home" Command="{Binding GoHomeCommand}" Margin="{DynamicResource GutterRightBottom4}" MinWidth="80" AutomationProperties.Name="Teleport home" />
                     </WrapPanel>
                     <WrapPanel Orientation="Horizontal" HorizontalAlignment="Stretch">

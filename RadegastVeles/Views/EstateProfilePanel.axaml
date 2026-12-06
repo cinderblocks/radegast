@@ -4,7 +4,7 @@
   All rights reserved.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              xmlns:vm="using:Radegast.Veles.ViewModels"
              x:Class="Radegast.Veles.Views.EstateProfilePanel"
              x:DataType="vm:EstateProfileViewModel"
@@ -172,8 +172,8 @@
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingS}" Margin="{DynamicResource GutterTop4}">
                             <TextBlock Text="Legacy WindLight:" FontWeight="SemiBold" VerticalAlignment="Center" />
-                            <TextBlock Text="&#x2713;" IsVisible="{Binding EnvHasLegacyWindLight}" Foreground="LimeGreen" VerticalAlignment="Center" />
-                            <TextBlock Text="&#x2717;" IsVisible="{Binding !EnvHasLegacyWindLight}" Foreground="Tomato" VerticalAlignment="Center" />
+                            <materialIcons:MaterialIcon Width="14" Height="14" Kind="CheckBold" IsVisible="{Binding EnvHasLegacyWindLight}" Foreground="LimeGreen" VerticalAlignment="Center" />
+                            <materialIcons:MaterialIcon Width="14" Height="14" Kind="Close" IsVisible="{Binding !EnvHasLegacyWindLight}" Foreground="Tomato" VerticalAlignment="Center" />
                             <TextBlock Text="Available" IsVisible="{Binding EnvHasLegacyWindLight}" VerticalAlignment="Center"
                                        AutomationProperties.Name="Legacy WindLight available" />
                             <TextBlock Text="Not available" IsVisible="{Binding !EnvHasLegacyWindLight}" VerticalAlignment="Center"

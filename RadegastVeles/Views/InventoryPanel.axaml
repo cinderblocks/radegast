@@ -7,6 +7,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Radegast.Veles.ViewModels"
              xmlns:views="using:Radegast.Veles.Views"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              x:Class="Radegast.Veles.Views.InventoryPanel"
              x:DataType="vm:InventoryViewModel"
              AutomationProperties.Name="Inventory panel">
@@ -18,9 +19,16 @@
             <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto,Auto,Auto,Auto" Margin="{DynamicResource RowInset4}" AutomationProperties.Name="Inventory search controls">
                 <TextBox Grid.Column="0" x:Name="TxtInvSearch" Text="{Binding SearchText, Mode=TwoWay}" PlaceholderText="Search inventory..." AutomationProperties.Name="Inventory search input" />
                 <Button Grid.Column="1" Content="Search" Command="{Binding SearchInventoryCommand}" Margin="{DynamicResource GutterLeft4}" AutomationProperties.Name="Search inventory" />
-                <Button Grid.Column="2" Content="✕" Command="{Binding ClearSearchCommand}" IsVisible="{Binding HasSearchResults}" Margin="{DynamicResource GutterLeft4}" AutomationProperties.Name="Clear search results" />
+                <Button Grid.Column="2" Command="{Binding ClearSearchCommand}" IsVisible="{Binding HasSearchResults}" Margin="{DynamicResource GutterLeft4}" AutomationProperties.Name="Clear search results">
+                    <materialIcons:MaterialIcon Kind="Close" Width="12" Height="12" />
+                </Button>
                 <Button Grid.Column="3" Content="Refresh" Command="{Binding RefreshInventoryCommand}" Margin="{DynamicResource GutterLeft4}" AutomationProperties.Name="Refresh inventory" />
-                <Button Grid.Column="4" x:Name="BtnFilter" Content="&#x1F50D; Filter" Margin="{DynamicResource GutterLeft4}" AutomationProperties.Name="Open inventory filter" />
+                <Button Grid.Column="4" x:Name="BtnFilter" Margin="{DynamicResource GutterLeft4}" AutomationProperties.Name="Open inventory filter">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                        <materialIcons:MaterialIcon Kind="Magnify" Width="12" Height="12" VerticalAlignment="Center" />
+                        <TextBlock Text="Filter" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
             </Grid>
 
             <!-- Active filter indicator -->
@@ -28,7 +36,10 @@
                     IsVisible="{Binding HasActiveFilter}"
                     AutomationProperties.Name="Active filter indicator">
                 <Grid ColumnDefinitions="*,Auto">
-                    <TextBlock Grid.Column="0" Text="&#x1F50D; Filter active" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                        <materialIcons:MaterialIcon Kind="Magnify" Width="12" Height="12" VerticalAlignment="Center" />
+                        <TextBlock Text="Filter active" VerticalAlignment="Center" />
+                    </StackPanel>
                     <Button Grid.Column="1" x:Name="BtnClearFilter" Content="Clear" Margin="{DynamicResource GutterLeft8}"
                             AutomationProperties.Name="Clear active inventory filter" />
                 </Grid>
@@ -38,10 +49,30 @@
             <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="4,0,4,4" Spacing="{DynamicResource SpacingXS}" AutomationProperties.Name="Inventory expand collapse toolbar">
                 <Button Content="Expand All" Command="{Binding ExpandAllCommand}" AutomationProperties.Name="Expand all inventory folders" />
                 <Button Content="Collapse All" Command="{Binding CollapseAllCommand}" AutomationProperties.Name="Collapse all inventory folders" />
-                <Button x:Name="BtnNewWindow" Content="&#x229E; New Window" AutomationProperties.Name="Open inventory in new window" />
-                <Button x:Name="BtnSort" Content="&#x21C5; Sort" AutomationProperties.Name="Sort inventory" />
-                <Button x:Name="BtnMarketplace" Content="&#x1F6D2; Marketplace" AutomationProperties.Name="Open marketplace" />
-                <Button x:Name="BtnOutfit" Content="&#x1F457; Outfit" AutomationProperties.Name="Open current outfit editor" />
+                <Button x:Name="BtnNewWindow" AutomationProperties.Name="Open inventory in new window">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                        <materialIcons:MaterialIcon Kind="OpenInNew" Width="12" Height="12" VerticalAlignment="Center" />
+                        <TextBlock Text="New Window" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="BtnSort" AutomationProperties.Name="Sort inventory">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                        <materialIcons:MaterialIcon Kind="SwapVertical" Width="12" Height="12" VerticalAlignment="Center" />
+                        <TextBlock Text="Sort" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="BtnMarketplace" AutomationProperties.Name="Open marketplace">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                        <materialIcons:MaterialIcon Kind="Cart" Width="12" Height="12" VerticalAlignment="Center" />
+                        <TextBlock Text="Marketplace" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="BtnOutfit" AutomationProperties.Name="Open current outfit editor">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                        <materialIcons:MaterialIcon Kind="Hanger" Width="12" Height="12" VerticalAlignment="Center" />
+                        <TextBlock Text="Outfit" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
             </StackPanel>
 
             <!-- Status -->
@@ -131,9 +162,24 @@
                         <Button Content="Wear" Command="{Binding WearItemCommand}" IsVisible="{Binding ShowWearActions}" Margin="{DynamicResource GutterRightBottom4}" MinWidth="72" AutomationProperties.Name="Wear item (replaces existing of same type)" />
                         <Button Content="Add" Command="{Binding WearAddItemCommand}" IsVisible="{Binding ShowWearAddAction}" Margin="{DynamicResource GutterRightBottom4}" MinWidth="72" AutomationProperties.Name="Add item as additional layer or attachment" />
                         <Button Content="Touch" Command="{Binding TouchAttachmentCommand}" IsVisible="{Binding ShowTouchAction}" Margin="{DynamicResource GutterRightBottom4}" MinWidth="72" AutomationProperties.Name="Touch worn attachment" />
-                        <Button Content="📋 SLURL" Command="{Binding CopyLandmarkSlurlCommand}" IsVisible="{Binding ShowLandmarkActions}" Margin="{DynamicResource GutterRightBottom4}" MinWidth="72" AutomationProperties.Name="Copy landmark SLURL to clipboard" />
-                        <Button Content="🗺 Map" Command="{Binding ShowLandmarkOnMapCommand}" IsVisible="{Binding ShowLandmarkActions}" Margin="{DynamicResource GutterRightBottom4}" MinWidth="72" AutomationProperties.Name="Show landmark on map" />
-                        <Button Content="&#x1F310; Rez in World" Command="{Binding RestoreToWorldCommand}" IsVisible="{Binding ShowRestoreToWorld}" Margin="{DynamicResource GutterRightBottom4}" MinWidth="72" AutomationProperties.Name="Restore object from trash to world" />
+                        <Button Command="{Binding CopyLandmarkSlurlCommand}" IsVisible="{Binding ShowLandmarkActions}" Margin="{DynamicResource GutterRightBottom4}" MinWidth="72" AutomationProperties.Name="Copy landmark SLURL to clipboard">
+                            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                                <materialIcons:MaterialIcon Kind="ClipboardText" Width="12" Height="12" VerticalAlignment="Center" />
+                                <TextBlock Text="SLURL" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button Command="{Binding ShowLandmarkOnMapCommand}" IsVisible="{Binding ShowLandmarkActions}" Margin="{DynamicResource GutterRightBottom4}" MinWidth="72" AutomationProperties.Name="Show landmark on map">
+                            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                                <materialIcons:MaterialIcon Kind="Map" Width="12" Height="12" VerticalAlignment="Center" />
+                                <TextBlock Text="Map" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button Command="{Binding RestoreToWorldCommand}" IsVisible="{Binding ShowRestoreToWorld}" Margin="{DynamicResource GutterRightBottom4}" MinWidth="72" AutomationProperties.Name="Restore object from trash to world">
+                            <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                                <materialIcons:MaterialIcon Kind="Earth" Width="12" Height="12" VerticalAlignment="Center" />
+                                <TextBlock Text="Rez in World" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
                         <Button Content="Give" Command="{Binding GiveItemCommand}" Margin="{DynamicResource GutterRightBottom4}" MinWidth="72" AutomationProperties.Name="Give item to another avatar" />
                         <Button Content="Delete" Command="{Binding DeleteItemCommand}" IsVisible="{Binding ShowDeleteAction}" Margin="{DynamicResource GutterRightBottom4}" MinWidth="72" AutomationProperties.Name="Delete item" />
                     </WrapPanel>

@@ -25,6 +25,8 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
 using LibreMetaverse.Marketplace;
+using Material.Icons;
+using Material.Icons.Avalonia;
 using Radegast.Veles.Controls;
 using Radegast.Veles.Core;
 using Radegast.Veles.ViewModels;
@@ -792,7 +794,10 @@ public partial class InventoryPanel : UserControl
         {
             var item = new MenuItem
             {
-                Header = (_vm.CurrentSort == mode ? "✓ " : "    ") + label
+                Header = label,
+                Icon = _vm.CurrentSort == mode
+                    ? new MaterialIcon { Kind = MaterialIconKind.Check, Width = 14, Height = 14 }
+                    : null
             };
             item.Click += (_, _) => _vm.SetSortCommand.Execute(mode);
             menu.Items.Add(item);

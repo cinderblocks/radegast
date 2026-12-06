@@ -7,6 +7,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Radegast.Veles.ViewModels"
              xmlns:views="using:Radegast.Veles.Views"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              x:Class="Radegast.Veles.Views.MarketplacePanel"
              x:DataType="vm:MarketplaceViewModel"
              AutomationProperties.Name="Marketplace panel">
@@ -35,7 +36,7 @@
 
                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}"
                                 IsVisible="{Binding SelectedListing, Converter={x:Static ObjectConverters.IsNotNull}}">
-                        <TextBlock Text="{Binding SelectedListing.StatusBadgeText}" FontSize="11" VerticalAlignment="Center" />
+                        <materialIcons:MaterialIcon Kind="{Binding SelectedListing.StatusBadgeIcon}" Width="11" Height="11" VerticalAlignment="Center" />
                         <TextBlock Text="{Binding SelectedListing.StatusLabel}" FontSize="11" VerticalAlignment="Center"
                                    AutomationProperties.Name="Listing status" />
                     </StackPanel>

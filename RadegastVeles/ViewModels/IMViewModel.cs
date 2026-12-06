@@ -26,6 +26,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LibreMetaverse;
 using LibreMetaverse.StructuredData;
+using Material.Icons;
 using Radegast.Veles.Core;
 using RadegastSettingsEventArgs = Radegast.SettingsEventArgs;
 
@@ -755,9 +756,11 @@ public partial class IMSession : ObservableObject
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(VoiceButtonLabel))]
+    [NotifyPropertyChangedFor(nameof(VoiceButtonIcon))]
     private bool _isVoiceConnected;
 
-    public string VoiceButtonLabel => IsVoiceConnected ? "🔇 Leave Voice" : "🎙 Join Voice";
+    public string VoiceButtonLabel => IsVoiceConnected ? "Leave Voice" : "Join Voice";
+    public MaterialIconKind VoiceButtonIcon => IsVoiceConnected ? MaterialIconKind.VolumeMute : MaterialIconKind.Microphone;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(DisplayText))]

@@ -4,20 +4,20 @@
   All rights reserved.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              xmlns:vm="using:Radegast.Veles.ViewModels"
              x:Class="Radegast.Veles.Views.MarketplaceListingRow"
              x:DataType="vm:MarketplaceListingRecord">
     <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="{DynamicResource RowInset2}">
         <!-- Status badge -->
-        <TextBlock Grid.Column="0" Text="{Binding StatusBadgeText}" FontSize="10"
+        <materialIcons:MaterialIcon Grid.Column="0" Kind="{Binding StatusBadgeIcon}" Width="10" Height="10"
                    VerticalAlignment="Center" Margin="{DynamicResource GutterRight4}"
                    AutomationProperties.Name="Status badge" />
         <!-- Folder name -->
         <TextBlock Grid.Column="1" Text="{Binding FolderName}" TextTrimming="CharacterEllipsis"
                    VerticalAlignment="Center" AutomationProperties.Name="{Binding FolderName}" />
         <!-- Validation warning dot -->
-        <TextBlock Grid.Column="2" Text="&#x26A0;" FontSize="10" Foreground="DarkOrange"
+        <materialIcons:MaterialIcon Grid.Column="2" Kind="Alert" Width="10" Height="10" Foreground="DarkOrange"
                    VerticalAlignment="Center" Margin="{DynamicResource SideInset4}"
                    IsVisible="{Binding HasValidationWarnings}"
                    ToolTip.Tip="{Binding ValidationSummary}"

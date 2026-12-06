@@ -154,8 +154,11 @@ public partial class VoiceViewModel : InstanceViewModelBase, IDisposable
         : HasConnectionError ? "#CC3333"
         : "#888888";
 
-    /// <summary>Label displayed on the PTT button (mic emoji + state).</summary>
-    public string PttButtonLabel => IsPushToTalking ? "🎙 Live" : "🎙 Talk";
+    /// <summary>Icon displayed on the PTT button.</summary>
+    public MaterialIconKind PttIcon => MaterialIconKind.Microphone;
+
+    /// <summary>Label displayed on the PTT button (state text; icon is PttIcon).</summary>
+    public string PttButtonLabel => IsPushToTalking ? "Live" : "Talk";
 
     /// <summary>Tooltip shown on the PTT button including the hotkey hint.</summary>
     public string PttButtonTooltip => $"Hold to talk  [{PttKey}]";

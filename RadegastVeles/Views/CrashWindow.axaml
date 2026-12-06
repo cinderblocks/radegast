@@ -4,7 +4,7 @@
   All rights reserved.
 -->
 <Window xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
         x:Class="Radegast.Veles.Views.CrashWindow"
         FontFamily="{DynamicResource UiFontFamily}"
         Title="Radegast Veles — Unhandled Error"
@@ -18,7 +18,7 @@
 
         <!-- Header -->
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="{DynamicResource SpacingXL}" Margin="{DynamicResource GutterBottom12}">
-            <TextBlock Text="&#x1F4A5;" FontSize="32" VerticalAlignment="Center" />
+            <materialIcons:MaterialIcon Kind="Bomb" Width="32" Height="32" VerticalAlignment="Center" />
             <StackPanel VerticalAlignment="Center" Spacing="{DynamicResource SpacingXXS}">
                 <TextBlock Text="An unhandled error occurred" FontSize="16" FontWeight="SemiBold" />
                 <TextBlock Text="Radegast Veles has encountered an unexpected error and must close."
@@ -29,12 +29,12 @@
         <!-- Bottom buttons -->
         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="{DynamicResource SpacingM}"
                     HorizontalAlignment="Right" Margin="{DynamicResource GutterTop12}">
-            <Button x:Name="BtnCopy" Content="&#x1F4CB; Copy to Clipboard"
+            <Button x:Name="BtnCopy" 
                     MinWidth="140"
-                    AutomationProperties.Name="Copy error to clipboard" />
-            <Button x:Name="BtnClose" Content="&#x2715; Close"
+                    AutomationProperties.Name="Copy error to clipboard" ><StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}"><materialIcons:MaterialIcon Kind="ClipboardText" Width="12" Height="12" VerticalAlignment="Center" /><TextBlock Text="Copy to Clipboard" VerticalAlignment="Center" /></StackPanel></Button>
+            <Button x:Name="BtnClose"
                     MinWidth="80"
-                    AutomationProperties.Name="Close crash window" />
+                    AutomationProperties.Name="Close crash window" ><StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}"><materialIcons:MaterialIcon Kind="Close" Width="10" Height="10" VerticalAlignment="Center" /><TextBlock Text="Close" VerticalAlignment="Center" /></StackPanel></Button>
         </StackPanel>
 
         <!-- Exception display -->

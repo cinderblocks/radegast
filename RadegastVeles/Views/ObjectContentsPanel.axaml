@@ -7,6 +7,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Radegast.Veles.ViewModels"
              xmlns:views="using:Radegast.Veles.Views"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              x:Class="Radegast.Veles.Views.ObjectContentsPanel"
              x:DataType="vm:ObjectContentsViewModel"
              MinWidth="340" MinHeight="280"
@@ -17,29 +18,45 @@
         <!-- Toolbar -->
         <Border DockPanel.Dock="Top" BorderThickness="0,0,0,1" Padding="4,3">
             <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
-                <TextBlock Text="&#x1F4E6;" VerticalAlignment="Center" Margin="{DynamicResource GutterRight4}" FontSize="14" />
+                <materialIcons:MaterialIcon Kind="Package" VerticalAlignment="Center" Margin="{DynamicResource GutterRight4}" Width="14" Height="14" />
                 <TextBlock Text="{Binding ObjectName}" FontWeight="SemiBold" VerticalAlignment="Center"
                            Margin="{DynamicResource GutterRight12}" AutomationProperties.Name="Object name" />
-                <Button Content="&#x1F4CB; Copy to Inventory"
-                        Command="{Binding CopyToInventoryCommand}"
+                <Button Command="{Binding CopyToInventoryCommand}"
                         IsEnabled="{Binding CanCopySelected}"
                         Margin="{DynamicResource GutterRight4}" MinWidth="140"
-                        AutomationProperties.Name="Copy selected item to inventory" />
-                <Button Content="&#x1F4C2; Open"
-                        Command="{Binding OpenItemCommand}"
+                        AutomationProperties.Name="Copy selected item to inventory">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                        <materialIcons:MaterialIcon Kind="ClipboardText" Width="14" Height="14" VerticalAlignment="Center" />
+                        <TextBlock Text="Copy to Inventory" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding OpenItemCommand}"
                         IsEnabled="{Binding CanOpenSelected}"
                         IsVisible="{Binding CanOpenSelected}"
                         Margin="{DynamicResource GutterRight4}" MinWidth="72"
-                        AutomationProperties.Name="Open selected item" />
-                <Button Content="&#x1F5D1; Delete"
-                        Command="{Binding DeleteItemCommand}"
+                        AutomationProperties.Name="Open selected item">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                        <materialIcons:MaterialIcon Kind="FolderOpen" Width="14" Height="14" VerticalAlignment="Center" />
+                        <TextBlock Text="Open" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding DeleteItemCommand}"
                         IsEnabled="{Binding CanDeleteSelected}"
                         Margin="{DynamicResource GutterRight4}" MinWidth="76"
-                        AutomationProperties.Name="Delete selected item from object" />
-                <Button Content="&#x1F504; Refresh"
-                        Command="{Binding RefreshCommand}"
+                        AutomationProperties.Name="Delete selected item from object">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                        <materialIcons:MaterialIcon Kind="TrashCanOutline" Width="14" Height="14" VerticalAlignment="Center" />
+                        <TextBlock Text="Delete" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding RefreshCommand}"
                         Margin="{DynamicResource GutterRight4}" MinWidth="76"
-                        AutomationProperties.Name="Refresh contents" />
+                        AutomationProperties.Name="Refresh contents">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                        <materialIcons:MaterialIcon Kind="Refresh" Width="14" Height="14" VerticalAlignment="Center" />
+                        <TextBlock Text="Refresh" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
             </WrapPanel>
         </Border>
 
@@ -64,7 +81,7 @@
                     <Grid ColumnDefinitions="28,*,Auto" Margin="2,2">
 
                         <!-- Type icon -->
-                        <TextBlock Grid.Column="0" Text="{Binding TypeIcon}" FontSize="16"
+                        <materialIcons:MaterialIcon Grid.Column="0" Kind="{Binding TypeIcon}" Width="16" Height="16"
                                    VerticalAlignment="Center" HorizontalAlignment="Center"
                                    AutomationProperties.Name="{Binding TypeName}" />
 
@@ -90,16 +107,28 @@
             </ListBox.ItemTemplate>
             <ListBox.ContextMenu>
                 <ContextMenu>
-                    <MenuItem Header="&#x1F4CB; Copy to Inventory"
+                    <MenuItem Header="Copy to Inventory"
                               Command="{Binding CopyToInventoryCommand}"
-                              AutomationProperties.Name="Copy to inventory" />
-                    <MenuItem Header="&#x1F4C2; Open / Edit"
+                              AutomationProperties.Name="Copy to inventory">
+                        <MenuItem.Icon>
+                            <materialIcons:MaterialIcon Kind="ClipboardText" Width="14" Height="14" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="Open / Edit"
                               Command="{Binding OpenItemCommand}"
-                              AutomationProperties.Name="Open item" />
+                              AutomationProperties.Name="Open item">
+                        <MenuItem.Icon>
+                            <materialIcons:MaterialIcon Kind="FolderOpen" Width="14" Height="14" />
+                        </MenuItem.Icon>
+                    </MenuItem>
                     <Separator />
-                    <MenuItem Header="&#x1F5D1; Delete from Object"
+                    <MenuItem Header="Delete from Object"
                               Command="{Binding DeleteItemCommand}"
-                              AutomationProperties.Name="Delete from object" />
+                              AutomationProperties.Name="Delete from object">
+                        <MenuItem.Icon>
+                            <materialIcons:MaterialIcon Kind="TrashCanOutline" Width="14" Height="14" />
+                        </MenuItem.Icon>
+                    </MenuItem>
                 </ContextMenu>
             </ListBox.ContextMenu>
         </ListBox>

@@ -4,7 +4,7 @@
   All rights reserved.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              xmlns:vm="using:Radegast.Veles.ViewModels"
              x:Class="Radegast.Veles.Views.FolderPanel"
              x:DataType="vm:FolderViewModel"
@@ -14,7 +14,7 @@
 
             <!-- Header: icon + name -->
             <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXL}" Margin="{DynamicResource GutterBottom12}">
-                <TextBlock Text="&#x1F4C1;" FontSize="48" VerticalAlignment="Center"
+                <materialIcons:MaterialIcon Kind="Folder" Width="48" Height="48" VerticalAlignment="Center"
                            AutomationProperties.Name="Folder icon" />
                 <StackPanel VerticalAlignment="Center" Spacing="{DynamicResource SpacingXS}">
                     <TextBlock Text="{Binding FolderName}" FontSize="16" FontWeight="SemiBold"

@@ -7,25 +7,29 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Radegast.Veles.ViewModels"
              xmlns:views="using:Radegast.Veles.Views"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              x:Class="Radegast.Veles.Views.ItemMetadataPanel"
              x:DataType="vm:ItemMetadataViewModel"
              AutomationProperties.Name="Item properties panel">
     <Expander IsExpanded="False" Padding="{DynamicResource ControlPaddingTight}">
         <Expander.Header>
             <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingS}">
-                <TextBlock Text="{Binding TypeIcon}" FontSize="16" VerticalAlignment="Center"
+                <materialIcons:MaterialIcon Kind="{Binding TypeIcon}" Width="16" Height="16" VerticalAlignment="Center"
                            AutomationProperties.Name="Item type icon" />
                 <TextBlock Text="Properties" FontWeight="SemiBold" VerticalAlignment="Center" />
                 <Border Background="#FF0078D7" CornerRadius="3" Padding="{DynamicResource ControlPaddingThin}"
                         IsVisible="{Binding IsLink}"
                         AutomationProperties.Name="Link indicator">
-                    <TextBlock Text="&#x1F517; Link" Foreground="White" FontSize="11" />
+                    <StackPanel Orientation="Horizontal" Spacing="3">
+                        <materialIcons:MaterialIcon Kind="LinkVariant" Foreground="White" Width="11" Height="11" />
+                        <TextBlock Text="Link" Foreground="White" FontSize="11" />
+                    </StackPanel>
                 </Border>
                 <Border Background="#FF107C10" CornerRadius="3" Padding="{DynamicResource ControlPaddingThin}"
                         IsVisible="{Binding IsWorn}"
                         AutomationProperties.Name="Worn indicator">
                     <StackPanel Orientation="Horizontal" Spacing="3">
-                        <TextBlock Text="&#x1F4CC;" Foreground="White" FontSize="11" />
+                        <materialIcons:MaterialIcon Kind="Pin" Foreground="White" Width="11" Height="11" />
                         <TextBlock Text="{Binding WornSlotText}" Foreground="White" FontSize="11"
                                    AutomationProperties.Name="Worn slot" />
                     </StackPanel>

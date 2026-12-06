@@ -4,7 +4,7 @@
   All rights reserved.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              xmlns:vm="using:Radegast.Veles.ViewModels"
              xmlns:views="using:Radegast.Veles.Views"
              x:Class="Radegast.Veles.Views.NotecardPanel"
@@ -16,8 +16,8 @@
                 <TextBlock Text="{Binding NotecardName}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="{DynamicResource GutterRight8}" AutomationProperties.Name="Notecard name" />
                 <Button Content="Save" Command="{Binding SaveCommand}" Margin="{DynamicResource GutterRight4}" MinWidth="60" AutomationProperties.Name="Save notecard" />
                 <Button Content="Refresh" Command="{Binding RefreshCommand}" Margin="{DynamicResource GutterRight8}" MinWidth="60" AutomationProperties.Name="Refresh notecard" />
-                <Button x:Name="BtnDetach" Content="&#x23CF; Detach" Margin="{DynamicResource GutterRight4}" MinWidth="72" AutomationProperties.Name="Detach notecard editor to its own window" />
-                <Button x:Name="BtnClose" Content="&#x2715; Close" Margin="{DynamicResource GutterRight4}" MinWidth="64" AutomationProperties.Name="Close notecard editor" />
+                <Button x:Name="BtnDetach" Margin="{DynamicResource GutterRight4}" MinWidth="72" AutomationProperties.Name="Detach notecard editor to its own window" ><StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}"><materialIcons:MaterialIcon Kind="OpenInNew" Width="10" Height="10" VerticalAlignment="Center" /><TextBlock Text="Detach" VerticalAlignment="Center" /></StackPanel></Button>
+                <Button x:Name="BtnClose" Margin="{DynamicResource GutterRight4}" MinWidth="64" AutomationProperties.Name="Close notecard editor" ><StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}"><materialIcons:MaterialIcon Kind="Close" Width="10" Height="10" VerticalAlignment="Center" /><TextBlock Text="Close" VerticalAlignment="Center" /></StackPanel></Button>
             </WrapPanel>
         </Border>
         <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto" Margin="{DynamicResource ControlPaddingTight}">
@@ -50,11 +50,11 @@
                                         CommandParameter="{Binding}"
                                         FontSize="11"
                                         AutomationProperties.Name="Copy this embedded item to your inventory" />
-                                <Button Content="&#x2715;"
-                                        Command="{Binding $parent[UserControl].((vm:NotecardViewModel)DataContext).RemoveEmbeddedItemCommand}"
+                                <Button Command="{Binding $parent[UserControl].((vm:NotecardViewModel)DataContext).RemoveEmbeddedItemCommand}"
                                         CommandParameter="{Binding}"
-                                        FontSize="11"
-                                        AutomationProperties.Name="Remove this embedded item" />
+                                        AutomationProperties.Name="Remove this embedded item">
+                                    <materialIcons:MaterialIcon Kind="Close" Width="11" Height="11" />
+                                </Button>
                             </StackPanel>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>

@@ -4,6 +4,7 @@
         xmlns:models="using:Radegast.Veles.Models"
         xmlns:core="clr-namespace:Radegast;assembly=Radegast.Core"
         xmlns:velescore="using:Radegast.Veles.Core"
+        xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
         x:Class="Radegast.Veles.Views.LoginWindow"
         FontFamily="{DynamicResource UiFontFamily}"
         x:DataType="vm:LoginViewModel"
@@ -153,11 +154,13 @@
                                 </DataTemplate>
                             </ComboBox.ItemTemplate>
                         </ComboBox>
-                        <Button Grid.Column="1" Content="✕"
+                        <Button Grid.Column="1"
                                 Command="{Binding RemoveSavedAccountCommand}"
                                 Margin="{DynamicResource GutterLeft4}" Padding="{DynamicResource ControlPaddingMedium}"
                                 ToolTip.Tip="Remove saved account"
-                                AutomationProperties.Name="Remove saved account" />
+                                AutomationProperties.Name="Remove saved account">
+                            <materialIcons:MaterialIcon Kind="Close" Width="12" Height="12" />
+                        </Button>
                     </Grid>
 
                     <!-- Username -->

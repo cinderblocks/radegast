@@ -7,6 +7,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Radegast.Veles.ViewModels"
              xmlns:controls="using:Radegast.Veles.Controls"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              x:Class="Radegast.Veles.Views.AvatarProfilePanel"
              x:DataType="vm:AvatarProfileViewModel"
              DragDrop.AllowDrop="True"
@@ -103,10 +104,14 @@
                     IsVisible="{Binding !IsOwnProfile}"
                     BorderThickness="1" CornerRadius="4" Padding="{DynamicResource ControlPaddingWideTall}"
                     AutomationProperties.Name="Drop inventory items here to give">
-                <TextBlock x:Name="DropZoneLabel"
-                           Text="📦 Drop inventory item here to give"
-                           FontStyle="Italic" Opacity="0.5" FontSize="12"
-                           HorizontalAlignment="Center" />
+                <StackPanel x:Name="DropZoneContent" Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}"
+                            Opacity="0.5" HorizontalAlignment="Center">
+                    <materialIcons:MaterialIcon Kind="Package" Width="12" Height="12" VerticalAlignment="Center" />
+                    <TextBlock x:Name="DropZoneLabel"
+                               Text="Drop inventory item here to give"
+                               FontStyle="Italic" FontSize="12"
+                               VerticalAlignment="Center" />
+                </StackPanel>
             </Border>
 
             <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetXL}"

@@ -21,6 +21,7 @@ using System;
 using LibreMetaverse;
 using LibreMetaverse.Marketplace;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Material.Icons;
 
 namespace Radegast.Veles.ViewModels;
 
@@ -54,7 +55,7 @@ public partial class MarketplaceListingRecord : ObservableObject
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsListed))]
     [NotifyPropertyChangedFor(nameof(StatusLabel))]
-    [NotifyPropertyChangedFor(nameof(StatusBadgeText))]
+    [NotifyPropertyChangedFor(nameof(StatusBadgeIcon))]
     private MarketplaceListingStatus _status = MarketplaceListingStatus.Unknown;
 
     /// <summary>Stock count as reported by the backend.</summary>
@@ -110,12 +111,12 @@ public partial class MarketplaceListingRecord : ObservableObject
         _                                 => IsAssociated ? "Unknown" : "Unassociated"
     };
 
-    /// <summary>Short badge text for the status indicator chip.</summary>
-    public string StatusBadgeText => Status switch
+    /// <summary>Icon for the status indicator chip.</summary>
+    public MaterialIconKind StatusBadgeIcon => Status switch
     {
-        MarketplaceListingStatus.Listed   => "●",
-        MarketplaceListingStatus.Unlisted => "○",
-        _                                 => "?"
+        MarketplaceListingStatus.Listed   => MaterialIconKind.Circle,
+        MarketplaceListingStatus.Unlisted => MaterialIconKind.CircleOutline,
+        _                                 => MaterialIconKind.HelpCircleOutline
     };
 
     /// <summary>Human-readable description of all validation issues, or empty string if valid.</summary>

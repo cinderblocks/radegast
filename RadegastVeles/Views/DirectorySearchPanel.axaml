@@ -6,6 +6,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Radegast.Veles.ViewModels"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              x:Class="Radegast.Veles.Views.DirectorySearchPanel"
              x:DataType="vm:DirectorySearchViewModel"
              AutomationProperties.Name="Directory search panel">
@@ -43,12 +44,22 @@
                                Opacity="0.7" FontStyle="Italic" />
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="{DynamicResource SpacingM}" Margin="{DynamicResource GutterTop8}">
-                    <Button Content="← Prev" IsEnabled="{Binding PeopleCanGoPrev}"
+                    <Button IsEnabled="{Binding PeopleCanGoPrev}"
                             Command="{Binding PeoplePrevCommand}"
-                            AutomationProperties.Name="Previous people page" />
-                    <Button Content="Next →" IsEnabled="{Binding PeopleHasMore}"
+                            AutomationProperties.Name="Previous people page">
+                                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                                    <materialIcons:MaterialIcon Kind="ChevronLeft" Width="12" Height="12" VerticalAlignment="Center" />
+                                    <TextBlock Text="Prev" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                    <Button IsEnabled="{Binding PeopleHasMore}"
                             Command="{Binding PeopleNextCommand}"
-                            AutomationProperties.Name="Next people page" />
+                            AutomationProperties.Name="Next people page">
+                                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                                    <TextBlock Text="Next" VerticalAlignment="Center" />
+                                    <materialIcons:MaterialIcon Kind="ChevronRight" Width="12" Height="12" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
                     <Button Content="Open Profile" Command="{Binding OpenPersonProfileCommand}"
                             IsEnabled="{Binding SelectedPerson, Converter={x:Static ObjectConverters.IsNotNull}}"
                             AutomationProperties.Name="Open person profile" />
@@ -95,12 +106,22 @@
                                Opacity="0.7" FontStyle="Italic" />
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="{DynamicResource SpacingM}" Margin="{DynamicResource GutterTop8}">
-                    <Button Content="← Prev" IsEnabled="{Binding PlacesCanGoPrev}"
+                    <Button IsEnabled="{Binding PlacesCanGoPrev}"
                             Command="{Binding PlacesPrevCommand}"
-                            AutomationProperties.Name="Previous places page" />
-                    <Button Content="Next →" IsEnabled="{Binding PlacesHasMore}"
+                            AutomationProperties.Name="Previous places page">
+                                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                                    <materialIcons:MaterialIcon Kind="ChevronLeft" Width="12" Height="12" VerticalAlignment="Center" />
+                                    <TextBlock Text="Prev" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                    <Button IsEnabled="{Binding PlacesHasMore}"
                             Command="{Binding PlacesNextCommand}"
-                            AutomationProperties.Name="Next places page" />
+                            AutomationProperties.Name="Next places page">
+                                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                                    <TextBlock Text="Next" VerticalAlignment="Center" />
+                                    <materialIcons:MaterialIcon Kind="ChevronRight" Width="12" Height="12" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
 
                     <TextBlock Text="Searching…" IsVisible="{Binding IsSearchingPlaces}"
                                FontStyle="Italic" Opacity="0.6" VerticalAlignment="Center" />
@@ -110,7 +131,7 @@
                         Background="#20FFFFFF" CornerRadius="8" Padding="{DynamicResource PanelInsetXL}" Margin="{DynamicResource GutterTop8Bottom4}">
                     <StackPanel Spacing="{DynamicResource SpacingXS}">
                         <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource RowMarginTight}">
-                            <TextBlock Text="📍" FontSize="11" VerticalAlignment="Center" />
+                            <materialIcons:MaterialIcon Kind="MapMarker" Width="11" Height="11" VerticalAlignment="Center" />
                             <Button Classes="hyperlink" FontSize="11"
                                     Command="{Binding TeleportToPlaceCommand}"
                                     AutomationProperties.Name="Teleport to place">
@@ -163,12 +184,22 @@
                                Opacity="0.7" FontStyle="Italic" />
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="{DynamicResource SpacingM}" Margin="{DynamicResource GutterTop8}">
-                    <Button Content="← Prev" IsEnabled="{Binding GroupsCanGoPrev}"
+                    <Button IsEnabled="{Binding GroupsCanGoPrev}"
                             Command="{Binding GroupsPrevCommand}"
-                            AutomationProperties.Name="Previous groups page" />
-                    <Button Content="Next →" IsEnabled="{Binding GroupsHasMore}"
+                            AutomationProperties.Name="Previous groups page">
+                                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                                    <materialIcons:MaterialIcon Kind="ChevronLeft" Width="12" Height="12" VerticalAlignment="Center" />
+                                    <TextBlock Text="Prev" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                    <Button IsEnabled="{Binding GroupsHasMore}"
                             Command="{Binding GroupsNextCommand}"
-                            AutomationProperties.Name="Next groups page" />
+                            AutomationProperties.Name="Next groups page">
+                                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                                    <TextBlock Text="Next" VerticalAlignment="Center" />
+                                    <materialIcons:MaterialIcon Kind="ChevronRight" Width="12" Height="12" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
                     <Button Content="Open Group Profile" Command="{Binding OpenGroupProfileCommand}"
                             IsEnabled="{Binding SelectedGroup, Converter={x:Static ObjectConverters.IsNotNull}}"
                             AutomationProperties.Name="Open group profile" />
@@ -220,12 +251,22 @@
                                Opacity="0.7" FontStyle="Italic" />
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="{DynamicResource SpacingM}" Margin="{DynamicResource GutterTop8}">
-                    <Button Content="← Prev" IsEnabled="{Binding EventsCanGoPrev}"
+                    <Button IsEnabled="{Binding EventsCanGoPrev}"
                             Command="{Binding EventsPrevCommand}"
-                            AutomationProperties.Name="Previous events page" />
-                    <Button Content="Next →" IsEnabled="{Binding EventsHasMore}"
+                            AutomationProperties.Name="Previous events page">
+                                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                                    <materialIcons:MaterialIcon Kind="ChevronLeft" Width="12" Height="12" VerticalAlignment="Center" />
+                                    <TextBlock Text="Prev" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                    <Button IsEnabled="{Binding EventsHasMore}"
                             Command="{Binding EventsNextCommand}"
-                            AutomationProperties.Name="Next events page" />
+                            AutomationProperties.Name="Next events page">
+                                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                                    <TextBlock Text="Next" VerticalAlignment="Center" />
+                                    <materialIcons:MaterialIcon Kind="ChevronRight" Width="12" Height="12" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
 
                     <TextBlock Text="Searching…" IsVisible="{Binding IsSearchingEvents}"
                                FontStyle="Italic" Opacity="0.6" VerticalAlignment="Center" />
@@ -242,7 +283,7 @@
                             <TextBlock Text="{Binding EventDetailDuration}" Opacity="0.7" FontSize="11" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource RowMarginTight}">
-                            <TextBlock Text="📍" FontSize="11" VerticalAlignment="Center" />
+                            <materialIcons:MaterialIcon Kind="MapMarker" Width="11" Height="11" VerticalAlignment="Center" />
                             <Button Classes="hyperlink" FontSize="11"
                                     Command="{Binding TeleportToEventCommand}"
                                     AutomationProperties.Name="Teleport to event">
@@ -306,7 +347,7 @@
                         <TextBlock Text="{Binding ClassifiedDetailDescription}" TextWrapping="Wrap"
                                    Opacity="0.9" FontSize="11" MaxLines="5" />
                         <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource RowMarginTight}">
-                            <TextBlock Text="📍" FontSize="11" VerticalAlignment="Center" />
+                            <materialIcons:MaterialIcon Kind="MapMarker" Width="11" Height="11" VerticalAlignment="Center" />
                             <Button Classes="hyperlink" FontSize="11"
                                     Command="{Binding TeleportToClassifiedCommand}"
                                     AutomationProperties.Name="Teleport to classified location">
@@ -371,12 +412,22 @@
                     <TextBlock Text="{Binding LandSalesStatus}" Opacity="0.7" FontStyle="Italic" />
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="{DynamicResource SpacingM}" Margin="{DynamicResource GutterTop8}">
-                    <Button Content="← Prev" IsEnabled="{Binding LandSalesCanGoPrev}"
+                    <Button IsEnabled="{Binding LandSalesCanGoPrev}"
                             Command="{Binding LandSalesPrevCommand}"
-                            AutomationProperties.Name="Previous land sales page" />
-                    <Button Content="Next →" IsEnabled="{Binding LandSalesHasMore}"
+                            AutomationProperties.Name="Previous land sales page">
+                        <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                            <materialIcons:MaterialIcon Kind="ChevronLeft" Width="12" Height="12" VerticalAlignment="Center" />
+                            <TextBlock Text="Prev" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button IsEnabled="{Binding LandSalesHasMore}"
                             Command="{Binding LandSalesNextCommand}"
-                            AutomationProperties.Name="Next land sales page" />
+                            AutomationProperties.Name="Next land sales page">
+                        <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                            <TextBlock Text="Next" VerticalAlignment="Center" />
+                            <materialIcons:MaterialIcon Kind="ChevronRight" Width="12" Height="12" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
 
                     <TextBlock Text="Searching…" IsVisible="{Binding IsSearchingLandSales}"
                                FontStyle="Italic" Opacity="0.6" VerticalAlignment="Center" />
@@ -386,7 +437,7 @@
                         Background="#20FFFFFF" CornerRadius="8" Padding="{DynamicResource PanelInsetXL}" Margin="{DynamicResource GutterTop8Bottom4}">
                     <StackPanel Spacing="{DynamicResource SpacingXS}">
                         <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource RowMarginTight}">
-                            <TextBlock Text="📍" FontSize="11" VerticalAlignment="Center" />
+                            <materialIcons:MaterialIcon Kind="MapMarker" Width="11" Height="11" VerticalAlignment="Center" />
                             <Button Classes="hyperlink" FontSize="11"
                                     Command="{Binding TeleportToLandSaleCommand}"
                                     AutomationProperties.Name="Teleport to land parcel">

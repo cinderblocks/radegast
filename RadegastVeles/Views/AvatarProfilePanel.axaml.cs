@@ -83,21 +83,24 @@ public partial class AvatarProfilePanel : UserControl
 
     private void SetDropZoneHighlight(bool active)
     {
-        var border = this.FindControl<Border>("DropZoneBorder");
-        var label  = this.FindControl<TextBlock>("DropZoneLabel");
+        var border  = this.FindControl<Border>("DropZoneBorder");
+        var content = this.FindControl<StackPanel>("DropZoneContent");
+        var label   = this.FindControl<TextBlock>("DropZoneLabel");
         if (border == null) return;
 
         if (active)
         {
             border.BorderBrush = Brushes.DodgerBlue;
             border.Background  = new SolidColorBrush(Color.FromArgb(30, 30, 144, 255));
-            if (label != null) { label.Opacity = 1.0; label.Text = "📦 Release to give item"; }
+            if (content != null) content.Opacity = 1.0;
+            if (label != null) label.Text = "Release to give item";
         }
         else
         {
             border.BorderBrush = Brushes.Transparent;
             border.Background  = Brushes.Transparent;
-            if (label != null) { label.Opacity = 0.5; label.Text = "📦 Drop inventory item here to give"; }
+            if (content != null) content.Opacity = 0.5;
+            if (label != null) label.Text = "Drop inventory item here to give";
         }
     }
 }

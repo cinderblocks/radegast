@@ -8,6 +8,7 @@
              xmlns:vm="using:Radegast.Veles.ViewModels"
              xmlns:conv="using:Radegast.Veles.Converters"
              xmlns:sconv="using:Avalonia.Data.Converters"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              x:Class="Radegast.Veles.Views.AvatarViewerPanel"
              x:DataType="vm:AvatarViewerViewModel"
              AutomationProperties.Name="3D avatar viewer">
@@ -23,37 +24,49 @@
                            Margin="{DynamicResource GutterRight12}"
                            AutomationProperties.Name="Avatar name" />
 
-                <Button Content="&#x27F3; Reset Camera"
-                        Command="{Binding ResetCameraCommand}"
+                <Button Command="{Binding ResetCameraCommand}"
                         Margin="{DynamicResource GutterRight8}" MinWidth="110"
                         ToolTip.Tip="Return camera to default orbit position"
-                        AutomationProperties.Name="Reset camera" />
+                        AutomationProperties.Name="Reset camera">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                        <materialIcons:MaterialIcon Kind="Refresh" Width="12" Height="12" VerticalAlignment="Center" />
+                        <TextBlock Text="Reset Camera" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
 
                 <!-- Orbit buttons: arrow cross -->
                 <Border BorderThickness="1,0,0,0" Padding="8,0,0,0" Margin="{DynamicResource GutterRight6}"
                         VerticalAlignment="Center">
                     <Grid ColumnDefinitions="26,2,26,2,26" RowDefinitions="22,2,22"
                           VerticalAlignment="Center">
-                        <Button Grid.Row="0" Grid.Column="2" Content="&#x2191;" Command="{Binding OrbitUpCommand}"
+                        <Button Grid.Row="0" Grid.Column="2" Command="{Binding OrbitUpCommand}"
                                 Width="26" Height="22" Padding="0"
                                 HorizontalContentAlignment="Center"
                                 ToolTip.Tip="Orbit up (10&#xB0;)"
-                                AutomationProperties.Name="Orbit camera up" />
-                        <Button Grid.Row="2" Grid.Column="0" Content="&#x2190;" Command="{Binding OrbitLeftCommand}"
+                                AutomationProperties.Name="Orbit camera up">
+                            <materialIcons:MaterialIcon Kind="ChevronUp" Width="14" Height="14" />
+                        </Button>
+                        <Button Grid.Row="2" Grid.Column="0" Command="{Binding OrbitLeftCommand}"
                                 Width="26" Height="22" Padding="0"
                                 HorizontalContentAlignment="Center"
                                 ToolTip.Tip="Orbit left (15&#xB0;)"
-                                AutomationProperties.Name="Orbit camera left" />
-                        <Button Grid.Row="2" Grid.Column="2" Content="&#x2193;" Command="{Binding OrbitDownCommand}"
+                                AutomationProperties.Name="Orbit camera left">
+                            <materialIcons:MaterialIcon Kind="ChevronLeft" Width="14" Height="14" />
+                        </Button>
+                        <Button Grid.Row="2" Grid.Column="2" Command="{Binding OrbitDownCommand}"
                                 Width="26" Height="22" Padding="0"
                                 HorizontalContentAlignment="Center"
                                 ToolTip.Tip="Orbit down (10&#xB0;)"
-                                AutomationProperties.Name="Orbit camera down" />
-                        <Button Grid.Row="2" Grid.Column="4" Content="&#x2192;" Command="{Binding OrbitRightCommand}"
+                                AutomationProperties.Name="Orbit camera down">
+                            <materialIcons:MaterialIcon Kind="ChevronDown" Width="14" Height="14" />
+                        </Button>
+                        <Button Grid.Row="2" Grid.Column="4" Command="{Binding OrbitRightCommand}"
                                 Width="26" Height="22" Padding="0"
                                 HorizontalContentAlignment="Center"
                                 ToolTip.Tip="Orbit right (15&#xB0;)"
-                                AutomationProperties.Name="Orbit camera right" />
+                                AutomationProperties.Name="Orbit camera right">
+                            <materialIcons:MaterialIcon Kind="ChevronRight" Width="14" Height="14" />
+                        </Button>
                     </Grid>
                 </Border>
 
@@ -98,11 +111,15 @@
 
                 <Border BorderThickness="1,0,0,0" Padding="8,0,0,0"
                         VerticalAlignment="Center">
-                    <Button Content="&#x27F3; Refresh"
-                            Command="{Binding RefreshCommand}"
+                    <Button Command="{Binding RefreshCommand}"
                             MinWidth="80"
                             ToolTip.Tip="Reload avatar mesh and textures"
-                            AutomationProperties.Name="Refresh avatar" />
+                            AutomationProperties.Name="Refresh avatar">
+                        <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                            <materialIcons:MaterialIcon Kind="Refresh" Width="12" Height="12" VerticalAlignment="Center" />
+                            <TextBlock Text="Refresh" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
                 </Border>
 
             </WrapPanel>

@@ -4,7 +4,7 @@
   All rights reserved.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              xmlns:vm="using:Radegast.Veles.ViewModels"
              xmlns:views="using:Radegast.Veles.Views"
              x:Class="Radegast.Veles.Views.ObjectPanel"
@@ -17,18 +17,18 @@
             <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <TextBlock Text="{Binding ObjectName}" FontWeight="SemiBold" VerticalAlignment="Center"
                            Margin="{DynamicResource GutterRight8}" AutomationProperties.Name="Object name" />
-                <Button Content="&#x1F4CE; Attach" Command="{Binding AttachCommand}"
+                <Button  Command="{Binding AttachCommand}"
                         IsVisible="{Binding !IsAttached}"
                         Margin="{DynamicResource GutterRight4}" MinWidth="80"
-                        AutomationProperties.Name="Attach this object" />
-                <Button Content="&#x274C; Detach" Command="{Binding DetachCommand}"
+                        AutomationProperties.Name="Attach this object" ><StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}"><materialIcons:MaterialIcon Kind="Paperclip" Width="12" Height="12" VerticalAlignment="Center" /><TextBlock Text="Attach" VerticalAlignment="Center" /></StackPanel></Button>
+                <Button  Command="{Binding DetachCommand}"
                         IsVisible="{Binding IsAttached}"
                         Margin="{DynamicResource GutterRight8}" MinWidth="80"
-                        AutomationProperties.Name="Detach this object" />
-                <Button x:Name="BtnDetach" Content="&#x23CF; Detach" Margin="{DynamicResource GutterRight4}" MinWidth="72"
-                        AutomationProperties.Name="Detach object viewer to window" />
-                <Button x:Name="BtnClose" Content="&#x2715; Close" Margin="{DynamicResource GutterRight4}" MinWidth="64"
-                        AutomationProperties.Name="Close object viewer" />
+                        AutomationProperties.Name="Detach this object" ><StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}"><materialIcons:MaterialIcon Kind="Close" Width="12" Height="12" VerticalAlignment="Center" /><TextBlock Text="Detach" VerticalAlignment="Center" /></StackPanel></Button>
+                <Button x:Name="BtnDetach" Margin="{DynamicResource GutterRight4}" MinWidth="72"
+                        AutomationProperties.Name="Detach object viewer to window" ><StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}"><materialIcons:MaterialIcon Kind="OpenInNew" Width="10" Height="10" VerticalAlignment="Center" /><TextBlock Text="Detach" VerticalAlignment="Center" /></StackPanel></Button>
+                <Button x:Name="BtnClose" Margin="{DynamicResource GutterRight4}" MinWidth="64"
+                        AutomationProperties.Name="Close object viewer" ><StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}"><materialIcons:MaterialIcon Kind="Close" Width="10" Height="10" VerticalAlignment="Center" /><TextBlock Text="Close" VerticalAlignment="Center" /></StackPanel></Button>
             </WrapPanel>
         </Border>
 
@@ -51,7 +51,7 @@
 
                 <!-- Header row: icon + name + type badge -->
                 <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXL}" Margin="{DynamicResource GutterBottom10}">
-                    <TextBlock Text="&#x1F4E6;" FontSize="40" VerticalAlignment="Center"
+                    <materialIcons:MaterialIcon Kind="Package" Width="40" Height="40" VerticalAlignment="Center"
                                AutomationProperties.Name="Object icon" />
                     <StackPanel VerticalAlignment="Center" Spacing="{DynamicResource SpacingXXS}">
                         <TextBlock Text="{Binding ObjectName}" FontSize="14" FontWeight="SemiBold"
@@ -170,15 +170,21 @@
                 <StackPanel Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterBottom8}">
                     <Border Background="{DynamicResource VelesBadgeSitting}" CornerRadius="4" Padding="{DynamicResource ControlPaddingWide}"
                             IsVisible="{Binding HasSlamPerm}" HorizontalAlignment="Left">
-                        <TextBlock Text="&#x26A0; Permissions will be overwritten on rez"
-                                   Foreground="White" FontSize="11"
-                                   AutomationProperties.Name="Permission slam warning" />
+                        <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                            <materialIcons:MaterialIcon Kind="Alert" Foreground="White" Width="11" Height="11" VerticalAlignment="Center" />
+                            <TextBlock Text="Permissions will be overwritten on rez"
+                                       Foreground="White" FontSize="11" VerticalAlignment="Center"
+                                       AutomationProperties.Name="Permission slam warning" />
+                        </StackPanel>
                     </Border>
                     <Border Background="{DynamicResource VelesBadgeSitting}" CornerRadius="4" Padding="{DynamicResource ControlPaddingWide}"
                             IsVisible="{Binding HasSlamSale}" HorizontalAlignment="Left">
-                        <TextBlock Text="&#x26A0; Sale settings will be overwritten on rez"
-                                   Foreground="White" FontSize="11"
-                                   AutomationProperties.Name="Sale slam warning" />
+                        <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                            <materialIcons:MaterialIcon Kind="Alert" Foreground="White" Width="11" Height="11" VerticalAlignment="Center" />
+                            <TextBlock Text="Sale settings will be overwritten on rez"
+                                       Foreground="White" FontSize="11" VerticalAlignment="Center"
+                                       AutomationProperties.Name="Sale slam warning" />
+                        </StackPanel>
                     </Border>
                 </StackPanel>
 
@@ -186,7 +192,8 @@
                 <Border Background="{DynamicResource VelesBadgeAttached}" CornerRadius="4" Padding="{DynamicResource ControlPaddingWide}"
                         IsVisible="{Binding IsAttached}" HorizontalAlignment="Left">
                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingS}">
-                        <TextBlock Text="&#x1F4CC; Attached at" Foreground="White" FontWeight="SemiBold" />
+                        <materialIcons:MaterialIcon Kind="Pin" Foreground="White" Width="12" Height="12" VerticalAlignment="Center" />
+                        <TextBlock Text="Attached at" Foreground="White" FontWeight="SemiBold" />
                         <TextBlock Text="{Binding CurrentAttachPointText}" Foreground="White" FontWeight="SemiBold"
                                    AutomationProperties.Name="Current attach point" />
                     </StackPanel>

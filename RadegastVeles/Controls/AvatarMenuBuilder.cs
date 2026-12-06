@@ -23,6 +23,8 @@ using Avalonia.Controls;
 using Avalonia.Input.Platform;
 using CommunityToolkit.Mvvm.Input;
 using LibreMetaverse;
+using Material.Icons;
+using Material.Icons.Avalonia;
 using Radegast.Veles.Core;
 
 namespace Radegast.Veles.Controls;
@@ -188,7 +190,10 @@ public static class AvatarMenuBuilder
             bool alwaysRender = instance.AvatarRenderOverrides.IsAlwaysRender(agentId);
             menu.Items.Add(new MenuItem
             {
-                Header = alwaysRender ? "Always Render Fully ✓" : "Always Render Fully",
+                Header = "Always Render Fully",
+                Icon = alwaysRender
+                    ? new MaterialIcon { Kind = MaterialIconKind.Check, Width = 14, Height = 14 }
+                    : null,
                 Command = new RelayCommand(() =>
                     instance.AvatarRenderOverrides.SetAlwaysRender(agentId, !alwaysRender))
             });

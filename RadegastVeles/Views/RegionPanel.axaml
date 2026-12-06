@@ -6,6 +6,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Radegast.Veles.ViewModels"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              x:Class="Radegast.Veles.Views.RegionPanel"
              x:DataType="vm:RegionViewModel"
              AutomationProperties.Name="Region performance dashboard">
@@ -193,10 +194,16 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <TextBlock Grid.Row="0" Grid.Column="0" Text="↓ Incoming" Padding="{DynamicResource GutterRightBottom8Thin}" FontSize="12" />
+                <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterRightBottom8Thin}">
+                    <materialIcons:MaterialIcon Kind="ArrowDownBold" Width="11" Height="11" VerticalAlignment="Center" />
+                    <TextBlock Text="Incoming" FontSize="12" VerticalAlignment="Center" />
+                </StackPanel>
                 <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding IncomingBps}" FontSize="12" />
 
-                <TextBlock Grid.Row="1" Grid.Column="0" Text="↑ Outgoing" Padding="{DynamicResource GutterRightBottom8Thin}" FontSize="12" />
+                <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterRightBottom8Thin}">
+                    <materialIcons:MaterialIcon Kind="ArrowUpBold" Width="11" Height="11" VerticalAlignment="Center" />
+                    <TextBlock Text="Outgoing" FontSize="12" VerticalAlignment="Center" />
+                </StackPanel>
                 <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding OutgoingBps}" FontSize="12" />
 
                 <TextBlock Grid.Row="2" Grid.Column="0" Text="Ping" Padding="{DynamicResource GutterRightBottom8Thin}" FontSize="12" />

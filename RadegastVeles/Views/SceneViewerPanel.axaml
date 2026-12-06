@@ -9,6 +9,7 @@
              xmlns:rendering="using:Radegast.Veles.Rendering"
              xmlns:conv="using:Radegast.Veles.Converters"
              xmlns:sconv="using:Avalonia.Data.Converters"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              x:Class="Radegast.Veles.Views.SceneViewerPanel"
              x:DataType="vm:SceneViewerViewModel"
              AutomationProperties.Name="3D scene viewer">
@@ -31,26 +32,34 @@
                         VerticalAlignment="Center">
                     <Grid ColumnDefinitions="26,2,26,2,26" RowDefinitions="22,2,22"
                           VerticalAlignment="Center">
-                        <Button Grid.Row="0" Grid.Column="2" Content="^" Command="{Binding OrbitUpCommand}"
+                        <Button Grid.Row="0" Grid.Column="2" Command="{Binding OrbitUpCommand}"
                                 Width="26" Height="22" Padding="0"
                                 HorizontalContentAlignment="Center"
                                 ToolTip.Tip="Orbit up (10 deg)"
-                                AutomationProperties.Name="Orbit camera up" />
-                        <Button Grid.Row="2" Grid.Column="0" Content="&lt;" Command="{Binding OrbitLeftCommand}"
+                                AutomationProperties.Name="Orbit camera up">
+                            <materialIcons:MaterialIcon Kind="ChevronUp" Width="14" Height="14" />
+                        </Button>
+                        <Button Grid.Row="2" Grid.Column="0" Command="{Binding OrbitLeftCommand}"
                                 Width="26" Height="22" Padding="0"
                                 HorizontalContentAlignment="Center"
                                 ToolTip.Tip="Orbit left (15 deg)"
-                                AutomationProperties.Name="Orbit camera left" />
-                        <Button Grid.Row="2" Grid.Column="2" Content="v" Command="{Binding OrbitDownCommand}"
+                                AutomationProperties.Name="Orbit camera left">
+                            <materialIcons:MaterialIcon Kind="ChevronLeft" Width="14" Height="14" />
+                        </Button>
+                        <Button Grid.Row="2" Grid.Column="2" Command="{Binding OrbitDownCommand}"
                                 Width="26" Height="22" Padding="0"
                                 HorizontalContentAlignment="Center"
                                 ToolTip.Tip="Orbit down (10 deg)"
-                                AutomationProperties.Name="Orbit camera down" />
-                        <Button Grid.Row="2" Grid.Column="4" Content="&gt;" Command="{Binding OrbitRightCommand}"
+                                AutomationProperties.Name="Orbit camera down">
+                            <materialIcons:MaterialIcon Kind="ChevronDown" Width="14" Height="14" />
+                        </Button>
+                        <Button Grid.Row="2" Grid.Column="4" Command="{Binding OrbitRightCommand}"
                                 Width="26" Height="22" Padding="0"
                                 HorizontalContentAlignment="Center"
                                 ToolTip.Tip="Orbit right (15 deg)"
-                                AutomationProperties.Name="Orbit camera right" />
+                                AutomationProperties.Name="Orbit camera right">
+                            <materialIcons:MaterialIcon Kind="ChevronRight" Width="14" Height="14" />
+                        </Button>
                     </Grid>
                 </Border>
 
@@ -83,11 +92,13 @@
                           ToolTip.Tip="Show nearby chat messages over the scene"
                           AutomationProperties.Name="Toggle nearby chat overlay" />
 
-                <Button Content="💬" FontSize="12" Padding="{DynamicResource ControlPaddingTight}"
+                <Button Padding="{DynamicResource ControlPaddingTight}"
                         Command="{Binding ToggleChatInputCommand}"
                         Margin="{DynamicResource GutterRight6}"
                         ToolTip.Tip="Open chat input (or press Enter in the viewport)"
-                        AutomationProperties.Name="Toggle viewport chat input" />
+                        AutomationProperties.Name="Toggle viewport chat input">
+                    <materialIcons:MaterialIcon Kind="ChatBubble" Width="12" Height="12" />
+                </Button>
 
                 <CheckBox Content="Perf Overlay"
                           IsChecked="{Binding ShowPerfOverlay}"

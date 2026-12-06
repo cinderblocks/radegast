@@ -26,6 +26,7 @@ using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LibreMetaverse;
+using Material.Icons;
 using Radegast.Veles.Core;
 
 namespace Radegast.Veles.ViewModels;
@@ -254,23 +255,23 @@ public class ObjectContentItem
 
     public bool CanOpen => AssetType is AssetType.LSLText or AssetType.Notecard;
 
-    public string TypeIcon => AssetType switch
+    public MaterialIconKind TypeIcon => AssetType switch
     {
-        AssetType.Notecard        => "\U0001F4DD", // 📝
-        AssetType.LSLText         => "\U0001F4DC", // 📜 script
-        AssetType.Texture         => "\U0001F5BC", // 🖼
-        AssetType.Object          => "\U0001F4E6", // 📦
-        AssetType.Sound           => "\U0001F50A", // 🔊
-        AssetType.Animation       => "\U0001F3AC", // 🎬
-        AssetType.Gesture         => "\U0001F44B", // 👋
-        AssetType.Landmark        => "\U0001F4CD", // 📍
-        AssetType.Bodypart        => "\U0001F9D1", // 🧑
-        AssetType.Clothing        => "\U0001F457", // 👗
-        AssetType.CallingCard     => "\U0001F4C7", // 📇
-        AssetType.ImageTGA        => "\U0001F4F7", // 📷
-        AssetType.ImageJPEG       => "\U0001F4F7",
-        AssetType.Mesh            => "\U0001F7E6", // 🟦
-        _                         => "\U0001F4C4"  // 📄
+        AssetType.Notecard        => MaterialIconKind.FileDocumentOutline,
+        AssetType.LSLText         => MaterialIconKind.ScriptText,
+        AssetType.Texture         => MaterialIconKind.Image,
+        AssetType.Object          => MaterialIconKind.Package,
+        AssetType.Sound           => MaterialIconKind.VolumeHigh,
+        AssetType.Animation       => MaterialIconKind.Movie,
+        AssetType.Gesture         => MaterialIconKind.Gesture,
+        AssetType.Landmark        => MaterialIconKind.MapMarker,
+        AssetType.Bodypart        => MaterialIconKind.Human,
+        AssetType.Clothing        => MaterialIconKind.Hanger,
+        AssetType.CallingCard     => MaterialIconKind.CardAccountDetails,
+        AssetType.ImageTGA        => MaterialIconKind.Camera,
+        AssetType.ImageJPEG       => MaterialIconKind.Camera,
+        AssetType.Mesh            => MaterialIconKind.CubeOutline,
+        _                         => MaterialIconKind.FileDocument
     };
 
     public string TypeName => AssetType switch

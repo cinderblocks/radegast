@@ -7,6 +7,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Radegast.Veles.ViewModels"
              xmlns:views="using:Radegast.Veles.Views"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              x:Class="Radegast.Veles.Views.AnimationPanel"
              x:DataType="vm:AnimationViewModel"
              AutomationProperties.Name="Animation viewer">
@@ -19,18 +20,39 @@
                            Margin="{DynamicResource GutterRight8}" AutomationProperties.Name="Animation name" />
                 <Button Command="{Binding TogglePlayCommand}" Margin="{DynamicResource GutterRight4}" MinWidth="96"
                         AutomationProperties.Name="Toggle animation playback">
+                  <Panel>
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" IsVisible="{Binding IsPlaying}">
+                        <materialIcons:MaterialIcon Kind="Stop" Width="12" Height="12" VerticalAlignment="Center" />
+                        <TextBlock Text="Stop" AutomationProperties.Name="Stop animation" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" IsVisible="{Binding !IsPlaying}">
+                        <materialIcons:MaterialIcon Kind="Play" Width="12" Height="12" VerticalAlignment="Center" />
+                        <TextBlock Text="Play" AutomationProperties.Name="Play animation" VerticalAlignment="Center" />
+                    </StackPanel>
+                  </Panel>
+                </Button>
+                <Button Command="{Binding SaveCommand}"
+                        Margin="{DynamicResource GutterRight8}" MinWidth="80"
+                        AutomationProperties.Name="Save animation to disk">
                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
-                        <TextBlock Text="&#x23F9; Stop" IsVisible="{Binding IsPlaying}" AutomationProperties.Name="Stop animation" />
-                        <TextBlock Text="&#x25B6; Play" IsVisible="{Binding !IsPlaying}" AutomationProperties.Name="Play animation" />
+                        <materialIcons:MaterialIcon Kind="ContentSave" Width="12" Height="12" VerticalAlignment="Center" />
+                        <TextBlock Text="Save…" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
-                <Button Content="&#x1F4BE; Save…" Command="{Binding SaveCommand}"
-                        Margin="{DynamicResource GutterRight8}" MinWidth="80"
-                        AutomationProperties.Name="Save animation to disk" />
-                <Button x:Name="BtnDetach" Content="&#x23CF; Detach" Margin="{DynamicResource GutterRight4}" MinWidth="72"
-                        AutomationProperties.Name="Detach animation viewer" />
-                <Button x:Name="BtnClose" Content="&#x2715; Close" Margin="{DynamicResource GutterRight4}" MinWidth="64"
-                        AutomationProperties.Name="Close animation viewer" />
+                <Button x:Name="BtnDetach" Margin="{DynamicResource GutterRight4}" MinWidth="72"
+                        AutomationProperties.Name="Detach animation viewer">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                        <materialIcons:MaterialIcon Kind="OpenInNew" Width="10" Height="10" VerticalAlignment="Center" />
+                        <TextBlock Text="Detach" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="BtnClose" Margin="{DynamicResource GutterRight4}" MinWidth="64"
+                        AutomationProperties.Name="Close animation viewer">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                        <materialIcons:MaterialIcon Kind="Close" Width="10" Height="10" VerticalAlignment="Center" />
+                        <TextBlock Text="Close" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
             </WrapPanel>
         </Border>
 
@@ -53,7 +75,7 @@
 
         <!-- Center content -->
         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="{DynamicResource SpacingXL}">
-            <TextBlock Text="&#x1F3AC;" FontSize="48" HorizontalAlignment="Center"
+            <materialIcons:MaterialIcon Kind="Movie" Width="48" Height="48" HorizontalAlignment="Center"
                        AutomationProperties.Name="Animation icon" />
             <TextBlock Text="{Binding AnimationName}" FontSize="14" HorizontalAlignment="Center"
                        TextWrapping="Wrap" AutomationProperties.Name="Animation name label" />
@@ -61,9 +83,12 @@
                        IsVisible="{Binding DataSizeText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                        HorizontalAlignment="Center" Opacity="0.7"
                        AutomationProperties.Name="Animation data size" />
-            <TextBlock IsVisible="{Binding IsPlaying}" Text="▶ Playing inworld…"
-                       Foreground="#FF107C10" HorizontalAlignment="Center"
-                       AutomationProperties.Name="Playing indicator" />
+            <StackPanel IsVisible="{Binding IsPlaying}" Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}"
+                        HorizontalAlignment="Center">
+                <materialIcons:MaterialIcon Kind="Play" Foreground="#FF107C10" Width="12" Height="12" VerticalAlignment="Center" />
+                <TextBlock Text="Playing inworld…" Foreground="#FF107C10" VerticalAlignment="Center"
+                           AutomationProperties.Name="Playing indicator" />
+            </StackPanel>
         </StackPanel>
 
     </DockPanel>

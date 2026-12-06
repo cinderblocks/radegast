@@ -4,7 +4,7 @@
   All rights reserved.
 -->
 <Window xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
         x:Class="Radegast.Veles.Views.PanelHostWindow"
         FontFamily="{DynamicResource UiFontFamily}"
         Width="800" Height="600"
@@ -15,11 +15,11 @@
     <DockPanel>
         <Border DockPanel.Dock="Top" Padding="{DynamicResource ControlPaddingTight}"
                 Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}">
-            <Button Content="&#x2B05; Dock" Click="OnDockClick"
+            <Button  Click="OnDockClick"
                     HorizontalAlignment="Left"
                     Padding="{DynamicResource ControlPaddingWide}"
                     FontSize="12"
-                    AutomationProperties.Name="Dock panel back to main window" />
+                    AutomationProperties.Name="Dock panel back to main window" ><StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}"><materialIcons:MaterialIcon Kind="ArrowLeftBold" Width="12" Height="12" VerticalAlignment="Center" /><TextBlock Text="Dock" VerticalAlignment="Center" /></StackPanel></Button>
         </Border>
         <ContentControl x:Name="PanelContainer" />
     </DockPanel>

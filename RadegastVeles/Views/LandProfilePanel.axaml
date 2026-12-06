@@ -4,7 +4,7 @@
   All rights reserved.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              xmlns:vm="using:Radegast.Veles.ViewModels"
              xmlns:controls="using:Radegast.Veles.Controls"
              x:Class="Radegast.Veles.Views.LandProfilePanel"
@@ -149,63 +149,63 @@
                                 <TextBlock Text="Permissions" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
                                 <WrapPanel Orientation="Horizontal" HorizontalAlignment="Left">
                                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterRight16Bottom4}">
-                                        <TextBlock Text="&#x2713;" IsVisible="{Binding AllowFly}" Foreground="LimeGreen" />
-                                        <TextBlock Text="&#x2717;" IsVisible="{Binding !AllowFly}" Foreground="Tomato" />
+                                        <materialIcons:MaterialIcon Width="14" Height="14" Kind="CheckBold" IsVisible="{Binding AllowFly}" Foreground="LimeGreen" />
+                                        <materialIcons:MaterialIcon Width="14" Height="14" Kind="Close" IsVisible="{Binding !AllowFly}" Foreground="Tomato" />
                                         <TextBlock Text="Fly" AutomationProperties.Name="Flying allowed" />
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterRight16Bottom4}">
-                                        <TextBlock Text="&#x2713;" IsVisible="{Binding AllowScripts}" Foreground="LimeGreen" />
-                                        <TextBlock Text="&#x2717;" IsVisible="{Binding !AllowScripts}" Foreground="Tomato" />
+                                        <materialIcons:MaterialIcon Width="14" Height="14" Kind="CheckBold" IsVisible="{Binding AllowScripts}" Foreground="LimeGreen" />
+                                        <materialIcons:MaterialIcon Width="14" Height="14" Kind="Close" IsVisible="{Binding !AllowScripts}" Foreground="Tomato" />
                                         <TextBlock Text="Scripts" AutomationProperties.Name="Scripts allowed" />
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterRight16Bottom4}">
-                                        <TextBlock Text="&#x2713;" IsVisible="{Binding AllowBuild}" Foreground="LimeGreen" />
-                                        <TextBlock Text="&#x2717;" IsVisible="{Binding !AllowBuild}" Foreground="Tomato" />
+                                        <materialIcons:MaterialIcon Width="14" Height="14" Kind="CheckBold" IsVisible="{Binding AllowBuild}" Foreground="LimeGreen" />
+                                        <materialIcons:MaterialIcon Width="14" Height="14" Kind="Close" IsVisible="{Binding !AllowBuild}" Foreground="Tomato" />
                                         <TextBlock Text="Build" AutomationProperties.Name="Building allowed" />
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterRight16Bottom4}">
-                                        <TextBlock Text="&#x2713;" IsVisible="{Binding AllowLandmark}" Foreground="LimeGreen" />
-                                        <TextBlock Text="&#x2717;" IsVisible="{Binding !AllowLandmark}" Foreground="Tomato" />
+                                        <materialIcons:MaterialIcon Width="14" Height="14" Kind="CheckBold" IsVisible="{Binding AllowLandmark}" Foreground="LimeGreen" />
+                                        <materialIcons:MaterialIcon Width="14" Height="14" Kind="Close" IsVisible="{Binding !AllowLandmark}" Foreground="Tomato" />
                                         <TextBlock Text="Landmark" AutomationProperties.Name="Landmarks allowed" />
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterRight16Bottom4}">
-                                        <TextBlock Text="&#x2713;" IsVisible="{Binding AllowVoice}" Foreground="LimeGreen" />
-                                        <TextBlock Text="&#x2717;" IsVisible="{Binding !AllowVoice}" Foreground="Tomato" />
+                                        <materialIcons:MaterialIcon Width="14" Height="14" Kind="CheckBold" IsVisible="{Binding AllowVoice}" Foreground="LimeGreen" />
+                                        <materialIcons:MaterialIcon Width="14" Height="14" Kind="Close" IsVisible="{Binding !AllowVoice}" Foreground="Tomato" />
                                         <TextBlock Text="Voice" AutomationProperties.Name="Voice allowed" />
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterRight16Bottom4}">
-                                        <TextBlock Text="&#x2713;" IsVisible="{Binding AllowDamage}" Foreground="LimeGreen" />
-                                        <TextBlock Text="&#x2717;" IsVisible="{Binding !AllowDamage}" Foreground="Tomato" />
+                                        <materialIcons:MaterialIcon Width="14" Height="14" Kind="CheckBold" IsVisible="{Binding AllowDamage}" Foreground="LimeGreen" />
+                                        <materialIcons:MaterialIcon Width="14" Height="14" Kind="Close" IsVisible="{Binding !AllowDamage}" Foreground="Tomato" />
                                         <TextBlock Text="Damage" AutomationProperties.Name="Damage enabled" />
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterRight16Bottom4}">
-                                        <TextBlock Text="&#x2713;" IsVisible="{Binding AllowGroupScripts}" Foreground="LimeGreen" />
-                                        <TextBlock Text="&#x2717;" IsVisible="{Binding !AllowGroupScripts}" Foreground="Tomato" />
+                                        <materialIcons:MaterialIcon Width="14" Height="14" Kind="CheckBold" IsVisible="{Binding AllowGroupScripts}" Foreground="LimeGreen" />
+                                        <materialIcons:MaterialIcon Width="14" Height="14" Kind="Close" IsVisible="{Binding !AllowGroupScripts}" Foreground="Tomato" />
                                         <TextBlock Text="Group Scripts" AutomationProperties.Name="Group scripts allowed" />
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterRight16Bottom4}">
-                                        <TextBlock Text="&#x2713;" IsVisible="{Binding ShowInSearch}" Foreground="LimeGreen" />
-                                        <TextBlock Text="&#x2717;" IsVisible="{Binding !ShowInSearch}" Foreground="Tomato" />
+                                        <materialIcons:MaterialIcon Width="14" Height="14" Kind="CheckBold" IsVisible="{Binding ShowInSearch}" Foreground="LimeGreen" />
+                                        <materialIcons:MaterialIcon Width="14" Height="14" Kind="Close" IsVisible="{Binding !ShowInSearch}" Foreground="Tomato" />
                                         <TextBlock Text="In Search" AutomationProperties.Name="Listed in search" />
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterRight16Bottom4}"
                                                 IsVisible="{Binding SoundLocal}">
-                                        <TextBlock Text="&#x2713;" Foreground="LimeGreen" />
+                                        <materialIcons:MaterialIcon Width="14" Height="14" Kind="CheckBold" Foreground="LimeGreen" />
                                         <TextBlock Text="Sound Local" AutomationProperties.Name="Sound restricted to parcel" />
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterRight16Bottom4}"
                                                 IsVisible="{Binding RestrictPushObject}">
-                                        <TextBlock Text="&#x26A0;" Foreground="Orange" />
+                                        <materialIcons:MaterialIcon Width="14" Height="14" Kind="Alert" Foreground="Orange" />
                                         <TextBlock Text="Restrict Push" AutomationProperties.Name="Push restricted" />
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterRight16Bottom4}"
                                                 IsVisible="{Binding DenyAnonymous}">
-                                        <TextBlock Text="&#x26A0;" Foreground="Orange" />
+                                        <materialIcons:MaterialIcon Width="14" Height="14" Kind="Alert" Foreground="Orange" />
                                         <TextBlock Text="Deny Anonymous" AutomationProperties.Name="Anonymous visitors denied" />
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource GutterRight16Bottom4}"
                                                 IsVisible="{Binding DenyAgeUnverified}">
-                                        <TextBlock Text="&#x26A0;" Foreground="Orange" />
+                                        <materialIcons:MaterialIcon Width="14" Height="14" Kind="Alert" Foreground="Orange" />
                                         <TextBlock Text="Deny Age Unverified" AutomationProperties.Name="Age-unverified visitors denied" />
                                     </StackPanel>
                                 </WrapPanel>
@@ -401,10 +401,10 @@
                                 <TextBlock Text="{Binding MusicUrl}" TextTrimming="CharacterEllipsis" Opacity="0.8"
                                            AutomationProperties.Name="Music stream URL" />
                                 <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingM}">
-                                    <Button Content="&#x25B6; Play" Command="{Binding PlayParcelMusicCommand}"
-                                            AutomationProperties.Name="Play parcel music" />
-                                    <Button Content="&#x25A0; Stop" Command="{Binding StopParcelMusicCommand}"
-                                            AutomationProperties.Name="Stop parcel music" />
+                                    <Button  Command="{Binding PlayParcelMusicCommand}"
+                                            AutomationProperties.Name="Play parcel music" ><StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}"><materialIcons:MaterialIcon Kind="Play" Width="12" Height="12" VerticalAlignment="Center" /><TextBlock Text="Play" VerticalAlignment="Center" /></StackPanel></Button>
+                                    <Button  Command="{Binding StopParcelMusicCommand}"
+                                            AutomationProperties.Name="Stop parcel music" ><StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}"><materialIcons:MaterialIcon Kind="Stop" Width="12" Height="12" VerticalAlignment="Center" /><TextBlock Text="Stop" VerticalAlignment="Center" /></StackPanel></Button>
                                 </StackPanel>
                             </StackPanel>
                         </Border>
@@ -496,12 +496,12 @@
                                             IsVisible="{Binding CanEditParcel}"
                                             FontSize="11"
                                             AutomationProperties.Name="Add resident to allowed list" />
-                                    <Button Content="&#x2715; Remove"
+                                    <Button 
                                             Command="{Binding RemoveFromWhiteListCommand}"
                                             IsVisible="{Binding CanEditParcel}"
                                             IsEnabled="{Binding SelectedWhiteListEntry, Converter={x:Static ObjectConverters.IsNotNull}}"
                                             FontSize="11"
-                                            AutomationProperties.Name="Remove selected resident from allowed list" />
+                                            AutomationProperties.Name="Remove selected resident from allowed list" ><StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}"><materialIcons:MaterialIcon Kind="Close" Width="12" Height="12" VerticalAlignment="Center" /><TextBlock Text="Remove" VerticalAlignment="Center" /></StackPanel></Button>
                                 </StackPanel>
                                 <TextBlock Text="No residents on the allow list." FontStyle="Italic" Opacity="0.6"
                                            IsVisible="{Binding !IsAccessListLoading}" />
@@ -534,12 +534,12 @@
                                             IsVisible="{Binding CanEditParcel}"
                                             FontSize="11"
                                             AutomationProperties.Name="Add resident to ban list" />
-                                    <Button Content="&#x2715; Remove"
+                                    <Button 
                                             Command="{Binding RemoveFromBanListCommand}"
                                             IsVisible="{Binding CanEditParcel}"
                                             IsEnabled="{Binding SelectedBanListEntry, Converter={x:Static ObjectConverters.IsNotNull}}"
                                             FontSize="11"
-                                            AutomationProperties.Name="Remove selected resident from ban list" />
+                                            AutomationProperties.Name="Remove selected resident from ban list" ><StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}"><materialIcons:MaterialIcon Kind="Close" Width="12" Height="12" VerticalAlignment="Center" /><TextBlock Text="Remove" VerticalAlignment="Center" /></StackPanel></Button>
                                 </StackPanel>
                                 <TextBlock Text="No residents on the ban list." FontStyle="Italic" Opacity="0.6"
                                            IsVisible="{Binding !IsAccessListLoading}" />
@@ -737,8 +737,8 @@
                             <StackPanel Spacing="{DynamicResource SpacingXS}">
                                 <TextBlock Text="Legacy WindLight" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
                                 <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingS}">
-                                    <TextBlock Text="&#x2713;" IsVisible="{Binding EnvHasLegacyWindLight}" Foreground="LimeGreen" />
-                                    <TextBlock Text="&#x2717;" IsVisible="{Binding !EnvHasLegacyWindLight}" Foreground="Tomato" />
+                                    <materialIcons:MaterialIcon Width="14" Height="14" Kind="CheckBold" IsVisible="{Binding EnvHasLegacyWindLight}" Foreground="LimeGreen" />
+                                    <materialIcons:MaterialIcon Width="14" Height="14" Kind="Close" IsVisible="{Binding !EnvHasLegacyWindLight}" Foreground="Tomato" />
                                     <TextBlock Text="Available" IsVisible="{Binding EnvHasLegacyWindLight}"
                                                AutomationProperties.Name="Legacy WindLight available" />
                                     <TextBlock Text="Not available" IsVisible="{Binding !EnvHasLegacyWindLight}"
