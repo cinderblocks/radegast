@@ -18,7 +18,9 @@
  */
 
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Headless;
+using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Themes.Fluent;
@@ -31,15 +33,21 @@ namespace Radegast.Veles.Tests.UiPreview;
 /// Headless Application for UI preview tests. Deliberately NOT the real Radegast.Veles.App -
 /// its OnFrameworkInitializationCompleted shows a real LoginWindow, sets up a tray icon, and does
 /// a single-instance named-pipe check, none of which belong here. Re-declares just the handful
-/// of custom resources App.axaml defines, since AvaloniaXamlLoader can only load App.axaml for
-/// the exact Radegast.Veles.App type, not a stand-in - keep this in sync if App.axaml's
-/// Application.Resources changes meaningfully.
+/// of custom resources/styles App.axaml defines, since AvaloniaXamlLoader can only load App.axaml
+/// for the exact Radegast.Veles.App type, not a stand-in - keep this in sync if App.axaml's
+/// Application.Resources or Application.Styles changes meaningfully (missing the Window
+/// FontFamily style here is exactly why FontFamilyPreference changes didn't show up in a preview
+/// screenshot despite working correctly in the real app - this class simply never applied it).
 /// </summary>
 public sealed class PreviewTestApp : Application
 {
     public override void Initialize()
     {
         Styles.Add(new FluentTheme());
+        Styles.Add(new Style(x => x.OfType<Window>())
+        {
+            Setters = { new Setter(Window.FontFamilyProperty, new DynamicResourceExtension("UiFontFamily")) }
+        });
         RequestedThemeVariant = ThemeVariant.Dark;
 
         Resources["VelesMutedForeground"] = new SolidColorBrush(Color.Parse("#99FFFFFF"));

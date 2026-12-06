@@ -67,6 +67,14 @@
         <Style Selector="TabControl /template/ ItemsPresenter#PART_ItemsPresenter > WrapPanel">
             <Setter Property="KeyboardNavigation.TabNavigation" Value="Continue" />
         </Style>
+
+        <!-- UiFontFamily is supplied by FontFamilyPreference (App.axaml.cs / MainViewModel) -
+             matches every Window subclass (MainWindow, LoginWindow, PreferencesWindow, etc.),
+             same as the TabControl style above. Views with their own local FontFamily (monospace
+             overrides for UUIDs, scripts, ...) are unaffected - local values win over styles. -->
+        <Style Selector="Window">
+            <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}" />
+        </Style>
     </Application.Styles>
 
     <TrayIcon.Icons>

@@ -65,9 +65,11 @@ public class App : Application
         // unconditionally so every {DynamicResource} lookup resolves even before any settings
         // file is read below (and on a brand-new install where none exists yet).
         DensityPreference.Apply(this, DensityPreference.Normal);
+        FontFamilyPreference.Apply(this, FontFamilyPreference.Default);
 
         ApplyPersistedTheme();
         ApplyPersistedDensity();
+        ApplyPersistedFontFamily();
     }
 
     // Every account logs in with the same hardcoded app name (LoginViewModel.cs), so every
@@ -100,6 +102,20 @@ public class App : Application
         catch (Exception ex)
         {
             LibreMetaverse.Logger.Debug("Could not read the persisted density preference at startup.", ex);
+        }
+    }
+
+    private static void ApplyPersistedFontFamily()
+    {
+        try
+        {
+            var fontOsd = ReadPersistedSetting("ui_font_family");
+            if (fontOsd is { Type: not OSDType.Unknown } && Current != null)
+                FontFamilyPreference.Apply(Current, fontOsd.AsString());
+        }
+        catch (Exception ex)
+        {
+            LibreMetaverse.Logger.Debug("Could not read the persisted font family preference at startup.", ex);
         }
     }
 

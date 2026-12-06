@@ -189,6 +189,15 @@
                                    Foreground="{DynamicResource VelesMutedForeground}" FontSize="11" />
 
                         <Separator />
+                        <TextBlock Text="Font Family" FontWeight="SemiBold" FontSize="14" />
+                        <ComboBox ItemsSource="{Binding FontFamilyOptions}"
+                                  SelectedItem="{Binding UiFontFamily}"
+                                  HorizontalAlignment="Stretch"
+                                  AutomationProperties.Name="Font family" />
+                        <TextBlock Text="Applies throughout the app. A few technical views (scripts, UUIDs) keep their own monospace font."
+                                   Foreground="{DynamicResource VelesMutedForeground}" FontSize="11" TextWrapping="Wrap" />
+
+                        <Separator />
                         <TextBlock Text="Text Size" FontWeight="SemiBold" FontSize="14" />
                         <StackPanel Spacing="{DynamicResource SpacingXS}">
                             <TextBlock Text="Chat &amp; message text size" />

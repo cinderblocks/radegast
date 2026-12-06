@@ -137,6 +137,11 @@ public partial class MainViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     private string _uiDensity = DensityPreference.Normal;
 
+    /// <summary>"Default" / "Sans Serif" / "Serif" / "Monospace" - see FontFamilyPreference.
+    /// Applying it is this property's job, same as UiTheme.</summary>
+    [ObservableProperty]
+    private string _uiFontFamily = FontFamilyPreference.Default;
+
     public MainViewModel(
         RadegastInstanceAvalonia instance,
         NearbyViewModel chat,
@@ -165,6 +170,10 @@ public partial class MainViewModel : ObservableObject, IDisposable
         var uiDensitySetting = _instance.GlobalSettings["ui_density"];
         UiDensity = uiDensitySetting.Type != OSDType.Unknown ? uiDensitySetting.AsString() : DensityPreference.Normal;
         DensityPreference.Apply(Application.Current!, UiDensity);
+
+        var uiFontFamilySetting = _instance.GlobalSettings["ui_font_family"];
+        UiFontFamily = uiFontFamilySetting.Type != OSDType.Unknown ? uiFontFamilySetting.AsString() : FontFamilyPreference.Default;
+        FontFamilyPreference.Apply(Application.Current!, UiFontFamily);
 
         _instance.GlobalSettings.OnSettingChanged += Settings_OnSettingChanged;
 
@@ -238,6 +247,13 @@ public partial class MainViewModel : ObservableObject, IDisposable
                 {
                     UiDensity = e.Value?.AsString() ?? DensityPreference.Normal;
                     DensityPreference.Apply(Application.Current!, UiDensity);
+                });
+                break;
+            case "ui_font_family":
+                Dispatcher.UIThread.Post(() =>
+                {
+                    UiFontFamily = e.Value?.AsString() ?? FontFamilyPreference.Default;
+                    FontFamilyPreference.Apply(Application.Current!, UiFontFamily);
                 });
                 break;
         }

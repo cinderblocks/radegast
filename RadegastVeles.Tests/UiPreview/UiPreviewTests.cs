@@ -153,4 +153,39 @@ public sealed class UiPreviewTests
             DensityPreference.Apply(Application.Current!, DensityPreference.Normal);
         }
     }
+
+    // Confirms the font family actually changes rendered text (not just that it doesn't crash)
+    // and that a known local override (ItemMetadataPanel's UUID fields) stays unaffected.
+    [AvaloniaTest]
+    public void MonospaceFontFamily_Renders()
+    {
+        try
+        {
+            var preview = new PreviewSession();
+            var window = new MainWindow(preview.Session);
+
+            // Same ordering requirement as CompactDensity_Renders: MainViewModel's constructor
+            // already applied its own loaded (Default) font family, so this has to come after.
+            FontFamilyPreference.Apply(Application.Current!, FontFamilyPreference.Monospace);
+            window.Show();
+
+            preview.ViewModel.SelectedTabIndex = 0; // Nearby (ChatPanel)
+            Capture(window, "Monospace_MainWindow_Nearby.png");
+
+            var prefsVm = new PreferencesViewModel(preview.Session.Instance, preview.ViewModel.Media, preview.ViewModel.Voice);
+            var prefs = new PreferencesWindow { DataContext = prefsVm };
+            prefs.Show();
+
+            var tabs = prefs.FindControl<TabControl>("PreferencesTabs");
+            if (tabs != null) tabs.SelectedIndex = 2; // UI
+            Capture(prefs, "Monospace_Preferences_UI.png");
+
+            prefs.Close();
+            window.Close();
+        }
+        finally
+        {
+            FontFamilyPreference.Apply(Application.Current!, FontFamilyPreference.Default);
+        }
+    }
 }

@@ -426,6 +426,13 @@ public partial class PreferencesViewModel : ObservableObject, IDisposable
     public static IReadOnlyList<string> DensityOptions { get; } =
         [DensityPreference.Normal, DensityPreference.Compact];
 
+    /// <summary>"Default" / "Sans Serif" / "Serif" / "Monospace" - see Radegast.Veles.Core.FontFamilyPreference.</summary>
+    [ObservableProperty]
+    private string _uiFontFamily = FontFamilyPreference.Default;
+
+    public static IReadOnlyList<string> FontFamilyOptions { get; } =
+        [FontFamilyPreference.Default, FontFamilyPreference.SansSerif, FontFamilyPreference.Serif, FontFamilyPreference.Monospace];
+
     [ObservableProperty]
     private bool _resolveUris = true;
 
@@ -837,6 +844,7 @@ public partial class PreferencesViewModel : ObservableObject, IDisposable
             s["chat_font_size"].Type != OSDType.Unknown ? s["chat_font_size"].AsReal() : 14, 9, 24);
         UiTheme = s["ui_theme"].Type != OSDType.Unknown ? s["ui_theme"].AsString() : ThemePreference.Dark;
         UiDensity = s["ui_density"].Type != OSDType.Unknown ? s["ui_density"].AsString() : DensityPreference.Normal;
+        UiFontFamily = s["ui_font_family"].Type != OSDType.Unknown ? s["ui_font_family"].AsString() : FontFamilyPreference.Default;
         ResolveUris = s["resolve_uris"].Type != OSDType.Unknown ? s["resolve_uris"].AsBoolean() : true;
         ResolveUrisAsPlaintext = s["resolve_uris_as_plaintext"].Type != OSDType.Unknown ? s["resolve_uris_as_plaintext"].AsBoolean() : false;
         AvNameLink = s["av_name_link"].Type != OSDType.Unknown ? s["av_name_link"].AsBoolean() : false;
@@ -1032,6 +1040,7 @@ public partial class PreferencesViewModel : ObservableObject, IDisposable
         s["chat_font_size"] = OSD.FromReal(ChatFontSize);
         s["ui_theme"] = OSD.FromString(UiTheme);
         s["ui_density"] = OSD.FromString(UiDensity);
+        s["ui_font_family"] = OSD.FromString(UiFontFamily);
         s["resolve_uris"] = OSD.FromBoolean(ResolveUris);
         s["resolve_uris_as_plaintext"] = OSD.FromBoolean(ResolveUrisAsPlaintext);
         s["av_name_link"] = OSD.FromBoolean(AvNameLink);
