@@ -763,12 +763,10 @@ public partial class IMSession : ObservableObject
     public MaterialIconKind VoiceButtonIcon => IsVoiceConnected ? MaterialIconKind.VolumeMute : MaterialIconKind.Microphone;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(DisplayText))]
     [NotifyPropertyChangedFor(nameof(AccessibleLabel))]
     private bool _hasUnread;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(DisplayText))]
     [NotifyPropertyChangedFor(nameof(TypingText))]
     private bool _isPartnerTyping;
 
@@ -788,21 +786,12 @@ public partial class IMSession : ObservableObject
     /// <summary>True for P2P or Group sessions where clicking opens a profile.</summary>
     public bool HasProfileLink => SessionType is IMSessionType.Personal or IMSessionType.Group;
 
-    public string TypeIcon => SessionType switch
+    public MaterialIconKind TypeIcon => SessionType switch
     {
-        IMSessionType.Group => "\U0001F465",
-        IMSessionType.Conference => "\U0001F4AC",
-        _ => "\U0001F4E8"
+        IMSessionType.Group => MaterialIconKind.AccountGroup,
+        IMSessionType.Conference => MaterialIconKind.Forum,
+        _ => MaterialIconKind.Email
     };
-
-    public string DisplayText
-    {
-        get
-        {
-            var prefix = HasUnread ? "● " : "";
-            return $"{prefix}{TypeIcon} {Label}";
-        }
-    }
 
     /// <summary>Non-empty when a partner is typing; used for the typing indicator label.</summary>
     public string TypingText => IsPartnerTyping ? $"{Label} is typing..." : string.Empty;
@@ -811,9 +800,6 @@ public partial class IMSession : ObservableObject
     public string AccessibleLabel => HasUnread ? $"{Label} — unread messages" : Label;
 }
 
-public record IMParticipant(UUID Id, string Name, bool IsModerator)
-{
-    public string DisplayText => IsModerator ? $"{Name} ★" : Name;
-}
+public record IMParticipant(UUID Id, string Name, bool IsModerator);
 
 #endregion

@@ -112,8 +112,13 @@
                 <TreeView.ItemTemplate>
                     <TreeDataTemplate x:DataType="vm:InvTreeNode" ItemsSource="{Binding Children}">
                         <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                            <materialIcons:MaterialIcon Kind="{Binding Icon}" Width="14" Height="14"
+                                       VerticalAlignment="Center" AutomationProperties.Name="" />
                             <TextBlock Text="{Binding DisplayName}" TextWrapping="NoWrap"
                                        TextTrimming="CharacterEllipsis" />
+                            <materialIcons:MaterialIcon Kind="LinkVariant" IsVisible="{Binding IsLink}"
+                                       Width="11" Height="11" VerticalAlignment="Center" Opacity="0.7"
+                                       AutomationProperties.Name="" />
                             <TextBlock Text="{Binding WornLabel}" IsVisible="{Binding IsWorn}"
                                        Foreground="#4CAF50" FontSize="11"
                                        VerticalAlignment="Center" />

@@ -86,7 +86,6 @@ public partial class NearbyViewModel : TabViewModelBase, IChatContext
     // ── Parcel / sim permission indicators ──────────────────────────────────
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HealthText))]
     [NotifyPropertyChangedFor(nameof(HealthAccessibleText))]
     private float _health = 100f;
 
@@ -97,7 +96,6 @@ public partial class NearbyViewModel : TabViewModelBase, IChatContext
     [ObservableProperty] private bool _pushAllowed     = true;
     [ObservableProperty] private bool _voiceAllowed    = true;
 
-    public string HealthText => $"♥ {Health:0}%";
     public string HealthAccessibleText => $"Avatar health {Health:0} percent";
 
     public bool HasRegionName => !string.IsNullOrEmpty(RegionName);

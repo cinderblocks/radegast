@@ -8,6 +8,7 @@
              xmlns:vm="using:Radegast.Veles.ViewModels"
              xmlns:controls="using:Radegast.Veles.Controls"
              xmlns:views="using:Radegast.Veles.Views"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              x:Class="Radegast.Veles.Views.FriendsPanel"
              x:Name="FriendsPanelRoot"
              x:DataType="vm:FriendsViewModel"
@@ -21,12 +22,16 @@
             <ListBox ItemsSource="{Binding Friends}" SelectedItem="{Binding SelectedFriend}" AutomationProperties.Name="Friends list" Margin="{DynamicResource SideInset4}">
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:FriendEntry">
-                        <controls:AvatarNameButton
-                            AgentName="{Binding Name}"
-                            DisplayLabel="{Binding DisplayText}"
-                            AgentID="{Binding Id}"
-                            Instance="{Binding $parent[views:FriendsPanel].VelesInstance}"
-                            AutomationProperties.Name="{Binding DisplayText}" />
+                        <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                            <materialIcons:MaterialIcon Kind="{Binding StatusIcon}" Width="8" Height="8"
+                                       VerticalAlignment="Center" AutomationProperties.Name="" />
+                            <controls:AvatarNameButton
+                                AgentName="{Binding Name}"
+                                DisplayLabel="{Binding DisplayText}"
+                                AgentID="{Binding Id}"
+                                Instance="{Binding $parent[views:FriendsPanel].VelesInstance}"
+                                AutomationProperties.Name="{Binding DisplayText}" />
+                        </StackPanel>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>

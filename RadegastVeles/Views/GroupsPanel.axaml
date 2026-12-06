@@ -6,6 +6,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Radegast.Veles.ViewModels"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              x:Class="Radegast.Veles.Views.GroupsPanel"
              x:DataType="vm:GroupsViewModel"
              AutomationProperties.Name="Groups panel">
@@ -20,7 +21,12 @@
                      ContextRequested="GroupListBox_ContextRequested">
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:GroupEntry">
-                        <TextBlock Text="{Binding DisplayText}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" AutomationProperties.Name="{Binding DisplayText}" />
+                        <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}"
+                                    AutomationProperties.Name="{Binding DisplayText}">
+                            <materialIcons:MaterialIcon Kind="{Binding ActiveIcon}" IsVisible="{Binding IsActive}"
+                                       Width="11" Height="11" VerticalAlignment="Center" AutomationProperties.Name="" />
+                            <TextBlock Text="{Binding Name}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" AutomationProperties.Name="" />
+                        </StackPanel>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>

@@ -32,6 +32,7 @@ using CommunityToolkit.Mvvm.Input;
 using LibreMetaverse;
 using LibreMetaverse.Assets;
 using LibreMetaverse.Marketplace;
+using Material.Icons;
 using Radegast.Veles.Core;
 using InvClipboard = Radegast.Veles.Core.InventoryClipboard;
 using InvClipboardMode = Radegast.Veles.Core.InventoryClipboardMode;
@@ -2940,28 +2941,27 @@ public class InvTreeNode : ObservableObject
         }
     }
 
-    public string DisplayName => IsFolder
-        ? $"{FolderIcon} {Name}"
-        : IsLink
-            ? $"{TypeIcon} {Name} \U0001F517"
-            : $"{TypeIcon} {Name}";
+    public string DisplayName => Name;
 
-    private string FolderIcon
+    /// <summary>Icon shown next to the name - folder icon for folders, type icon otherwise.</summary>
+    public MaterialIconKind Icon => IsFolder ? FolderIconKind : TypeIconKind;
+
+    private MaterialIconKind FolderIconKind
     {
         get
         {
-            if (IsLibrary) return "\U0001F4DA";  // 📚 library (always)
+            if (IsLibrary) return MaterialIconKind.LibraryShelves;  // library (always)
             // Marketplace-specific icons take precedence over generic FolderKind
-            if (MarketplaceRole == MarketplaceFolderRole.ListingsRoot) return "\U0001F6D2";  // 🛒 listings root
-            if (MarketplaceRole == MarketplaceFolderRole.Listing)      return "\U0001F3F7";  // 🏷 listing folder
+            if (MarketplaceRole == MarketplaceFolderRole.ListingsRoot) return MaterialIconKind.Cart;
+            if (MarketplaceRole == MarketplaceFolderRole.Listing)      return MaterialIconKind.TagOutline;
             return FolderKind switch
             {
-                FolderType.Trash              => "\U0001F5D1",  // 🗑 wastebasket
-                FolderType.LostAndFound       => "\U0001F4EE",  // 📮 lost+found
-                FolderType.CurrentOutfit      => "\U0001F455",  // 👕 t-shirt
-                FolderType.MarketplaceVersion => "\U0001F4CB",  // 📋 version folder
-                FolderType.MarketplaceStock   => "\U0001F4E6",  // 📦 stock folder
-                _                             => "\U0001F4C1",  // 📁 generic folder
+                FolderType.Trash              => MaterialIconKind.TrashCanOutline,
+                FolderType.LostAndFound       => MaterialIconKind.MailboxOutline,
+                FolderType.CurrentOutfit      => MaterialIconKind.Hanger,
+                FolderType.MarketplaceVersion => MaterialIconKind.ClipboardText,
+                FolderType.MarketplaceStock   => MaterialIconKind.Package,
+                _                             => MaterialIconKind.Folder,
             };
         }
     }
@@ -2972,56 +2972,42 @@ public class InvTreeNode : ObservableObject
         {
             if (!IsWorn || string.IsNullOrEmpty(WornSlot)) return string.Empty;
             if (Enum.TryParse<WearableType>(WornSlot, true, out _))
-                return $"\u00b7 Worn on: {WornSlot}";
+                return $"· Worn on: {WornSlot}";
             return string.Equals(WornSlot, "Attached", StringComparison.OrdinalIgnoreCase)
-                ? "\u00b7 Attached"
-                : $"\u00b7 Attached to: {WornSlot}";
+                ? "· Attached"
+                : $"· Attached to: {WornSlot}";
         }
     }
 
+    /// <summary>Accessibility label - same information as the icon/badges, in words.</summary>
     public string DisplayText => IsFolder
-        ? $"{FolderIcon} {Name}"
+        ? Name
         : IsWorn
-            ? $"{TypeIcon} {Name} \U0001F4CC {WornSlot}"
+            ? $"{Name}, {WornLabel.TrimStart('·', ' ')}"
             : IsLink
-                ? $"{TypeIcon} {Name} \U0001F517"
-                : $"{TypeIcon} {Name}";
+                ? $"{Name}, link"
+                : Name;
 
-    private string TypeIcon => TypeName switch
+    private MaterialIconKind TypeIconKind => TypeName switch
     {
-        "Notecard"    => "\U0001F4DD",
-        "Script"      => "\U0001F4DC",
-        "Texture"     => "\U0001F5BC",
-        "Object"      => "\U0001F4E6",
-        "Attachment"  => "\U0001F4CE",   // 📎 attachment
-        "Sound"       => "\U0001F50A",
-        "Animation"   => "\U0001F3AC",
-        "Gesture"     => "\U0001F44B",
-        "Landmark"    => "\U0001F4CD",
-        "Calling Card"=> "\U0001F4C7",
-        "Snapshot"    => "\U0001F4F7",
-        "Folder"      => "\U0001F4C1",
-        "Material"    => "\U0001F48E",   // 💎 PBR material
-        "Settings"    => "\U0001F324",   // 🌤 environment settings
+        "Notecard"     => MaterialIconKind.FileDocumentOutline,
+        "Script"       => MaterialIconKind.ScriptText,
+        "Texture"      => MaterialIconKind.Image,
+        "Object"       => MaterialIconKind.Package,
+        "Attachment"   => MaterialIconKind.Paperclip,
+        "Sound"        => MaterialIconKind.VolumeHigh,
+        "Animation"    => MaterialIconKind.Movie,
+        "Gesture"      => MaterialIconKind.Gesture,
+        "Landmark"     => MaterialIconKind.MapMarker,
+        "Calling Card" => MaterialIconKind.CardAccountDetails,
+        "Snapshot"     => MaterialIconKind.Camera,
+        "Folder"       => MaterialIconKind.Folder,
+        "Material"     => MaterialIconKind.DiamondStone,
+        "Settings"     => MaterialIconKind.WeatherPartlyCloudy,
         // WearableType names from InventoryWearable.WearableType.ToString()
-        "Shape"       => "\U0001F464",   // 👤 body shape
-        "Skin"        => "\U0001F642",   // 🙂 face (skin texture)
-        "Hair"        => "\U0001F487",   // 💇 hair
-        "Eyes"        => "\U0001F441",   // 👁 eyes
-        "Shirt"       => "\U0001F455",   // 👕 shirt
-        "Pants"       => "\U0001F456",   // 👖 pants
-        "Shoes"       => "\U0001F45F",   // 👟 shoes
-        "Socks"       => "\U0001F9E6",   // 🧦 socks
-        "Jacket"      => "\U0001F9E5",   // 🧥 jacket
-        "Gloves"      => "\U0001F9E4",   // 🧤 gloves
-        "Undershirt"  => "\U0001F455",   // 👕 undershirt
-        "Underpants"  => "\U0001F456",   // 👖 underpants
-        "Skirt"       => "\U0001F457",   // 👗 skirt
-        "Alpha"       => "\U0001F4A0",   // 💠 alpha layer
-        "Tattoo"      => "\u270F",       // ✏ tattoo
-        "Physics"     => "\u2699",       // ⚙ physics
-        "Universal"   => "\u2728",       // ✨ universal
-        _             => "\U0001F4C4"
+        _ => Enum.TryParse<WearableType>(TypeName, out var wearableType)
+            ? WearableTypeIcons.Resolve(wearableType)
+            : MaterialIconKind.FileDocument,
     };
 }
 

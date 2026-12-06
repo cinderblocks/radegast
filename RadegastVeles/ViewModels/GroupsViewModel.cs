@@ -24,6 +24,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Avalonia.Threading;
 using LibreMetaverse;
+using Material.Icons;
 using Radegast.Veles.Core;
 
 namespace Radegast.Veles.ViewModels;
@@ -160,5 +161,6 @@ public partial class GroupsViewModel : InstanceViewModelBase, IDisposable
 
 public record GroupEntry(UUID Id, string Name, bool IsActive)
 {
-    public string DisplayText => IsActive ? $"★ {Name}" : Name;
+    public MaterialIconKind ActiveIcon => MaterialIconKind.Star;
+    public string DisplayText => IsActive ? $"{Name} (active)" : Name;
 }

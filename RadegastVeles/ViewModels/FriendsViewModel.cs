@@ -25,6 +25,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Avalonia.Threading;
 using LibreMetaverse;
+using Material.Icons;
 using Radegast.Veles.Core;
 
 namespace Radegast.Veles.ViewModels;
@@ -392,5 +393,6 @@ public record FriendEntry(
     bool CanSeeMeOnMap,
     bool CanModifyMyObjects)
 {
-    public string DisplayText => IsOnline ? $"● {Name}" : $"○ {Name}";
+    public MaterialIconKind StatusIcon => IsOnline ? MaterialIconKind.Circle : MaterialIconKind.CircleOutline;
+    public string DisplayText => IsOnline ? $"{Name} (online)" : $"{Name} (offline)";
 }
