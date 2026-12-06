@@ -60,7 +60,14 @@ using System.Runtime.InteropServices;
 
 namespace Radegast.Veles.Rendering;
 
-[StructLayout(LayoutKind.Explicit, Size = 784)]
+// HdriEnabled/HdriExposure/HdriRotation (offsets 784/788/792, added for HDRI Local Preview --
+// see atmosphere.glsl's atmSampleHdri) are plain back-to-back scalars with no padding: they
+// trail the last pre-existing field (uScreenSize, a vec2 ending at byte 784) at std140's default
+// 4-byte scalar alignment, needing none of the vec3-tail-packing care documented above. Struct
+// Size bumped from 784 to 800 (next 16-byte multiple) purely for the same "every UBO size here is
+// a multiple of 16" convention the other UBOs in this port follow -- bytes 796-799 are unused
+// padding, not a real field.
+[StructLayout(LayoutKind.Explicit, Size = 800)]
 internal struct VkPerFrameUbo
 {
     [FieldOffset(0)]   public Matrix4x4 View;
@@ -123,4 +130,12 @@ internal struct VkPerFrameUbo
 
     [FieldOffset(768)] public int HasSsao;
     [FieldOffset(776)] public Vector2 ScreenSize;
+
+    // HDRI Local Preview controls -- read by atmosphere.glsl's atmSampleHdri/atmSkyGradient/
+    // atmHazeColor, so anything sharing this UBO (sky/water/prim, all via the shared set-0
+    // FrameSet) picks up the same HDRI state automatically. See VkDescriptorSetLayouts.
+    // CreatePerFrameLayout's new binding 1 (uHdriTex) for the actual texture.
+    [FieldOffset(784)] public int HdriEnabled;
+    [FieldOffset(788)] public float HdriExposure;
+    [FieldOffset(792)] public float HdriRotation;
 }

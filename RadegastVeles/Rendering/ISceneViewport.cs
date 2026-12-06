@@ -52,6 +52,21 @@ public interface ISceneViewport
     bool SsrEnabled { get; set; }
     bool ShowPerfOverlay { get; set; }
 
+    /// <summary>True once a local HDRI has been loaded via <see cref="LoadHdriSky"/> and not
+    /// since cleared via <see cref="ClearHdriSky"/>. See
+    /// <c>VkViewportControl.HdriSkyEnabled</c>'s own doc comment for why this is read-only.</summary>
+    bool HdriSkyEnabled { get; }
+    /// <summary>Linear multiplier applied to every HDRI sample. Default 1.</summary>
+    float HdriExposure { get; set; }
+    /// <summary>Azimuthal rotation applied to the HDRI before sampling, in degrees. Default 0.</summary>
+    float HdriRotationDegrees { get; set; }
+    /// <summary>Loads a local Radiance (.hdr) equirectangular image as the sky, replacing
+    /// whatever was already loaded. See <c>VkViewportControl.LoadHdriSky</c>'s own doc comment
+    /// -- runs synchronously (decode + GPU upload) on the calling thread.</summary>
+    void LoadHdriSky(string filePath);
+    /// <summary>Reverts to the procedural WindLight sky. No-op if no HDRI is loaded.</summary>
+    void ClearHdriSky();
+
     /// <summary>Typed <see cref="IFrameStatsTracker"/>, not the concrete tracker type -- see
     /// that interface's own doc comment for why. <c>VkViewportControl</c> keeps its existing
     /// concrete-typed <c>Stats</c> property as its normal public API (unchanged) and

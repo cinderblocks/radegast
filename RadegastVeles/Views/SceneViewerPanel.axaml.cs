@@ -17,11 +17,13 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
+using System;
 using System.ComponentModel;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
+using Avalonia.Platform.Storage;
 using Radegast.Veles.Rendering;
 using Radegast.Veles.ViewModels;
 
@@ -228,4 +230,45 @@ public partial class SceneViewerPanel : UserControl
         Key.Space             => MoveDirection.Jump,
         _ => null,
     };
+
+    /// <summary>"Load Local HDRI Sky..." context-menu action -- see
+    /// <c>VkViewportControl.LoadHdriSky</c>'s own doc comment. Picked via a file dialog rather
+    /// than a Command binding since this needs a <see cref="TopLevel"/>, which only the
+    /// code-behind has (same reason ScriptEditorPanel's load/save menu actions are wired this
+    /// way, not through the ViewModel).</summary>
+    private async void OnLoadHdriSkyClick(object? sender, RoutedEventArgs e)
+    {
+        var topLevel = TopLevel.GetTopLevel(this);
+        if (topLevel == null) return;
+
+        var files = await topLevel.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+        {
+            Title = "Load Local HDRI Sky",
+            AllowMultiple = false,
+            FileTypeFilter =
+            [
+                new FilePickerFileType("Radiance HDR images") { Patterns = ["*.hdr", "*.pic"] },
+                new FilePickerFileType("All files") { Patterns = ["*"] }
+            ]
+        });
+        if (files.Count == 0) return;
+
+        var path = files[0].TryGetLocalPath();
+        if (path == null) return;
+
+        try
+        {
+            Viewport.LoadHdriSky(path);
+        }
+        catch (Exception ex)
+        {
+            // No modal error dialog for v1 -- a bad/unsupported file just leaves whatever sky
+            // was already showing, logged so the failure isn't silent. See
+            // RadianceHdrDecoder's own doc comment for the format's known unsupported variants.
+            LibreMetaverse.Logger.Warn($"[SceneViewerPanel] Failed to load HDRI '{path}': {ex.Message}");
+        }
+    }
+
+    /// <summary>"Clear HDRI Sky" context-menu action -- reverts to the procedural sky.</summary>
+    private void OnClearHdriSkyClick(object? sender, RoutedEventArgs e) => Viewport.ClearHdriSky();
 }

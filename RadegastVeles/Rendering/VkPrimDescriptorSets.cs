@@ -82,11 +82,36 @@ internal sealed unsafe class VkPrimDescriptorSets : IDisposable
             VkBufferHelper.AllocateHostVisible(vk, BufferUsageFlags.UniformBufferBit,
                 out _frameUboBuffers[i], out _frameUboMemories[i], MemoryMarshal.CreateReadOnlySpan(ref initialFrame, 1));
             _frameSets[i] = AllocateSet(vk, pipeline.PerFrameLayout);
-            WriteFrameSet(i);
+            WriteFrameSet(i, placeholders.Black);
         }
 
         PassSet = AllocateSet(vk, pipeline.PerPassSamplersLayout);
         WritePassSetPlaceholders(placeholders);
+    }
+
+    /// <summary>Rewrites every <see cref="FrameSet"/> slot's binding 1 (uHdriTex) to point at a
+    /// newly-loaded HDRI texture, or back at the Black placeholder once it's unloaded. Call ONLY
+    /// on load/unload (a rare, user-triggered action), never per-frame -- same
+    /// rewrite-on-change discipline as <see cref="UpdateSsaoMap"/>. Must be called on BOTH a
+    /// panel's main <see cref="VkPrimDescriptorSets"/> instance and its separate water-reflection
+    /// instance (if one exists) -- each owns its own physical descriptor sets, same reason
+    /// shadow maps are patched into both (see VkViewportControl's own _frameSetsRefl notes).</summary>
+    public void UpdateHdriTexture(DescriptorImageInfo hdriInfo)
+    {
+        for (int i = 0; i < VkContext.FramesInFlight; i++)
+        {
+            var info = hdriInfo;
+            var write = new WriteDescriptorSet
+            {
+                SType = StructureType.WriteDescriptorSet,
+                DstSet = _frameSets[i],
+                DstBinding = 1,
+                DescriptorType = DescriptorType.CombinedImageSampler,
+                DescriptorCount = 1,
+                PImageInfo = &info
+            };
+            _vk.Api.UpdateDescriptorSets(_vk.Device, 1, &write, 0, null);
+        }
     }
 
     /// <summary>Advances to this frame's own buffer/set slot and overwrites its UBO contents --
@@ -238,7 +263,7 @@ internal sealed unsafe class VkPrimDescriptorSets : IDisposable
         return set;
     }
 
-    private void WriteFrameSet(int slot)
+    private void WriteFrameSet(int slot, DescriptorImageInfo hdriPlaceholder)
     {
         var bufferInfo = new DescriptorBufferInfo
         {
@@ -246,16 +271,29 @@ internal sealed unsafe class VkPrimDescriptorSets : IDisposable
             Offset = 0,
             Range = (ulong)sizeof(VkPerFrameUbo)
         };
-        var write = new WriteDescriptorSet
+        var imageInfo = hdriPlaceholder;
+        var writes = stackalloc WriteDescriptorSet[2]
         {
-            SType = StructureType.WriteDescriptorSet,
-            DstSet = _frameSets[slot],
-            DstBinding = 0,
-            DescriptorType = DescriptorType.UniformBuffer,
-            DescriptorCount = 1,
-            PBufferInfo = &bufferInfo
+            new WriteDescriptorSet
+            {
+                SType = StructureType.WriteDescriptorSet,
+                DstSet = _frameSets[slot],
+                DstBinding = 0,
+                DescriptorType = DescriptorType.UniformBuffer,
+                DescriptorCount = 1,
+                PBufferInfo = &bufferInfo
+            },
+            new WriteDescriptorSet
+            {
+                SType = StructureType.WriteDescriptorSet,
+                DstSet = _frameSets[slot],
+                DstBinding = 1,
+                DescriptorType = DescriptorType.CombinedImageSampler,
+                DescriptorCount = 1,
+                PImageInfo = &imageInfo
+            }
         };
-        _vk.Api.UpdateDescriptorSets(_vk.Device, 1, &write, 0, null);
+        _vk.Api.UpdateDescriptorSets(_vk.Device, 2, writes, 0, null);
     }
 
     private void WritePassSetPlaceholders(VkPlaceholderTextures placeholders)

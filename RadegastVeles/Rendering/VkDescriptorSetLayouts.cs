@@ -30,21 +30,37 @@ internal static class VkDescriptorSetLayouts
     /// <summary>Set 0: the per-frame UBO (camera/lighting/atmosphere/point-lights/shadow
     /// state), bound once per pass. Read by both prim.vert (first 3 fields) and prim.frag
     /// (the rest) -- both stages must be able to bind the same descriptor set, hence
-    /// Vertex|Fragment stage flags rather than splitting per-stage.</summary>
+    /// Vertex|Fragment stage flags rather than splitting per-stage.
+    /// Binding 1 (uHdriTex) is new: the HDRI Local Preview equirectangular texture, added here
+    /// rather than to any one pipeline's own set-1 because atmosphere.glsl's atmSkyGradient/
+    /// atmHazeColor -- which sample it -- are #included into sky.frag, water.frag AND
+    /// prim.frag, all three of which already bind this exact shared set 0. Fragment-only: no
+    /// vertex shader samples it. Always bound to something valid (see VkPrimDescriptorSets'
+    /// placeholder write) -- sampling an unbound descriptor is undefined behaviour.</summary>
     public static unsafe DescriptorSetLayout CreatePerFrameLayout(VkContext vk)
     {
-        var binding = new DescriptorSetLayoutBinding
+        var bindings = stackalloc DescriptorSetLayoutBinding[2]
         {
-            Binding = 0,
-            DescriptorType = DescriptorType.UniformBuffer,
-            DescriptorCount = 1,
-            StageFlags = ShaderStageFlags.VertexBit | ShaderStageFlags.FragmentBit
+            new DescriptorSetLayoutBinding
+            {
+                Binding = 0,
+                DescriptorType = DescriptorType.UniformBuffer,
+                DescriptorCount = 1,
+                StageFlags = ShaderStageFlags.VertexBit | ShaderStageFlags.FragmentBit
+            },
+            new DescriptorSetLayoutBinding
+            {
+                Binding = 1,
+                DescriptorType = DescriptorType.CombinedImageSampler,
+                DescriptorCount = 1,
+                StageFlags = ShaderStageFlags.FragmentBit
+            }
         };
         var createInfo = new DescriptorSetLayoutCreateInfo
         {
             SType = StructureType.DescriptorSetLayoutCreateInfo,
-            BindingCount = 1,
-            PBindings = &binding
+            BindingCount = 2,
+            PBindings = bindings
         };
         vk.Api.CreateDescriptorSetLayout(vk.Device, in createInfo, null, out var layout).ThrowOnError();
         return layout;

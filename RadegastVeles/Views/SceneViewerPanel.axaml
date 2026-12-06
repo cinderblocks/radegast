@@ -144,6 +144,16 @@
                         <MenuItem Header="Teleport To" Command="{Binding TeleportToAvatarCommand}" IsVisible="{Binding ContextIsAvatar}" />
                         <Separator />
                         <MenuItem Header="Stand Up" Command="{Binding StandUpCommand}" IsVisible="{Binding ContextIsSitting}" />
+                        <Separator />
+                        <!-- HDRI Local Preview: a one-off local-file action, not a persisted
+                             preference, so it lives here rather than in the Preferences window
+                             alongside the other graphics toggles; see VkViewportControl.
+                             LoadHdriSky's own doc comment. Click handlers (not Command bindings)
+                             since loading needs a file picker, which needs a TopLevel only the
+                             code-behind has; same reason ScriptEditorPanel's own load/save menu
+                             actions are wired this way. -->
+                        <MenuItem Header="Load Local HDRI Sky..." Click="OnLoadHdriSkyClick" />
+                        <MenuItem Header="Clear HDRI Sky" Click="OnClearHdriSkyClick" />
                     </ContextMenu>
                 </ContentControl.ContextMenu>
             </ContentControl>

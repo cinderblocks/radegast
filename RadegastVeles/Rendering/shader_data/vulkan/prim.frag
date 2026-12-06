@@ -60,6 +60,10 @@ layout(set = 0, binding = 0) uniform PerFrame
 
     int  uHasSsao;
     vec2 uScreenSize;
+
+    int   uHdriEnabled;
+    float uHdriExposure;
+    float uHdriRotation;
 } frame;
 
 #define uSunDir       frame.uSunDir

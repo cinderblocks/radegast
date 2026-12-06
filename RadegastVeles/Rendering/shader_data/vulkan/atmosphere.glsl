@@ -15,6 +15,30 @@
 #define uSunDirection  frame.uSunDirection
 #define uSunGlowFocus  frame.uSunGlowFocus
 #define uSunGlowSize   frame.uSunGlowSize
+#define uHdriEnabled   frame.uHdriEnabled
+#define uHdriExposure  frame.uHdriExposure
+#define uHdriRotation  frame.uHdriRotation
+
+// HDRI Local Preview: an equirectangular image loaded from disk, substituted for the procedural
+// WindLight sky everywhere atmSkyGradient()/atmHazeColor() are sampled (sky dome, water
+// reflection/haze, prim/terrain fog) -- see VkDescriptorSetLayouts.CreatePerFrameLayout's own
+// note on why this binding lives on the SHARED set 0 rather than any one pipeline's set 1: every
+// shader that includes this file already binds that same set, so one texture/one set of
+// controls serves all of them with no duplicated wiring.
+layout(set = 0, binding = 1) uniform sampler2D uHdriTex;
+
+// Equirectangular lookup: azimuth (rotated by uHdriRotation) maps to U via atan2, elevation to V
+// via acos. Assumes the image's top row is the zenith (dir.z=+1) and bottom row the nadir --
+// the overwhelmingly common convention for downloadable equirect HDRIs (Poly Haven etc.), the
+// same assumption upstream's own HDRI Local Preview makes.
+vec3 atmSampleHdri(vec3 dir)
+{
+    float cs = cos(uHdriRotation), sn = sin(uHdriRotation);
+    vec2  xy = vec2(dir.x * cs - dir.y * sn, dir.x * sn + dir.y * cs);
+    float u  = atan(xy.y, xy.x) * (1.0 / 6.28318530718) + 0.5;
+    float v  = acos(clamp(dir.z, -1.0, 1.0)) * (1.0 / 3.14159265359);
+    return texture(uHdriTex, vec2(u, v)).rgb * uHdriExposure;
+}
 
 // Combined atmosphere illumination. WL regions split sky brightness
 // unpredictably between sunlight and ambient — live EEP data has shown
@@ -43,6 +67,16 @@ vec3 atmSoftClip(vec3 c)
 // atmSkyGradient() layers the directional sun tint on top of this.
 vec3 atmHazeColor()
 {
+    if (uHdriEnabled != 0)
+    {
+        // No real direction at this call site (haze/fog is direction-independent by design --
+        // see this function's own header comment) -- a near-horizon sample in the sun's
+        // azimuth-agnostic forward direction is the closest equivalent "horizon colour" the
+        // HDRI has to offer, so geometry fog fades toward something that actually matches the
+        // loaded sky instead of a stale procedural tint.
+        return atmSampleHdri(vec3(1.0, 0.0, 0.0));
+    }
+
     // Denser/brighter haze pushes the horizon from tinted sky-blue toward a
     // bright desaturated white; both ends are lit by the combined illumination.
     float hazeStrength = clamp(uHazeHorizon * 1.7 + uHazeDensity * 0.25, 0.0, 1.0);
@@ -55,6 +89,8 @@ vec3 atmHazeColor()
 // No sun disc and no clouds — those belong to sky.frag only.
 vec3 atmSkyGradient(vec3 dir)
 {
+    if (uHdriEnabled != 0) return atmSampleHdri(dir);
+
     float elev = clamp(dir.z, 0.0, 1.0);
     vec3  light = atmLight();
 

@@ -20,6 +20,7 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Numerics;
 using System.Runtime.CompilerServices;
@@ -133,6 +134,67 @@ public partial class VkViewportControl : Control, ISingleObjectViewport, ISceneV
     /// <see cref="SkySettings.HazeDensity"/> when false -- the sky dome and EEP sampling are
     /// unaffected, only distance haze on prims/terrain is suppressed.</summary>
     public bool AtmosphericsEnabled { get; set; } = true;
+
+    /// <summary>True once a local HDRI has been loaded via <see cref="LoadHdriSky"/> and not
+    /// since cleared via <see cref="ClearHdriSky"/> -- "HDRI Local Preview": substitutes an
+    /// equirectangular image for the procedural WindLight sky dome, water reflection/haze and
+    /// prim/terrain fog colour (see atmosphere.glsl's atmSkyGradient/atmHazeColor). Read-only --
+    /// set it by calling LoadHdriSky/ClearHdriSky, not directly: enabling it with no texture
+    /// loaded would leave the shared set-0 binding pointed at the Black placeholder (a black
+    /// sky), which is exactly the failure mode this read-only shape makes impossible.</summary>
+    public bool HdriSkyEnabled => _hdriTexture != null;
+
+    /// <summary>Linear multiplier applied to every HDRI sample (atmosphere.glsl's
+    /// uHdriExposure). Default 1 (no adjustment). Takes effect on the next rendered frame --
+    /// no reload needed.</summary>
+    public float HdriExposure { get; set; } = 1f;
+
+    /// <summary>Azimuthal rotation applied to the HDRI before sampling, in degrees. Default 0.
+    /// Takes effect on the next rendered frame -- no reload needed.</summary>
+    public float HdriRotationDegrees { get; set; }
+
+    /// <summary>
+    /// Loads a local Radiance (.hdr) equirectangular image and substitutes it for the
+    /// procedural sky everywhere atmSkyGradient/atmHazeColor are sampled, starting with the
+    /// next rendered frame. Replaces whatever HDRI (if any) was already loaded -- the old
+    /// texture is disposed only after the new one's descriptor writes land, so a mid-swap frame
+    /// never samples a disposed image. Decoding + GPU upload run synchronously on the calling
+    /// thread, the same posture as every other one-shot "load a file the user just picked" entry
+    /// point in this port -- callers should expect this to block for however long disk I/O plus
+    /// a texture upload of that resolution takes.
+    /// </summary>
+    public void LoadHdriSky(string filePath)
+    {
+        var vk = VkApi.Context;
+        RadianceHdrDecoder.Result decoded;
+        using (var stream = File.OpenRead(filePath))
+            decoded = RadianceHdrDecoder.Decode(stream);
+
+        var newTex = new VkHdriTexture(vk, decoded.Width, decoded.Height, decoded.Rgb);
+        var old = _hdriTexture;
+        _hdriTexture = newTex;
+        _frameSets?.UpdateHdriTexture(newTex.DescriptorImageInfo);
+        _frameSetsRefl?.UpdateHdriTexture(newTex.DescriptorImageInfo);
+        old?.Dispose();
+
+        RequestRender();
+    }
+
+    /// <summary>Reverts to the procedural WindLight sky, disposing the loaded HDRI texture.
+    /// A no-op if none is loaded.</summary>
+    public void ClearHdriSky()
+    {
+        if (_hdriTexture == null) return;
+        var old = _hdriTexture;
+        _hdriTexture = null;
+        if (_placeholders != null)
+        {
+            _frameSets?.UpdateHdriTexture(_placeholders.Black);
+            _frameSetsRefl?.UpdateHdriTexture(_placeholders.Black);
+        }
+        old.Dispose();
+        RequestRender();
+    }
 
     /// <summary>Plain CLR property, same <see cref="SceneLightStreamer"/> type -- already
     /// backend-agnostic. Consumed once per frame by <see cref="SelectLocalLights"/>.</summary>
@@ -355,6 +417,10 @@ public partial class VkViewportControl : Control, ISingleObjectViewport, ISceneV
     private VkCloudNoiseTexture? _cloudNoiseTex;
     private VkSkyDescriptorSet? _skySet;
     private bool _skyReady;
+    // HDRI Local Preview's loaded texture -- null means "no HDRI loaded, use the procedural
+    // sky" (see HdriSkyEnabled). Lives on the shared set-0 FrameSet binding, not a sky-pipeline-
+    // specific one, so it survives independently of _skyReady/_skyPipeline.
+    private VkHdriTexture? _hdriTexture;
     // _cloudTime/_cloudLastTick track real elapsed seconds
     // (not frame count), advanced each DrawSky call by the wall-clock delta since the previous
     // one, clamped to 0.1s so a long pause (tab hidden, breakpoint, etc.) doesn't jump the cloud
@@ -2369,6 +2435,11 @@ public partial class VkViewportControl : Control, ISingleObjectViewport, ISceneV
                     _frameSetsRefl.UpdatePointShadowMap(0, _pointShadowMapInfo[0]);
                     _frameSetsRefl.UpdatePointShadowMap(1, _pointShadowMapInfo[1]);
                 }
+                // Same "patch the newly-constructed set to already-live state" need as the
+                // shadow maps just above -- if an HDRI was loaded before water (lazily) created
+                // this second descriptor-set instance, it starts at the Black placeholder like
+                // any other fresh VkPrimDescriptorSets and must be brought up to date explicitly.
+                if (_hdriTexture != null) _frameSetsRefl.UpdateHdriTexture(_hdriTexture.DescriptorImageInfo);
 
                 _waterLastTick = Environment.TickCount64;
                 _waterReady = true;
@@ -5563,6 +5634,13 @@ public partial class VkViewportControl : Control, ISingleObjectViewport, ISceneV
             frameUbo.SunGlowFocus = sky.SunGlowFocus;
             frameUbo.SunGlowSize = sky.SunGlowSize;
 
+            // HDRI Local Preview -- see atmosphere.glsl's atmSampleHdri. Enabled only when a
+            // texture is actually loaded (HdriSkyEnabled's own doc comment on why that's the
+            // single source of truth rather than a separately-settable flag).
+            frameUbo.HdriEnabled = _hdriTexture != null ? 1 : 0;
+            frameUbo.HdriExposure = HdriExposure;
+            frameUbo.HdriRotation = HdriRotationDegrees * (MathF.PI / 180f);
+
             frameUbo.FogDensity = ShowSky && AtmosphericsEnabled
                 ? 0.0012f * Math.Clamp(sky.HazeDensity, 0f, 2f) : 0f;
             // set BEFORE UpdatePerFrame so the SAME write carries it -- 1 only on
@@ -6844,6 +6922,7 @@ public partial class VkViewportControl : Control, ISingleObjectViewport, ISceneV
         _cloudNoiseTex?.Dispose(); _cloudNoiseTex = null;
         _skyPipeline?.Dispose(); _skyPipeline = null;
         _skyReady = false;
+        _hdriTexture?.Dispose(); _hdriTexture = null;
         // SSAO. Targets/framebuffers first (they reference the pipeline objects'
         // render passes), then the pipeline/descriptor-set objects, then the render passes
         // themselves, then the dedicated samplers -- unwinding roughly in dependency order,
