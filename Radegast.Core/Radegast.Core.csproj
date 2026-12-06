@@ -40,7 +40,11 @@
          the old 3.119.4 one, which crashes at Avalonia startup with a native/managed version
          mismatch (#219). Referencing the same package ID here, pinned higher, unifies the two
          into one correct version instead. This also happens to carry the fontconfig/freetype the
-         NoDependencies variant lacks, which is a separate font-enumeration gap noted in #202. -->
+         NoDependencies variant lacks, which is a separate font-enumeration gap noted in #202.
+         Pin managed SkiaSharp to the same version: without this it resolves to whatever Avalonia.Skia
+         wants (4.156.1), which only accepts native [156.0, 157.0) and rejects native 4.157.0 from the
+         other direction (#219 regression on beta.7). -->
+    <PackageReference Include="SkiaSharp" Version="4.157.0" />
     <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.157.0" />
     <PackageReference Include="System.ComponentModel.Composition" Version="11.0.0" />
   </ItemGroup>
