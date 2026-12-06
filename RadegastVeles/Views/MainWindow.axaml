@@ -8,6 +8,7 @@
         xmlns:vm="using:Radegast.Veles.ViewModels"
         xmlns:views="using:Radegast.Veles.Views"
         x:Class="Radegast.Veles.Views.MainWindow"
+        FontFamily="{DynamicResource UiFontFamily}"
         x:DataType="vm:MainViewModel"
         Title="{Binding Title}"
         Icon="/Assets/veles.ico"

@@ -7,6 +7,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:Radegast.Veles.ViewModels"
         x:Class="Radegast.Veles.Views.UploadAnimationWindow"
+        FontFamily="{DynamicResource UiFontFamily}"
         x:DataType="vm:UploadAnimationViewModel"
         Title="Upload Animation"
         Width="480" Height="360"

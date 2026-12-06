@@ -6,6 +6,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="Radegast.Veles.Views.PanelHostWindow"
+        FontFamily="{DynamicResource UiFontFamily}"
         Width="800" Height="600"
         MinWidth="400" MinHeight="300"
         Icon="/Assets/veles.ico"

@@ -8,6 +8,7 @@
         xmlns:vm="using:Radegast.Veles.ViewModels"
         xmlns:conv="using:Radegast.Veles.Converters"
         x:Class="Radegast.Veles.Views.PreferencesWindow"
+        FontFamily="{DynamicResource UiFontFamily}"
         x:DataType="vm:PreferencesViewModel"
         Title="Preferences"
         Width="720" Height="600"

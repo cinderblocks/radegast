@@ -25,6 +25,7 @@ using Avalonia.Headless;
 using Avalonia.Media.Imaging;
 using Avalonia.Headless.NUnit;
 using Avalonia.Threading;
+using LibreMetaverse.StructuredData;
 using NUnit.Framework;
 using Radegast.Veles.Core;
 using Radegast.Veles.ViewModels;
@@ -186,6 +187,169 @@ public sealed class UiPreviewTests
         finally
         {
             FontFamilyPreference.Apply(Application.Current!, FontFamilyPreference.Default);
+        }
+    }
+
+    // Exercises the live-update wiring itself (GlobalSettings[key] = ... -> OnSettingChanged ->
+    // MainViewModel's subscriber), unlike the tests above which call XPreference.Apply() directly.
+    [AvaloniaTest]
+    public void LiveSettingChange_PropagatesToMainViewModel()
+    {
+        var preview = new PreviewSession();
+        var window = new MainWindow(preview.Session);
+        window.Show();
+
+        Console.WriteLine($"Before: UiTheme={preview.ViewModel.UiTheme}, RequestedThemeVariant={Application.Current!.RequestedThemeVariant}");
+
+        preview.Session.Instance.GlobalSettings["ui_theme"] = OSD.FromString(ThemePreference.Light);
+        Dispatcher.UIThread.RunJobs();
+
+        Console.WriteLine($"After: UiTheme={preview.ViewModel.UiTheme}, RequestedThemeVariant={Application.Current!.RequestedThemeVariant}");
+
+        Assert.That(preview.ViewModel.UiTheme, Is.EqualTo(ThemePreference.Light));
+        Assert.That(Application.Current!.RequestedThemeVariant, Is.EqualTo(Avalonia.Styling.ThemeVariant.Light));
+
+        window.Close();
+    }
+
+    // Same question, but through the actual production path: PreferencesViewModel.Apply(), the
+    // same method OnOkClick/OnApplyClick call in PreferencesWindow.axaml.cs - not poking
+    // GlobalSettings directly like the test above.
+    [AvaloniaTest]
+    public void PreferencesApply_PropagatesToMainViewModel()
+    {
+        var preview = new PreviewSession();
+        var window = new MainWindow(preview.Session);
+        window.Show();
+
+        var prefsVm = new PreferencesViewModel(preview.Session.Instance, preview.ViewModel.Media, preview.ViewModel.Voice);
+        prefsVm.UiTheme = ThemePreference.Light;
+        prefsVm.UiDensity = DensityPreference.Compact;
+        prefsVm.UiFontFamily = FontFamilyPreference.Monospace;
+
+        Console.WriteLine($"Before Apply: MainVM.UiTheme={preview.ViewModel.UiTheme}, MainVM.UiDensity={preview.ViewModel.UiDensity}, MainVM.UiFontFamily={preview.ViewModel.UiFontFamily}");
+
+        prefsVm.Apply();
+        Dispatcher.UIThread.RunJobs();
+
+        Console.WriteLine($"After Apply: MainVM.UiTheme={preview.ViewModel.UiTheme}, MainVM.UiDensity={preview.ViewModel.UiDensity}, MainVM.UiFontFamily={preview.ViewModel.UiFontFamily}");
+        Console.WriteLine($"RequestedThemeVariant={Application.Current!.RequestedThemeVariant}");
+
+        Assert.That(preview.ViewModel.UiTheme, Is.EqualTo(ThemePreference.Light));
+        Assert.That(preview.ViewModel.UiDensity, Is.EqualTo(DensityPreference.Compact));
+        Assert.That(preview.ViewModel.UiFontFamily, Is.EqualTo(FontFamilyPreference.Monospace));
+
+        window.Close();
+    }
+
+    // The ViewModel properties and Application-level state update correctly (confirmed above) -
+    // this checks whether an ALREADY-OPEN, already-rendered window's VISUALS actually pick up the
+    // change, as opposed to every other test in this file, which always constructs a brand-new
+    // window AFTER the preference is applied (never tests "change it while a window is already
+    // open and showing"). PreviewSession's GlobalSettings persists to a real file
+    // ("RadegastVelesPreview" app-data), shared across test runs - explicitly force Default/known
+    // values both before measuring "Before" and after the test, so leftover state from a
+    // previous run (or test ordering within this run) can't produce a false pass or fail.
+    [AvaloniaTest]
+    public void PreferencesApply_ReflectsInAlreadyOpenWindow()
+    {
+        try
+        {
+            var preview = new PreviewSession();
+            var window = new MainWindow(preview.Session);
+
+            var resetVm = new PreferencesViewModel(preview.Session.Instance, preview.ViewModel.Media, preview.ViewModel.Voice);
+            resetVm.UiFontFamily = FontFamilyPreference.Default;
+            resetVm.Apply();
+            Dispatcher.UIThread.RunJobs();
+
+            window.Show();
+            Assert.That(preview.ViewModel.UiFontFamily, Is.EqualTo(FontFamilyPreference.Default));
+            Capture(window, "LiveUpdate_Before.png");
+
+            var prefsVm = new PreferencesViewModel(preview.Session.Instance, preview.ViewModel.Media, preview.ViewModel.Voice);
+            prefsVm.UiFontFamily = FontFamilyPreference.Monospace;
+            prefsVm.Apply();
+            Dispatcher.UIThread.RunJobs();
+
+            Assert.That(preview.ViewModel.UiFontFamily, Is.EqualTo(FontFamilyPreference.Monospace));
+            Capture(window, "LiveUpdate_After.png");
+
+            window.Close();
+        }
+        finally
+        {
+            FontFamilyPreference.Apply(Application.Current!, FontFamilyPreference.Default);
+        }
+    }
+
+    // Same question for Density, whose tokens are referenced via DIRECT {DynamicResource} usage
+    // in each view's own XAML (ChatPanel.axaml etc.) rather than an App-level Style Setter like
+    // FontFamily - checking whether that architectural difference matters for already-open windows.
+    [AvaloniaTest]
+    public void DensityApply_ReflectsInAlreadyOpenWindow()
+    {
+        try
+        {
+            var preview = new PreviewSession();
+            var window = new MainWindow(preview.Session);
+
+            var resetVm = new PreferencesViewModel(preview.Session.Instance, preview.ViewModel.Media, preview.ViewModel.Voice);
+            resetVm.UiDensity = DensityPreference.Normal;
+            resetVm.Apply();
+            Dispatcher.UIThread.RunJobs();
+
+            window.Show();
+            Capture(window, "DensityLiveUpdate_Before.png");
+
+            var prefsVm = new PreferencesViewModel(preview.Session.Instance, preview.ViewModel.Media, preview.ViewModel.Voice);
+            prefsVm.UiDensity = DensityPreference.Compact;
+            prefsVm.Apply();
+            Dispatcher.UIThread.RunJobs();
+
+            Assert.That(preview.ViewModel.UiDensity, Is.EqualTo(DensityPreference.Compact));
+            Capture(window, "DensityLiveUpdate_After.png");
+
+            window.Close();
+        }
+        finally
+        {
+            DensityPreference.Apply(Application.Current!, DensityPreference.Normal);
+        }
+    }
+
+    // Same question for Theme, which uses Application.RequestedThemeVariant - a first-class
+    // Avalonia API, not a resource dictionary swap at all.
+    [AvaloniaTest]
+    public void ThemeApply_ReflectsInAlreadyOpenWindow()
+    {
+        try
+        {
+            var preview = new PreviewSession();
+            var window = new MainWindow(preview.Session);
+
+            var resetVm = new PreferencesViewModel(preview.Session.Instance, preview.ViewModel.Media, preview.ViewModel.Voice);
+            resetVm.UiTheme = ThemePreference.Dark;
+            resetVm.Apply();
+            Dispatcher.UIThread.RunJobs();
+
+            window.Show();
+            Capture(window, "ThemeLiveUpdate_Before.png");
+
+            var prefsVm = new PreferencesViewModel(preview.Session.Instance, preview.ViewModel.Media, preview.ViewModel.Voice);
+            prefsVm.UiTheme = ThemePreference.Light;
+            prefsVm.Apply();
+            Dispatcher.UIThread.RunJobs();
+
+            Assert.That(preview.ViewModel.UiTheme, Is.EqualTo(ThemePreference.Light));
+            Capture(window, "ThemeLiveUpdate_After.png");
+
+            window.Close();
+        }
+        finally
+        {
+            if (Application.Current != null)
+                Application.Current.RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Dark;
         }
     }
 }

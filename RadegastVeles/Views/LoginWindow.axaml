@@ -5,6 +5,7 @@
         xmlns:core="clr-namespace:Radegast;assembly=Radegast.Core"
         xmlns:velescore="using:Radegast.Veles.Core"
         x:Class="Radegast.Veles.Views.LoginWindow"
+        FontFamily="{DynamicResource UiFontFamily}"
         x:DataType="vm:LoginViewModel"
         Title="Radegast Veles - Login"
         Width="580" Height="480"

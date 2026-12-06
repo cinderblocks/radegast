@@ -25,10 +25,22 @@ namespace Radegast.Veles.Core;
 
 /// <summary>
 /// Maps the persisted "ui_font_family" setting to a merged ResourceDictionary holding a single
-/// "UiFontFamily" resource that App.axaml's global `Style Selector="Window"` binds to via
-/// DynamicResource - swapping it re-fonts every open window live, the same mechanism as
-/// DensityPreference (including its fix for the "a ResourceDictionary can only have one owner"
-/// bug: build a fresh dictionary every call rather than reusing a cached instance).
+/// "UiFontFamily" resource. Each top-level Window's own XAML root element carries a literal
+/// FontFamily="{DynamicResource UiFontFamily}" attribute (mirroring ChatFontSize's FontSize
+/// binding on MainWindow's root) - swapping the dictionary re-fonts every open window live.
+///
+/// This is NOT done via an App-level `Style Selector="Window"` Setter, despite that being the
+/// pattern DensityPreference's tokens use successfully in each view's own XAML - a Style's
+/// DynamicResource Setter turned out not to re-propagate FontFamily down through an
+/// ALREADY-OPEN window's already-realized descendant content when the resource changes (verified
+/// empirically: a brand-new window picked up the change fine, but calling Apply() again while a
+/// window was already showing left its chat text in the old font, even though Window.FontFamily
+/// itself updated correctly). A literal attribute directly on each Window element doesn't have
+/// that problem - same mechanism as Density's direct per-view {DynamicResource} usage, which
+/// does live-update correctly.
+///
+/// Reuses DensityPreference's fix for the "a ResourceDictionary can only have one owner" bug:
+/// build a fresh dictionary every call rather than reusing a cached instance.
 /// </summary>
 public static class FontFamilyPreference
 {

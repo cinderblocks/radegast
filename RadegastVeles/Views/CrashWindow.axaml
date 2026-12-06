@@ -6,6 +6,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="Radegast.Veles.Views.CrashWindow"
+        FontFamily="{DynamicResource UiFontFamily}"
         Title="Radegast Veles — Unhandled Error"
         Width="620" Height="480"
         MinWidth="480" MinHeight="360"

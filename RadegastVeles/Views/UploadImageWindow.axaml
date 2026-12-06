@@ -7,6 +7,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:Radegast.Veles.ViewModels"
         x:Class="Radegast.Veles.Views.UploadImageWindow"
+        FontFamily="{DynamicResource UiFontFamily}"
         x:DataType="vm:UploadImageViewModel"
         Title="Upload Image"
         Width="600" Height="520"
