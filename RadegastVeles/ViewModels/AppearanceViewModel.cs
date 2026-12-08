@@ -43,6 +43,17 @@ public class AppearanceItem
     public bool    CanRemove   { get; init; }
     public int     SortKey     { get; init; }
     public ICommand? RemoveCommand { get; init; }
+
+    /// <summary>
+    /// One coherent string for the whole row's UIA Name, e.g. "Black Tank Top, Shirt" --
+    /// bound onto the ListBoxItem CONTAINER in AppearancePanel.axaml's ItemContainerTheme, not
+    /// onto any one TextBlock inside the row. Same fix shape as #217 (the inventory tree): a
+    /// Name set on content inside the item template names that content, not the container a
+    /// screen reader actually enumerates as "the list item" -- announced name was landing on
+    /// whichever single child text happened to resolve (the slot icon's label, "Attachment" /
+    /// "Worn"), never the item's own Name (#236).
+    /// </summary>
+    public string AccessibleName => string.IsNullOrEmpty(SlotLabel) ? Name : $"{Name}, {SlotLabel}";
 }
 
 public partial class AppearanceViewModel : ObservableObject, IDisposable

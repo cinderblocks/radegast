@@ -76,27 +76,36 @@
                         <TextBlock Text="BODY PARTS"
                                    FontSize="11" FontWeight="SemiBold" Opacity="0.6"
                                    AutomationProperties.Name="Body parts section" />
-                        <ItemsControl ItemsSource="{Binding BodyParts}"
-                                      AutomationProperties.Name="Body parts list">
-                            <ItemsControl.ItemTemplate>
+                        <ListBox ItemsSource="{Binding BodyParts}"
+                                 AutomationProperties.Name="Body parts list"
+                                 ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                            <!-- See AppearanceItem.AccessibleName's own doc comment (#236).
+                                 UIA exposes the ListBoxItem CONTAINER as the "list item" node a
+                                 screen reader enumerates; naming content inside the ItemTemplate
+                                 names that content, not the container (same fix shape as #217). -->
+                            <ListBox.ItemContainerTheme>
+                                <ControlTheme TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                                              x:DataType="vm:AppearanceItem">
+                                    <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                                </ControlTheme>
+                            </ListBox.ItemContainerTheme>
+                            <ListBox.ItemTemplate>
                                 <DataTemplate x:DataType="vm:AppearanceItem">
                                     <Grid ColumnDefinitions="22,*,28" VerticalAlignment="Center" Margin="{DynamicResource ListItemMarginTight}">
                                         <materialIcons:MaterialIcon Grid.Column="0" Kind="{Binding Icon}"
                                                    Width="14" Height="14" VerticalAlignment="Center"
-                                                   AutomationProperties.Name="{Binding SlotLabel}" />
+                                                   AutomationProperties.Name="" />
                                         <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="{DynamicResource SideInset4}">
                                             <TextBlock Text="{Binding Name}"
-                                                       TextTrimming="CharacterEllipsis"
-                                                       AutomationProperties.Name="{Binding Name}" />
+                                                       TextTrimming="CharacterEllipsis" />
                                             <TextBlock Text="{Binding SlotLabel}"
                                                        FontSize="10"
-                                                       Foreground="{DynamicResource VelesMutedForeground}"
-                                                       AutomationProperties.Name="{Binding SlotLabel}" />
+                                                       Foreground="{DynamicResource VelesMutedForeground}" />
                                         </StackPanel>
                                     </Grid>
                                 </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
                     </StackPanel>
                 </Border>
 
@@ -107,22 +116,28 @@
                         <TextBlock Text="CLOTHING"
                                    FontSize="11" FontWeight="SemiBold" Opacity="0.6"
                                    AutomationProperties.Name="Clothing section" />
-                        <ItemsControl ItemsSource="{Binding Clothing}"
-                                      AutomationProperties.Name="Clothing list">
-                            <ItemsControl.ItemTemplate>
+                        <ListBox ItemsSource="{Binding Clothing}"
+                                 AutomationProperties.Name="Clothing list"
+                                 ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                            <!-- See the Body Parts list's own ItemContainerTheme comment above (#236). -->
+                            <ListBox.ItemContainerTheme>
+                                <ControlTheme TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                                              x:DataType="vm:AppearanceItem">
+                                    <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                                </ControlTheme>
+                            </ListBox.ItemContainerTheme>
+                            <ListBox.ItemTemplate>
                                 <DataTemplate x:DataType="vm:AppearanceItem">
                                     <Grid ColumnDefinitions="22,*,28" VerticalAlignment="Center" Margin="{DynamicResource ListItemMarginTight}">
                                         <materialIcons:MaterialIcon Grid.Column="0" Kind="{Binding Icon}"
                                                    Width="14" Height="14" VerticalAlignment="Center"
-                                                   AutomationProperties.Name="{Binding SlotLabel}" />
+                                                   AutomationProperties.Name="" />
                                         <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="{DynamicResource SideInset4}">
                                             <TextBlock Text="{Binding Name}"
-                                                       TextTrimming="CharacterEllipsis"
-                                                       AutomationProperties.Name="{Binding Name}" />
+                                                       TextTrimming="CharacterEllipsis" />
                                             <TextBlock Text="{Binding SlotLabel}"
                                                        FontSize="10"
-                                                       Foreground="{DynamicResource VelesMutedForeground}"
-                                                       AutomationProperties.Name="{Binding SlotLabel}" />
+                                                       Foreground="{DynamicResource VelesMutedForeground}" />
                                         </StackPanel>
                                         <Button Grid.Column="2"
                                                 Content="x"
@@ -133,8 +148,8 @@
                                                 AutomationProperties.Name="Remove from outfit" />
                                     </Grid>
                                 </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
                     </StackPanel>
                 </Border>
 
@@ -145,22 +160,28 @@
                         <TextBlock Text="ATTACHMENTS"
                                    FontSize="11" FontWeight="SemiBold" Opacity="0.6"
                                    AutomationProperties.Name="Attachments section" />
-                        <ItemsControl ItemsSource="{Binding Attachments}"
-                                      AutomationProperties.Name="Attachments list">
-                            <ItemsControl.ItemTemplate>
+                        <ListBox ItemsSource="{Binding Attachments}"
+                                 AutomationProperties.Name="Attachments list"
+                                 ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                            <!-- See the Body Parts list's own ItemContainerTheme comment above (#236). -->
+                            <ListBox.ItemContainerTheme>
+                                <ControlTheme TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                                              x:DataType="vm:AppearanceItem">
+                                    <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                                </ControlTheme>
+                            </ListBox.ItemContainerTheme>
+                            <ListBox.ItemTemplate>
                                 <DataTemplate x:DataType="vm:AppearanceItem">
                                     <Grid ColumnDefinitions="22,*,28" VerticalAlignment="Center" Margin="{DynamicResource ListItemMarginTight}">
                                         <materialIcons:MaterialIcon Grid.Column="0" Kind="{Binding Icon}"
                                                    Width="14" Height="14" VerticalAlignment="Center"
-                                                   AutomationProperties.Name="{Binding SlotLabel}" />
+                                                   AutomationProperties.Name="" />
                                         <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="{DynamicResource SideInset4}">
                                             <TextBlock Text="{Binding Name}"
-                                                       TextTrimming="CharacterEllipsis"
-                                                       AutomationProperties.Name="{Binding Name}" />
+                                                       TextTrimming="CharacterEllipsis" />
                                             <TextBlock Text="{Binding SlotLabel}"
                                                        FontSize="10"
-                                                       Foreground="{DynamicResource VelesMutedForeground}"
-                                                       AutomationProperties.Name="{Binding SlotLabel}" />
+                                                       Foreground="{DynamicResource VelesMutedForeground}" />
                                         </StackPanel>
                                         <Button Grid.Column="2"
                                                 Content="x"
@@ -170,8 +191,8 @@
                                                 AutomationProperties.Name="Detach from avatar" />
                                     </Grid>
                                 </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
                     </StackPanel>
                 </Border>
 
