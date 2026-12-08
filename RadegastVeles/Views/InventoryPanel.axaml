@@ -83,7 +83,9 @@
                      ItemsSource="{Binding SearchResults}"
                      IsVisible="{Binding HasSearchResults}"
                      AutomationProperties.Name="Inventory search results"
-                     Margin="{DynamicResource SideInset4}">
+                     Margin="{DynamicResource SideInset4}"
+                     IsTextSearchEnabled="True"
+                     TextSearch.TextBinding="{Binding DisplayText, x:CompileBindings=False}">
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:InventorySearchResult">
                         <TextBlock Text="{Binding DisplayText}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" AutomationProperties.Name="{Binding DisplayText}" />

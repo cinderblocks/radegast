@@ -18,6 +18,8 @@
  */
 
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
@@ -214,6 +216,85 @@ public partial class InventoryPanel : UserControl
                 e.Handled = true;
                 break;
         }
+
+        if (!e.Handled && sender is TreeView treeView && TryHandleTypeAhead(treeView, e))
+            e.Handled = true;
+    }
+
+    // ── Type-ahead (first-letter) navigation ────────────────────────────────
+    // TreeView has no built-in type-ahead (unlike ListBox's TextSearch — see
+    // ObjectsList/SearchResultsList), so it's hand-rolled here for #235.
+
+    private string _typeAheadBuffer = string.Empty;
+    private DateTime _typeAheadLastKeyUtc = DateTime.MinValue;
+    private static readonly TimeSpan TypeAheadTimeout = TimeSpan.FromSeconds(1);
+
+    private bool TryHandleTypeAhead(TreeView treeView, KeyEventArgs e)
+    {
+        if (_vm == null) return false;
+        if (e.KeyModifiers != KeyModifiers.None && e.KeyModifiers != KeyModifiers.Shift) return false;
+        char ch = KeyToChar(e.Key);
+        if (ch == '\0') return false;
+
+        var now = DateTime.UtcNow;
+        if (now - _typeAheadLastKeyUtc > TypeAheadTimeout) _typeAheadBuffer = string.Empty;
+        _typeAheadLastKeyUtc = now;
+        _typeAheadBuffer += ch;
+
+        // Repeating the same letter cycles through items starting with that
+        // letter (Explorer-style), instead of requiring a multi-letter prefix match.
+        bool repeated = _typeAheadBuffer.Length > 1 && _typeAheadBuffer.Distinct().Count() == 1;
+        string term = repeated ? _typeAheadBuffer[..1] : _typeAheadBuffer;
+
+        var visible = GetVisibleNodes(_vm.RootNodes).ToList();
+        if (visible.Count == 0) return false;
+
+        int currentIndex = _vm.SelectedNode != null ? visible.IndexOf(_vm.SelectedNode) : -1;
+        int startOffset = repeated ? currentIndex + 1 : 0;
+
+        for (int i = 0; i < visible.Count; i++)
+        {
+            int idx = (startOffset + i) % visible.Count;
+            if (visible[idx].DisplayText.StartsWith(term, StringComparison.OrdinalIgnoreCase))
+            {
+                SelectTreeNode(treeView, visible[idx]);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /// <summary>Pre-order walk of currently-visible nodes — does not descend into collapsed folders.</summary>
+    private static IEnumerable<InvTreeNode> GetVisibleNodes(IEnumerable<InvTreeNode> nodes)
+    {
+        foreach (var node in nodes)
+        {
+            yield return node;
+            if (node.IsExpanded)
+            {
+                foreach (var child in GetVisibleNodes(node.Children))
+                    yield return child;
+            }
+        }
+    }
+
+    private void SelectTreeNode(TreeView treeView, InvTreeNode node)
+    {
+        _vm!.SelectedNode = node;
+        var container = treeView.TreeContainerFromItem(node);
+        if (container != null)
+        {
+            container.Focus();
+            container.BringIntoView();
+        }
+    }
+
+    private static char KeyToChar(Key key)
+    {
+        if (key >= Key.A && key <= Key.Z) return (char)('A' + (key - Key.A));
+        if (key >= Key.D0 && key <= Key.D9) return (char)('0' + (key - Key.D0));
+        if (key >= Key.NumPad0 && key <= Key.NumPad9) return (char)('0' + (key - Key.NumPad0));
+        return '\0';
     }
 
     private void InvTreeView_ContextRequested(object? sender, ContextRequestedEventArgs e)

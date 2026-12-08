@@ -45,7 +45,9 @@
             <ListBox x:Name="ObjectsList"
                      ItemsSource="{Binding Objects}" SelectedItem="{Binding SelectedObject}"
                      AutomationProperties.Name="Nearby objects list" Margin="{DynamicResource SideInset4}"
-                     PointerPressed="ObjectsList_PointerPressed">
+                     PointerPressed="ObjectsList_PointerPressed"
+                     IsTextSearchEnabled="True"
+                     TextSearch.TextBinding="{Binding DisplayText, x:CompileBindings=False}">
                 <ListBox.ContextMenu>
                     <ContextMenu x:DataType="vm:ObjectsViewModel">
                         <MenuItem Header="Touch"    Command="{Binding TouchObjectCommand}" />
