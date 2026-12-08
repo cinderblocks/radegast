@@ -416,6 +416,23 @@ public partial class MainWindow : Window
         {
             OpenLogViewer();
             e.Handled = true;
+            return;
+        }
+
+        // Alt+1-7 — Legacy's tab-switch shortcuts (#234). Legacy's Alt+8/Alt+9 (Media/Voice)
+        // have no equivalent tab in Veles and are intentionally left unbound.
+        if (mod == KeyModifiers.Alt)
+        {
+            switch (key)
+            {
+                case Key.D1: _vm.ShowTab(0); e.Handled = true; return; // Chat
+                case Key.D2: _vm.ShowTab(5); e.Handled = true; return; // Friends
+                case Key.D3: _vm.ShowTab(6); e.Handled = true; return; // Groups
+                case Key.D4: _vm.ShowTab(4); e.Handled = true; return; // Inventory
+                case Key.D5: _session.Instance?.ShowDirectorySearch(); e.Handled = true; return; // Search
+                case Key.D6: _vm.ShowTab(2); e.Handled = true; return; // World Map
+                case Key.D7: _vm.ShowTab(3); e.Handled = true; return; // Objects
+            }
         }
     }
 
