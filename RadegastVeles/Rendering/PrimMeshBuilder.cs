@@ -400,7 +400,8 @@ internal sealed class PrimMeshBuilder(GridClient client)
         bool          HasBump     = false,
         FaceAlphaMode AlphaMode   = FaceAlphaMode.None,
         UUID          MaterialId  = default,
-        UUID          RenderMaterialId = default);
+        UUID          RenderMaterialId = default,
+        bool          IsMirror    = false);
 
     // ── Public API ────────────────────────────────────────────────────────────────
 
@@ -812,6 +813,7 @@ internal sealed class PrimMeshBuilder(GridClient client)
                     PbrNormalUvXform         = ToUvXform(pbr.TextureTransforms[AssetMaterial.TEXTURE_NORMAL]),
                     MetallicRoughnessUvXform = ToUvXform(pbr.TextureTransforms[AssetMaterial.TEXTURE_METALLIC_ROUGHNESS]),
                     EmissiveUvXform          = ToUvXform(pbr.TextureTransforms[AssetMaterial.TEXTURE_EMISSIVE]),
+                    IsMirror                 = rf.IsMirror,
                 });
             }
             else
@@ -891,6 +893,7 @@ internal sealed class PrimMeshBuilder(GridClient client)
                     EnvironmentIntensity = envInt,
                     NormalUvXform        = normalUv,
                     SpecularUvXform      = specUv,
+                    IsMirror             = rf.IsMirror,
                 });
             }
         }
@@ -1728,7 +1731,8 @@ internal sealed class PrimMeshBuilder(GridClient client)
                 new Vector4(r, g, b, a), fullbright, glow, hasAlpha, texId, faceTransform,
                 prim.LocalID, fi, centroid,
                 Shiny: shiny, HasBump: hasBump, AlphaMode: alphaMode, AlphaCutoff: alphaCutoff,
-                MaterialId: materialId, RenderMaterialId: renderMaterialId));
+                MaterialId: materialId, RenderMaterialId: renderMaterialId,
+                IsMirror: prim.ReflectionProbe?.IsMirror == true));
         }
     }
 
@@ -2087,7 +2091,8 @@ internal sealed class PrimMeshBuilder(GridClient client)
                 Matrix4x4.Identity,          // rigged faces: drawn in avatar-local bind space
                 prim.LocalID, fi, centroid,
                 Shiny: shiny, HasBump: hasBump, AlphaMode: alphaMode,
-                MaterialId: materialId, RenderMaterialId: renderMaterialId));
+                MaterialId: materialId, RenderMaterialId: renderMaterialId,
+                IsMirror: prim.ReflectionProbe?.IsMirror == true));
             riggedSkins.Add(new AttachmentRiggedSkin
             {
                 JointNames             = mesh.SkinData.JointNames,

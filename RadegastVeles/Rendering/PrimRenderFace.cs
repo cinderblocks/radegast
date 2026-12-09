@@ -344,6 +344,16 @@ public sealed class PrimRenderFace
     /// <summary>UV transform for the PBR normal map texture.</summary>
     public          UvTransform PbrNormalUvXform           { get; init; } = UvTransform.Default;
 
+    /// <summary>
+    /// True when the owning prim's <see cref="LibreMetaverse.Primitive.ReflectionProbe"/> has its
+    /// IsMirror flag set -- a real-time mirror ("hero probe" in SL C++ terms). prim.frag bypasses
+    /// all normal texture/lighting for such a face and samples the mirror reflection pre-pass
+    /// directly (see <c>VkViewportControl</c>'s own mirror render-target notes). Not gated here on
+    /// the region's <c>MirrorsEnabled</c> simulator feature or the user's
+    /// <c>MirrorReflectionsEnabled</c> preference -- both are checked once per frame, not per face.
+    /// </summary>
+    public          bool        IsMirror                   { get; init; }
+
     // ── Lazy local-space AABB (for frustum culling) ──────────────────────────────
     private Vector3 _localMin;
     private Vector3 _localMax;
@@ -523,6 +533,7 @@ public sealed class PrimRenderFace
             MetallicRoughnessUvXform   = MetallicRoughnessUvXform,
             EmissiveUvXform            = EmissiveUvXform,
             PbrNormalUvXform           = PbrNormalUvXform,
+            IsMirror                   = IsMirror,
         };
     }
 }

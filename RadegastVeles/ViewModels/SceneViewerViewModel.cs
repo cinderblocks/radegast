@@ -96,6 +96,7 @@ public partial class SceneViewerViewModel : ObservableObject, IDisposable
     [ObservableProperty] private bool   _occlusionCullingEnabled = true;
     [ObservableProperty] private bool   _ssrEnabled = false;
     [ObservableProperty] private bool   _waterReflectionsEnabled = false;
+    [ObservableProperty] private bool   _mirrorReflectionsEnabled = false;
     [ObservableProperty] private bool   _atmosphericsEnabled = true;
     [ObservableProperty] private bool   _godRaysEnabled = true;
     [ObservableProperty] private bool   _shadowsEnabled = false;
@@ -172,6 +173,8 @@ public partial class SceneViewerViewModel : ObservableObject, IDisposable
             ? instance.GlobalSettings["ssr_enabled"].AsBoolean() : false;
         _waterReflectionsEnabled = instance.GlobalSettings["water_reflections_enabled"].Type != LibreMetaverse.StructuredData.OSDType.Unknown
             ? instance.GlobalSettings["water_reflections_enabled"].AsBoolean() : false;
+        _mirrorReflectionsEnabled = instance.GlobalSettings["mirror_reflections_enabled"].Type != LibreMetaverse.StructuredData.OSDType.Unknown
+            ? instance.GlobalSettings["mirror_reflections_enabled"].AsBoolean() : false;
         _atmosphericsEnabled = instance.GlobalSettings["atmospherics_enabled"].Type != LibreMetaverse.StructuredData.OSDType.Unknown
             ? instance.GlobalSettings["atmospherics_enabled"].AsBoolean() : true;
         _godRaysEnabled = instance.GlobalSettings["god_rays_enabled"].Type != LibreMetaverse.StructuredData.OSDType.Unknown
@@ -216,6 +219,27 @@ public partial class SceneViewerViewModel : ObservableObject, IDisposable
     partial void OnWaterReflectionsEnabledChanged(bool value)
     {
         if (_viewport != null) _viewport.WaterReflectionsEnabled = value;
+    }
+
+    partial void OnMirrorReflectionsEnabledChanged(bool value) => RefreshMirrorReflectionsGate();
+
+    /// <summary>
+    /// Recomputes <c>_viewport.MirrorReflectionsEnabled</c> from both inputs it depends on: the
+    /// user's own preference (<see cref="MirrorReflectionsEnabled"/>) and the current region's
+    /// <c>MirrorsEnabled</c> simulator feature -- see <c>ISceneViewport.MirrorReflectionsEnabled</c>'s
+    /// own doc comment for why the viewport itself never checks the sim feature. Called from
+    /// <see cref="SetViewport"/> (initial) and <see cref="OnSimChanged"/> (the feature is
+    /// per-region); the preference's own partial-changed handler above calls it too. Like every
+    /// other consumer of <c>SimulatorFeatures</c> in this codebase, this reads whatever has
+    /// arrived from the SimulatorFeatures cap SO FAR -- there is no "features ready" event to
+    /// wait on, so a mirror may read as unsupported for a brief window right after a region
+    /// change until that cap fetch completes.
+    /// </summary>
+    private void RefreshMirrorReflectionsGate()
+    {
+        if (_viewport == null) return;
+        bool simSupportsMirrors = _instance.Client.Network.CurrentSim?.Features.MirrorsEnabled ?? false;
+        _viewport.MirrorReflectionsEnabled = MirrorReflectionsEnabled && simSupportsMirrors;
     }
 
     partial void OnAtmosphericsEnabledChanged(bool value)
@@ -281,6 +305,7 @@ public partial class SceneViewerViewModel : ObservableObject, IDisposable
         _viewport.OcclusionCullingEnabled    = OcclusionCullingEnabled;
         _viewport.SsrEnabled                  = SsrEnabled;
         _viewport.WaterReflectionsEnabled    = WaterReflectionsEnabled;
+        RefreshMirrorReflectionsGate();
         _viewport.AtmosphericsEnabled        = AtmosphericsEnabled;
         _viewport.GodRaysEnabled              = GodRaysEnabled;
         _viewport.ShadowsEnabled              = ShadowsEnabled;
@@ -711,6 +736,7 @@ public partial class SceneViewerViewModel : ObservableObject, IDisposable
         _avatarRenderInfoReporter?.OnSimChanged();
         if (_viewport != null)
             _viewport.WaterHeight = newSim.WaterHeight;
+        RefreshMirrorReflectionsGate();
         UpdateStatusBar();
 
         Dispatcher.UIThread.Post(() =>
@@ -781,6 +807,7 @@ public partial class SceneViewerViewModel : ObservableObject, IDisposable
             UpdateStatusBar();
             if (_viewport != null)
                 _viewport.WaterHeight = _instance.Client.Network.CurrentSim?.WaterHeight ?? float.NaN;
+            RefreshMirrorReflectionsGate();
             _ = RefreshTerrainAsync(centerCamera: true);
 
             // Re-seed from whatever is already present in the new sim's object cache, then seed

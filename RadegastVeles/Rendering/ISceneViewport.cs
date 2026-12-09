@@ -50,6 +50,11 @@ public interface ISceneViewport
     /// shared opaque snapshot -- see <c>VkViewportControl.RenderFrame</c>'s own
     /// <c>doOpaqueSnapshot</c> gate).</summary>
     bool SsrEnabled { get; set; }
+    /// <summary>User toggle for mirror-prim reflections. See
+    /// <c>VkViewportControl.MirrorReflectionsEnabled</c>'s own doc comment -- the caller is
+    /// expected to fold the region's <c>MirrorsEnabled</c> simulator feature into this value
+    /// before setting it, not rely on the viewport to check it.</summary>
+    bool MirrorReflectionsEnabled { get; set; }
     bool ShowPerfOverlay { get; set; }
 
     /// <summary>True once a local HDRI has been loaded via <see cref="LoadHdriSky"/> and not
@@ -160,6 +165,14 @@ public interface ISceneViewport
     /// <paramref name="sceneKey"/> just replaces the stored rest pose.
     /// </summary>
     void RegisterWindSwayObject(ulong sceneKey, Vector3 position, Quaternion rotation);
+
+    /// <summary>Registers <paramref name="sceneKey"/> as a mirror plane -- see
+    /// <c>VkViewportControl.RegisterMirrorObject</c>'s own doc comment for the position/normal
+    /// contract and why a moving mirror isn't tracked live in v1.</summary>
+    void RegisterMirrorObject(ulong sceneKey, Vector3 position, Vector3 normal);
+
+    /// <summary>Removes a previously-registered mirror plane. No-op if never registered.</summary>
+    void UnregisterMirrorObject(ulong sceneKey);
     void PatchSceneObjectTexture(SceneTexturePatch patch, CancellationToken ct = default);
     void ScheduleSceneVertexUpdate(uint rootId, int faceOffset, float[] verts, int vertsLength, bool isPoolRented = false);
 

@@ -1943,6 +1943,9 @@ public partial class VkViewportControl : Control, ISingleObjectViewport, ISceneV
             sceneKey,
             (PrimRenderSubmission?)null,
             (_, displaced) => { if (displaced != null) DisposeFaceBitmaps(displaced); return null; });
+        // No-op for the overwhelming majority of objects (never registered as a mirror plane) --
+        // see UnregisterMirrorObject's own doc comment.
+        UnregisterMirrorObject(sceneKey);
         RequestRender();
     }
 
@@ -4922,6 +4925,7 @@ public partial class VkViewportControl : Control, ISingleObjectViewport, ISceneV
         ubo.HasBump = face.HasBump ? 1 : 0;
         ubo.IsTerrain = face.IsTerrain ? 1 : 0;
         ubo.HasMaterial = face.HasMaterial ? 1 : 0;
+        ubo.IsMirror = face.IsMirror ? 1 : 0;
 
         ubo.IsPBR = face.IsPBR ? 1 : 0;
         if (face.IsPBR)
@@ -5590,6 +5594,28 @@ public partial class VkViewportControl : Control, ISingleObjectViewport, ISceneV
                 reflSceneOpaqueCount = _reflSceneOpaqueVisible.Count;
             }
 
+            // Mirror prims -- see VkViewportControl.Mirror.cs's own header comment for the full
+            // gate rationale (tier here; the region's MirrorsEnabled simulator feature is folded
+            // into MirrorReflectionsEnabled by the ViewModel before it reaches this property) and
+            // scope cuts (single mirror, main-camera-culled redraw, fixed plane).
+            bool doMirrorReflThisFrame = false;
+            Matrix4x4 mirrorReflView = default, mirrorReflViewProj = default;
+            if (MirrorReflectionsEnabled && _graphicsTier != VkGraphicsTier.Low && !_mirrorObjects.IsEmpty)
+            {
+                // Nearest registered mirror to the camera -- v1 caps to one active mirror/frame.
+                Vector3 mirrorPos = default, mirrorNormal = default;
+                float bestDistSq = float.PositiveInfinity;
+                foreach (var (pos, normal) in _mirrorObjects.Values)
+                {
+                    float distSq = Vector3.DistanceSquared(pos, _camera.EyePosition);
+                    if (distSq < bestDistSq) { bestDistSq = distSq; mirrorPos = pos; mirrorNormal = normal; }
+                }
+                var mirrorReflMat = CreatePlaneReflectionMatrix(mirrorPos, mirrorNormal);
+                mirrorReflView = mirrorReflMat * view;
+                mirrorReflViewProj = mirrorReflView * proj;
+                doMirrorReflThisFrame = true;
+            }
+
             var frameUbo = default(VkPerFrameUbo);
             frameUbo.View = view;
             frameUbo.Proj = proj;
@@ -5640,6 +5666,12 @@ public partial class VkViewportControl : Control, ISingleObjectViewport, ISceneV
             frameUbo.HdriEnabled = _hdriTexture != null ? 1 : 0;
             frameUbo.HdriExposure = HdriExposure;
             frameUbo.HdriRotation = HdriRotationDegrees * (MathF.PI / 180f);
+
+            // Mirror prims -- set BEFORE UpdatePerFrame (same reasoning as HasSsao just below):
+            // this frame's mirror pre-pass (if any) is recorded further down, but its result
+            // (doMirrorReflThisFrame) is already known now, before _frameSets.UpdatePerFrame.
+            frameUbo.HasMirrorReflection = doMirrorReflThisFrame ? 1 : 0;
+            frameUbo.MirrorReflViewProj = mirrorReflViewProj;
 
             frameUbo.FogDensity = ShowSky && AtmosphericsEnabled
                 ? 0.0012f * Math.Clamp(sky.HazeDensity, 0f, 2f) : 0f;
@@ -5740,6 +5772,32 @@ public partial class VkViewportControl : Control, ISingleObjectViewport, ISceneV
                     Vector3.Dot(new Vector3(reflView.M31, reflView.M32, reflView.M33), worldSun));
                 reflFrameUbo.HasSsao = 0;
                 _frameSetsRefl!.UpdatePerFrame(reflFrameUbo);
+            }
+
+            // Mirror prims' own PerFrame UBO -- same struct-copy-then-override pattern as
+            // water's reflFrameUbo just above, but for the mirrored camera. Target/descriptor-set
+            // creation is lazy (EnsureMirrorReflectionTarget), unlike water's always-created-at-
+            // init one -- see that method's own doc comment.
+            if (doMirrorReflThisFrame)
+            {
+                EnsureMirrorReflectionTarget(vk);
+                var mirrorFrameUbo = frameUbo;
+                mirrorFrameUbo.View = mirrorReflView;
+                Matrix4x4.Invert(mirrorReflView, out var mirrorReflViewInv);
+                mirrorFrameUbo.ViewInv = mirrorReflViewInv;
+                mirrorFrameUbo.SunDir = new Vector3(
+                    Vector3.Dot(new Vector3(mirrorReflView.M11, mirrorReflView.M12, mirrorReflView.M13), worldSun),
+                    Vector3.Dot(new Vector3(mirrorReflView.M21, mirrorReflView.M22, mirrorReflView.M23), worldSun),
+                    Vector3.Dot(new Vector3(mirrorReflView.M31, mirrorReflView.M32, mirrorReflView.M33), worldSun));
+                mirrorFrameUbo.HasSsao = 0;
+                // Forced off (not inherited from frameUbo) -- no recursive mirror-in-mirror in
+                // v1: _frameSetsMirror's own PassSet binding 7 is never patched to the real
+                // target (only _frameSets/_frameSetsRefl are, in EnsureMirrorReflectionTarget),
+                // so a mirror face drawn WITHIN this pre-pass would otherwise sample the Black
+                // placeholder regardless; forcing the flag off here makes that explicit instead
+                // of relying on an incidental default.
+                mirrorFrameUbo.HasMirrorReflection = 0;
+                _frameSetsMirror!.UpdatePerFrame(mirrorFrameUbo);
             }
 
             // Merges alpha and uploads ONE combined instance buffer for every pass this frame --
@@ -5985,6 +6043,11 @@ public partial class VkViewportControl : Control, ISingleObjectViewport, ISceneV
                 _lastReflViewProj = reflViewProj;
                 _reflLastTick = nowTick;
             }
+
+            // Mirror prims' own pre-pass, same ordering reason as water's just above (must run
+            // before the main pass's mirror-flagged faces sample uMirrorReflectionTex).
+            if (doMirrorReflThisFrame)
+                RenderMirrorReflectionPass(vk, cmd.InternalHandle, pixelSize, mainOpaqueCount, mainSceneOpaqueCount);
 
             // clear-colour
             // selection (minus GL's "_initError -> vivid red-tint" branch, which has no
@@ -6965,6 +7028,11 @@ public partial class VkViewportControl : Control, ISingleObjectViewport, ISceneV
         _frameSetsRefl?.Dispose(); _frameSetsRefl = null;
         _waterDescSet?.Dispose(); _waterDescSet = null;
         _waterPipeline?.Dispose(); _waterPipeline = null;
+        // mirror prims -- own render target + descriptor-set instance, same lazy-creation
+        // posture as EnsureMirrorReflectionTarget itself (a no-op if no mirror ever activated
+        // this panel's lifetime, same as that method being a no-op to call twice).
+        unsafe { DestroyMirrorReflectionTarget(vk); }
+        _mirrorObjects.Clear();
         // underwater post-process, disposed before water's own normal/dudv textures just below
         // (this pass's descriptor set references them) -- descriptor-set free doesn't actually
         // dereference the images it points to, so the order isn't load-bearing, but disposing

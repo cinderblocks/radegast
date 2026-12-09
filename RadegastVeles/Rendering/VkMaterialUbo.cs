@@ -66,4 +66,10 @@ internal struct VkMaterialUbo
     [FieldOffset(256)] public float PbrNormalUvRot;
     [FieldOffset(272)] public Vector4 BaseColorUvST;
     [FieldOffset(288)] public float BaseColorUvRot;
+
+    // Mirror prims ("hero probes" in SL C++ terms) -- offset 292 falls inside this struct's
+    // existing tail padding (BaseColorUvRot ends at 292; Size stays 304, already a multiple of
+    // 16), so no size change is needed here. See prim.frag's own uIsMirror for the matching
+    // GLSL-side field, appended at the same position in its Material block for the same reason.
+    [FieldOffset(292)] public int IsMirror;
 }

@@ -1102,6 +1102,15 @@ internal sealed class SceneObjectStreamer : IDisposable
             _lastBuildHadFlexi[sceneKey] = submission.FlexiPrims.Length > 0;
             if (rootPrim.PrimData.PCode is PCode.Tree or PCode.NewTree or PCode.Grass)
                 _viewport.RegisterWindSwayObject(sceneKey, worldPos, rotQ);
+            // Mirror prims -- root prim only (v1 scope cut, see VkViewportControl.Mirror.cs's
+            // own header comment): the mirror plane is the object's world position + local +Z
+            // axis. Explicitly unregistered on the else branch, not left to a stale no-op, since
+            // an object that's rebuilt after its IsMirror flag was turned off (e.g. the probe
+            // was edited) must stop being treated as an active mirror.
+            if (rootPrim.ReflectionProbe?.IsMirror == true)
+                _viewport.RegisterMirrorObject(sceneKey, worldPos, Vector3.Transform(Vector3.UnitZ, rotQ));
+            else
+                _viewport.UnregisterMirrorObject(sceneKey);
             ObjectBuilt?.Invoke(rootLocalId, submission);
         }
         catch (OperationCanceledException) { }

@@ -317,6 +317,14 @@ public partial class PreferencesViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     private bool _waterReflectionsEnabled = false;
 
+    /// <summary>Enable real-time mirror reflections on mirror-flagged Reflection Probe objects
+    /// ("hero probes" in SL C++ terms). Default false, same posture as SsrEnabled -- a full scene
+    /// redraw, and only actually renders when the region also advertises the MirrorsEnabled
+    /// simulator feature (checked by SceneViewerViewModel, not here) and on Medium/High-tier
+    /// hardware -- see ISceneViewport.MirrorReflectionsEnabled's own doc comment.</summary>
+    [ObservableProperty]
+    private bool _mirrorReflectionsEnabled = false;
+
     /// <summary>Atmospheric distance haze (aerial perspective) on terrain and prims. Default true (cheap).</summary>
     [ObservableProperty]
     private bool _atmosphericsEnabled = true;
@@ -801,6 +809,8 @@ public partial class PreferencesViewModel : ObservableObject, IDisposable
             ? s["ssr_enabled"].AsBoolean() : false;
         WaterReflectionsEnabled = s["water_reflections_enabled"].Type != OSDType.Unknown
             ? s["water_reflections_enabled"].AsBoolean() : false;
+        MirrorReflectionsEnabled = s["mirror_reflections_enabled"].Type != OSDType.Unknown
+            ? s["mirror_reflections_enabled"].AsBoolean() : false;
         AtmosphericsEnabled = s["atmospherics_enabled"].Type != OSDType.Unknown
             ? s["atmospherics_enabled"].AsBoolean() : true;
         GodRaysEnabled = s["god_rays_enabled"].Type != OSDType.Unknown
@@ -1003,6 +1013,7 @@ public partial class PreferencesViewModel : ObservableObject, IDisposable
         s["occlusion_culling_enabled"] = OSD.FromBoolean(OcclusionCullingEnabled);
         s["ssr_enabled"] = OSD.FromBoolean(SsrEnabled);
         s["water_reflections_enabled"] = OSD.FromBoolean(WaterReflectionsEnabled);
+        s["mirror_reflections_enabled"] = OSD.FromBoolean(MirrorReflectionsEnabled);
         s["atmospherics_enabled"] = OSD.FromBoolean(AtmosphericsEnabled);
         s["god_rays_enabled"] = OSD.FromBoolean(GodRaysEnabled);
         s["shadows_enabled"] = OSD.FromBoolean(ShadowsEnabled);

@@ -67,7 +67,13 @@ namespace Radegast.Veles.Rendering;
 // Size bumped from 784 to 800 (next 16-byte multiple) purely for the same "every UBO size here is
 // a multiple of 16" convention the other UBOs in this port follow -- bytes 796-799 are unused
 // padding, not a real field.
-[StructLayout(LayoutKind.Explicit, Size = 800)]
+//
+// MirrorReflViewProj/HasMirrorReflection (offsets 800/864) are prim.frag-only -- see that
+// shader's own PerFrame struct comment for why sky.frag/water.frag don't need matching trailing
+// fields. mat4 is already 16-byte aligned at offset 800 (a clean continuation after the padded-
+// to-800 Hdri block), so no extra padding is needed before it. Size bumped 800 -> 880 (864 + 4 =
+// 868, rounded up to the next 16-byte multiple).
+[StructLayout(LayoutKind.Explicit, Size = 880)]
 internal struct VkPerFrameUbo
 {
     [FieldOffset(0)]   public Matrix4x4 View;
@@ -138,4 +144,7 @@ internal struct VkPerFrameUbo
     [FieldOffset(784)] public int HdriEnabled;
     [FieldOffset(788)] public float HdriExposure;
     [FieldOffset(792)] public float HdriRotation;
+
+    [FieldOffset(800)] public Matrix4x4 MirrorReflViewProj;
+    [FieldOffset(864)] public int HasMirrorReflection;
 }

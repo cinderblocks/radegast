@@ -64,6 +64,14 @@ layout(set = 0, binding = 0) uniform PerFrame
     int   uHdriEnabled;
     float uHdriExposure;
     float uHdriRotation;
+
+    // Mirror prims -- prim.frag-only (sky.frag/water.frag don't declare these trailing
+    // fields since they never read them; std140 only requires offsets to agree up to what a
+    // given shader actually uses). uMirrorReflViewProj is the reflected camera's view*proj,
+    // computed once per frame from the single active mirror plane's position/normal (see
+    // VkViewportControl's plane-reflection notes) -- v1 supports at most one live mirror.
+    mat4 uMirrorReflViewProj;
+    int  uHasMirrorReflection;
 } frame;
 
 #define uSunDir       frame.uSunDir
@@ -77,6 +85,8 @@ layout(set = 0, binding = 0) uniform PerFrame
 #define uPointLightColor  frame.uPointLightColor
 #define uPointLightRadius frame.uPointLightRadius
 #define uPointLightFalloff frame.uPointLightFalloff
+#define uMirrorReflViewProj  frame.uMirrorReflViewProj
+#define uHasMirrorReflection frame.uHasMirrorReflection
 
 // Set 1: per-pass samplers (shadow.glsl declares uShadowMap/uPointShadowMap0/1 at
 // bindings 1-3 when included below; SSAO's map lives here too since it's also bound once
@@ -90,6 +100,12 @@ layout(set = 1, binding = 0) uniform sampler2D uSsaoMap;
 layout(set = 1, binding = 4) uniform sampler2D uSsrSceneColor;
 layout(set = 1, binding = 5) uniform sampler2D uSsrDepth;
 layout(set = 1, binding = 6) uniform sampler2D uSsrNormal;
+// Mirror prims' reflection pre-pass output -- rendered by VkPrimPipeline.ReflOpaque from a
+// camera reflected across the active mirror plane (same technique/pipeline as water's own
+// reflection pre-pass, generalized from a fixed Z-plane to an arbitrary one). Written only
+// when the target is (re)created (VkPrimDescriptorSets.UpdateMirrorReflectionTex), not per
+// frame -- whether it's meaningful this frame is controlled by uHasMirrorReflection above.
+layout(set = 1, binding = 7) uniform sampler2D uMirrorReflectionTex;
 
 // Baked per-PIPELINE-OBJECT at creation time, not per-draw or per-frame -- true only for
 // VkPrimPipeline.Ssr (the SSR redraw variant), false (and dead-code-eliminated by the driver)
@@ -145,6 +161,8 @@ layout(set = 2, binding = 5) uniform Material
     float uPbrNormalUvRot;
     vec4 uBaseColorUvST;
     float uBaseColorUvRot;
+
+    int uIsMirror;
 } mat;
 
 #define uHasTexture        mat.uHasTexture
@@ -175,6 +193,7 @@ layout(set = 2, binding = 5) uniform Material
 #define uPbrNormalUvRot    mat.uPbrNormalUvRot
 #define uBaseColorUvST     mat.uBaseColorUvST
 #define uBaseColorUvRot    mat.uBaseColorUvRot
+#define uIsMirror          mat.uIsMirror
 
 const float kKey = 0.70;
 
@@ -596,6 +615,18 @@ vec3 pointLightsLegacy(vec3 albedo, vec3 n, vec3 v, vec3 specTint, float shinine
 
 void main()
 {
+    // ── Mirror surface: bypass all normal texture/lighting and show the mirror
+    // reflection pre-pass's render directly -- a clean, unlit reflection, matching a real
+    // mirror's physical behaviour (and avoiding double-fogging what the pre-pass's own
+    // atmosphere/fog already baked in from the reflected camera's point of view). ─────────
+    if (uIsMirror != 0 && uHasMirrorReflection != 0)
+    {
+        vec4 clip = uMirrorReflViewProj * vec4(vWorldPos, 1.0);
+        vec2 uv = clamp(clip.xy / max(clip.w, 1e-5) * 0.5 + 0.5, 0.0, 1.0);
+        fragColor = vec4(texture(uMirrorReflectionTex, uv).rgb, 1.0);
+        return;
+    }
+
     // Unpack per-face / per-instance data from varyings written by prim.vert.
     vec4  faceColor    = vInstColor;
     bool  fullbright   = vInstMisc.x > 0.5;

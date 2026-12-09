@@ -249,6 +249,26 @@ internal sealed unsafe class VkPrimDescriptorSets : IDisposable
         _vk.Api.UpdateDescriptorSets(_vk.Device, 2, writes, 0, null);
     }
 
+    /// <summary>Rewrites PassSet binding 7 (uMirrorReflectionTex) to point at the mirror
+    /// reflection pre-pass's render target, or back at the Black placeholder once no mirror is
+    /// active. Call ONLY when that target is (re)created / torn down (panel resize, or the
+    /// active mirror plane changing), never per-frame -- same discipline as
+    /// <see cref="UpdateSsaoMap"/>. Whether it's meaningful this frame is controlled by
+    /// <c>VkPerFrameUbo.HasMirrorReflection</c>, not by which image happens to be bound here.</summary>
+    public void UpdateMirrorReflectionTex(DescriptorImageInfo mirrorReflectionInfo)
+    {
+        var write = new WriteDescriptorSet
+        {
+            SType = StructureType.WriteDescriptorSet,
+            DstSet = PassSet,
+            DstBinding = 7,
+            DescriptorType = DescriptorType.CombinedImageSampler,
+            DescriptorCount = 1,
+            PImageInfo = &mirrorReflectionInfo
+        };
+        _vk.Api.UpdateDescriptorSets(_vk.Device, 1, &write, 0, null);
+    }
+
     private static DescriptorSet AllocateSet(VkContext vk, DescriptorSetLayout layout)
     {
         var setLayout = layout;
@@ -301,15 +321,16 @@ internal sealed unsafe class VkPrimDescriptorSets : IDisposable
         // Binding order must match shadow.glsl/prim.frag exactly -- a wrong binding index here
         // is a silent wrong-texture bug, not a build error: 0 = uSsaoMap (prim.frag),
         // 1 = uShadowMap, 2 = uPointShadowMap0, 3 = uPointShadowMap1 (shadow.glsl), 4 =
-        // uSsrSceneColor, 5 = uSsrDepth, 6 = uSsrNormal (prim.frag, SSR). The 3 new SSR slots
-        // are placeholder-bound (White) here for the same reason every other "optional texture
-        // not available yet" binding in this class is: UpdateSsrSceneColor/UpdateSsrGBuffer
-        // rewrite them once the real targets exist (EnsureOpaqueSnapshotTarget/
-        // EnsureGBufferTarget respectively) -- harmless in the meantime since Opaque/Alpha/
-        // ReflOpaque never statically read them at all (kIsSsrPass defaults false, dead-code-
-        // eliminating the read), and the SSR pipeline variant itself is never bound before its
-        // own init has run.
-        const uint bindingCount = 7;
+        // uSsrSceneColor, 5 = uSsrDepth, 6 = uSsrNormal (prim.frag, SSR), 7 =
+        // uMirrorReflectionTex (prim.frag, mirror prims). These are placeholder-bound here for
+        // the same reason every other "optional texture not available yet" binding in this
+        // class is: UpdateSsrSceneColor/UpdateSsrGBuffer/UpdateMirrorReflectionTex rewrite them
+        // once the real targets exist -- harmless in the meantime since the corresponding
+        // uHasSsao/kIsSsrPass/uHasMirrorReflection gate is what actually controls whether a
+        // shader reads them, not which image happens to be bound. Black (not White) for the
+        // mirror slot specifically: an unbound mirror reading White would flash a solid white
+        // face for one frame on panel init, where Black reads as "no reflection yet" instead.
+        const uint bindingCount = 8;
         var infos = stackalloc DescriptorImageInfo[(int)bindingCount]
         {
             placeholders.White,
@@ -318,7 +339,8 @@ internal sealed unsafe class VkPrimDescriptorSets : IDisposable
             placeholders.ShadowMapCube,
             placeholders.White,
             placeholders.White,
-            placeholders.White
+            placeholders.White,
+            placeholders.Black
         };
         var writes = stackalloc WriteDescriptorSet[(int)bindingCount];
         for (uint i = 0; i < bindingCount; i++)
