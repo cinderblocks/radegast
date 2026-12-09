@@ -87,6 +87,7 @@ layout(set = 0, binding = 0) uniform PerFrame
 #define uPointLightFalloff frame.uPointLightFalloff
 #define uMirrorReflViewProj  frame.uMirrorReflViewProj
 #define uHasMirrorReflection frame.uHasMirrorReflection
+#define uViewInv             frame.uViewInv
 
 // Set 1: per-pass samplers (shadow.glsl declares uShadowMap/uPointShadowMap0/1 at
 // bindings 1-3 when included below; SSAO's map lives here too since it's also bound once
@@ -544,11 +545,24 @@ void pbrLighting(vec3 albedo, float metallic, float roughness, float occlusion,
         Lo += (1.0 - metallic) * albedo / PI * kRimColor * kRim * NdotL;
     }
 
-    // Indirect ambient: split into diffuse and specular terms.
-    // Mirrors the split-sum IBL decomposition used in the SL PBR viewer:
-    //   indirect_diffuse  = (1 - F) * (1 - metallic) * albedo
-    //   indirect_specular = F * specScale   where specScale ≈ integral of GGX over a
-    //                                        uniform hemisphere at this roughness.
+    // Indirect ambient: split into diffuse and specular terms, each sampled from the sky
+    // (or the loaded HDRI, when enabled) in the relevant direction via atmSkyGradient() --
+    // the same function the sky dome/fog already use (atmosphere.glsl). Reflection Probes
+    // v1 (#3): a cheap single-sample-per-lobe stand-in for the SL PBR viewer's own
+    // cubemap-captured/convolved irradiance+radiance maps (reflectionProbeF.glsl/pbrIbl
+    // upstream) -- no capture pass, no mip chain, no per-object probes; every PBR face just
+    // reads the literal sky colour in the normal/reflection direction instead. Mirrors
+    // pbrIbl's own `diffuse = irradiance * diffuseColor; specular = radiance *
+    // (specularColor*brdf.x+brdf.y)` shape, with specScale standing in for the real
+    // split-sum BRDF LUT term -- and, unlike upstream, fully replaces the old flat
+    // uAmbientColor term rather than supplementing it (upstream's own PBR path has no such
+    // flat term once probes exist either).
+    //
+    // n/v are VIEW-space here (see their own declaration comments in main()), but
+    // atmSkyGradient()'s direction convention is WORLD-space (dir.z = elevation assumes
+    // world "up", matching uSunDirection in atmosphere.glsl, not uSunDir's view-space
+    // convention above) -- mat3(uViewInv), not the full matrix, since only the rotation
+    // applies to a direction.
     float ssao = (uHasSsao != 0)
         ? texture(uSsaoMap, gl_FragCoord.xy / uScreenSize).r
         : 1.0;
@@ -557,7 +571,11 @@ void pbrLighting(vec3 albedo, float metallic, float roughness, float occlusion,
     // Specular ambient response: smooth surfaces reflect more of the environment.
     float specScale  = mix(0.04, 0.50, 1.0 - roughness * roughness);
     float ambientShadow = mix(0.35, 1.0, sunShadow);
-    vec3 ambient     = uAmbientColor * (kD_amb * albedo + F_amb * specScale) * occlusion * ssao * ambientShadow;
+    vec3  nWorld     = normalize(mat3(uViewInv) * n);
+    vec3  rWorld     = normalize(mat3(uViewInv) * reflect(-v, n));
+    vec3  irradiance = atmSkyGradient(nWorld);
+    vec3  radiance   = atmSkyGradient(rWorld);
+    vec3 ambient     = (kD_amb * albedo * irradiance + F_amb * specScale * radiance) * occlusion * ssao * ambientShadow;
 
     // SSR: augments, never hard-replaces, the flat ambient term above -- gated by kIsSsrPass
     // (dead-code-eliminated to nothing on Opaque/Alpha/ReflOpaque) and the same roughness
