@@ -20,6 +20,7 @@
 using System;
 using LibreMetaverse;
 using LibreMetaverse.StructuredData;
+using Radegast.Veles.Controls;
 using Radegast.Veles.Plugins;
 using Radegast.Veles.PluginApi;
 using Radegast.Veles.ViewModels;
@@ -118,6 +119,9 @@ public sealed class ScreenReaderAnnouncer : IDisposable
     {
         var backend = _pluginManager.ActiveScreenReaderBackend;
         if (backend == null) return;
+
+        // Links are read the way the chat shows them (Legacy's #213 did the same with SpeakableText).
+        text = ChatLinkHelper.ToSpeakableText(text, _instance);
 
         try { backend.Announce(text, kind, priority); }
         catch (Exception ex) { Logger.Debug($"Screen-reader backend '{backend.Name}' threw while announcing.", ex); }

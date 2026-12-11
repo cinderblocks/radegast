@@ -20,6 +20,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 using LibreMetaverse;
 using Radegast.Veles.Core;
 
@@ -66,6 +67,14 @@ public static class ChatLinkHelper
 
         return result;
     }
+
+    /// <summary>
+    /// Returns <paramref name="text"/> as the chat shows it, with each link replaced by its
+    /// display label - for screen readers, which would otherwise spell out the raw URI
+    /// (an agent link's UUID, a SLURL's escaped region name).
+    /// </summary>
+    public static string ToSpeakableText(string? text, RadegastInstanceAvalonia? instance)
+        => string.Concat(ParseSegments(text, instance).Select(s => s.DisplayText));
 
     /// <summary>
     /// Returns a human-readable label for a URL or SLURL/SLAPP URI.
