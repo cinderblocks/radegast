@@ -106,4 +106,39 @@ public class ChatLineTests
         Assert.That(ChatLinkHelper.ParseSegments(null, null), Is.Empty);
         Assert.That(ChatLinkHelper.ParseSegments(string.Empty, null), Is.Empty);
     }
+
+    [Test]
+    public void ToSpeakableText_ReadsAgentLinkAsItsLabel()
+    {
+        // No instance to look the name up with, so the label is the generic "Agent".
+        var spoken = ChatLinkHelper.ToSpeakableText(
+            "Greeter: welcome, secondlife:///app/agent/3d6181b0-6a4b-97ef-18d8-722652995cf1/about is here", null);
+
+        Assert.That(spoken, Is.EqualTo("Greeter: welcome, Agent is here"));
+        Assert.That(spoken, Does.Not.Contain("3d6181b0"));
+    }
+
+    [Test]
+    public void ToSpeakableText_ReadsBracketedLinkAsItsOwnLabel()
+    {
+        var spoken = ChatLinkHelper.ToSpeakableText(
+            "see [secondlife:///app/agent/3d6181b0-6a4b-97ef-18d8-722652995cf1/about my profile] here", null);
+
+        Assert.That(spoken, Is.EqualTo("see my profile here"));
+    }
+
+    [Test]
+    public void ToSpeakableText_LeavesTextWithoutLinksAlone()
+    {
+        Assert.That(ChatLinkHelper.ToSpeakableText("Someone: hello there", null), Is.EqualTo("Someone: hello there"));
+        Assert.That(ChatLinkHelper.ToSpeakableText(null, null), Is.Empty);
+        Assert.That(ChatLinkHelper.ToSpeakableText(string.Empty, null), Is.Empty);
+    }
+
+    [Test]
+    public void ToSpeakableText_KeepsShortWebLinksAsTheyAre()
+    {
+        Assert.That(ChatLinkHelper.ToSpeakableText("see https://example.com/a now", null),
+            Is.EqualTo("see https://example.com/a now"));
+    }
 }
