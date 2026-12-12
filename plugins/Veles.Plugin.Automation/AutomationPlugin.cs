@@ -127,6 +127,25 @@ public sealed class AutomationPlugin : IVelesPlugin
                 ImportRulesAsync,
                 ExportRulesAsync)));
 
+        // Preference tab — AutoSit settings
+        UI.AutoSitPanel? autoSitPanel = null;
+        _ctx.AddPreferenceTab(new PluginPreferenceTab(
+            "autosit_settings", "AutoSit",
+            () => autoSitPanel = new UI.AutoSitPanel(_ctx, _autoSitEnabled, _autoSitTarget, _autoSitTargetName))
+        {
+            OnApply = () =>
+            {
+                if (autoSitPanel == null) return;
+                _autoSitEnabled = autoSitPanel.Enabled;
+                _autoSitTarget = UUID.TryParse(autoSitPanel.TargetText, out var id) ? id : UUID.Zero;
+                _autoSitTargetName = autoSitPanel.TargetName;
+                UpdateAutoSitTimer();
+                SaveSettings();
+                _ctx.LogToChat($"[AutoSit] {(_autoSitEnabled ? "Enabled" : "Disabled")}" +
+                    (_autoSitTarget != UUID.Zero ? $", target {_autoSitTargetName}" : ""));
+            }
+        });
+
         // LSLHelper listens to IMs for object-originated commands
         _ctx.IMReceived += OnIMReceived;
         _ctx.Connected += OnConnected;
