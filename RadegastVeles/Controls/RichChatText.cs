@@ -21,6 +21,7 @@ using System;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
+using Avalonia.Controls.Documents;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.LogicalTree;
@@ -36,6 +37,11 @@ namespace Radegast.Veles.Controls;
 /// The control locates the <see cref="RadegastInstanceAvalonia"/> by walking the
 /// logical tree to the nearest ancestor whose DataContext implements
 /// <see cref="IChatContext"/> — no explicit Instance binding is required.
+///
+/// Internally hosts a single <see cref="SelectableTextBlock"/> with plain-text
+/// segments as <see cref="Run"/>s and links as <see cref="InlineUIContainer"/>s,
+/// so the rendered text supports real click-drag selection and Ctrl+C copy (#239)
+/// instead of being a WrapPanel of independent, non-selectable TextBlocks/Buttons.
 /// </summary>
 public class RichChatText : UserControl
 {
@@ -48,12 +54,12 @@ public class RichChatText : UserControl
         set => SetValue(TextProperty, value);
     }
 
-    private readonly WrapPanel _panel;
+    private readonly SelectableTextBlock _textBlock;
 
     public RichChatText()
     {
-        _panel = new WrapPanel { Orientation = Orientation.Horizontal };
-        Content = _panel;
+        _textBlock = new SelectableTextBlock { TextWrapping = TextWrapping.Wrap };
+        Content = _textBlock;
     }
 
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
@@ -72,7 +78,7 @@ public class RichChatText : UserControl
 
     private void RebuildContent()
     {
-        _panel.Children.Clear();
+        _textBlock.Inlines?.Clear();
 
         var raw = Text;
         if (string.IsNullOrEmpty(raw))
@@ -84,19 +90,11 @@ public class RichChatText : UserControl
         foreach (var seg in segments)
         {
             if (seg.IsLink)
-                _panel.Children.Add(BuildLinkButton(seg, instance));
+                _textBlock.Inlines?.Add(new InlineUIContainer(BuildLinkButton(seg, instance)));
             else
-                _panel.Children.Add(BuildTextBlock(seg.DisplayText));
+                _textBlock.Inlines?.Add(new Run(seg.DisplayText));
         }
     }
-
-    private static TextBlock BuildTextBlock(string text) =>
-        new()
-        {
-            Text = text,
-            TextWrapping = TextWrapping.Wrap,
-            VerticalAlignment = VerticalAlignment.Center
-        };
 
     private static Button BuildLinkButton(ChatTextSegment seg, RadegastInstanceAvalonia? instance)
     {
