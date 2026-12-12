@@ -1934,13 +1934,19 @@ namespace Radegast
                     }
 
                     // Show menu at mouse cursor position. Use guard to avoid recursive Opening handling.
-                    try
+                    // Posted, because when nothing needed awaiting we are still inside the Opening that was just
+                    // cancelled: a Show from there opened nothing and left the guard set, so only every other
+                    // keypress (Applications key, Shift+F10) opened the menu.
+                    BeginInvoke(new MethodInvoker(() =>
                     {
-                        ctxInvBuilding = true;
-                        var pos = invTree.PointToClient(Cursor.Position);
-                        ctxInv.Show(invTree, pos.X, pos.Y);
-                    }
-                    catch (Exception ex) { Logger.Debug("Error showing context menu: " + ex.Message, Client); }
+                        try
+                        {
+                            ctxInvBuilding = true;
+                            var pos = invTree.PointToClient(Cursor.Position);
+                            ctxInv.Show(invTree, pos.X, pos.Y);
+                        }
+                        catch (Exception ex) { Logger.Debug("Error showing context menu: " + ex.Message, Client); }
+                    }));
                 }
                 catch (Exception ex)
                 {
@@ -3091,8 +3097,10 @@ namespace Radegast
 
         private void lstInventorySearch_KeyDown(object sender, KeyEventArgs e)
         {
-            if ((e.KeyCode == Keys.Apps) || (e.Control && e.KeyCode == RadegastContextMenuStrip.ContexMenuKeyCode))
+            if ((e.KeyCode == Keys.Apps) || (e.Shift && e.KeyCode == Keys.F10)
+                || (e.Control && e.KeyCode == RadegastContextMenuStrip.ContexMenuKeyCode))
             {
+                e.Handled = e.SuppressKeyPress = true;
                 lstInventorySearch_MouseClick(sender, new MouseEventArgs(MouseButtons.Right, 1, 50, 150, 0));
             }
         }
