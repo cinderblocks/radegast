@@ -112,6 +112,7 @@ namespace Radegast
             btnDialogNextControl.FlatStyle = FlatStyle.Flat;
             btnDialogNextControl.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             btnDialogNextControl.Text = @">>";
+            btnDialogNextControl.AccessibleName = "Next notification";
             btnDialogNextControl.Font = new Font(btnDialogNextControl.Font, FontStyle.Bold);
             btnDialogNextControl.Margin = new Padding(0);
             btnDialogNextControl.Padding = new Padding(0);
@@ -589,6 +590,21 @@ namespace Radegast
                 return;
             }
 
+            // Ctrl-Shift-N: go to the newest notification waiting; again, to the one before it
+            if (e.Modifiers == (Keys.Control | Keys.Shift) && e.KeyCode == Keys.N)
+            {
+                e.Handled = e.SuppressKeyPress = true;
+                FocusNextNotification();
+                return;
+            }
+
+            // Esc in a notification reached by Ctrl-Shift-N: back to where you were, leaving it waiting
+            if (e.Modifiers == Keys.None && e.KeyCode == Keys.Escape && ReturnFromNotification())
+            {
+                e.Handled = e.SuppressKeyPress = true;
+                return;
+            }
+
             // Alt 1-8: Toggle various tabs
             if (e.Modifiers == Keys.Alt)
             {
@@ -976,14 +992,17 @@ namespace Radegast
                 }
             }
 
+            // Someone answering a notification from the keyboard keeps it in front; the new one waits behind it
+            var answering = notifications.Find(n => n.ContainsFocus);
+
             foreach (var existing in notifications)
             {
-                existing.Visible = false;
+                existing.Visible = existing == answering;
             }
             instance.MediaManager.PlayUISound(UISounds.WindowOpen);
 
             notifications.Add(control);
-            control.Visible = true;
+            control.Visible = answering == null;
             control.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             control.Margin = new Padding(3);
             control.Dock = DockStyle.None;
@@ -1016,7 +1035,7 @@ namespace Radegast
             notificationFlowPanel.Controls.Add(control);
 
             // Update size and position to fit new content
-            ResizeNotificationByControl(control);
+            ResizeNotificationByControl(answering ?? control);
 
             btnDialogNextControl.Visible = notifications.Count > 1;
 
@@ -1026,6 +1045,13 @@ namespace Radegast
         public void RemoveNotification(INotification notification)
         {
             var control = (Notification)notification;
+
+            // Answered after Ctrl-Shift-N: focus goes back first, so it doesn't fall from the notification to the main
+            // window on the way
+            if (control.ContainsFocus)
+            {
+                ReturnFromNotification(true);
+            }
 
             if (notificationFlowPanel != null)
             {
@@ -1052,6 +1078,61 @@ namespace Radegast
             }
 
             btnDialogNextControl.Visible = notifications.Count > 1;
+        }
+
+        // Where focus was when Ctrl-Shift-N took it to a notification, to hand it back once that's answered
+        private Action returnFromNotification;
+
+        /// <summary>
+        /// Moves focus to the newest waiting notification, or from a notification to the one before it,
+        /// so it can be read and answered from the keyboard
+        /// </summary>
+        public void FocusNextNotification()
+        {
+            if (notifications.Count == 0) return;
+
+            var current = notifications.FindIndex(n => n.ContainsFocus);
+            if (current < 0)
+            {
+                returnFromNotification = TabsConsole.CaptureFocus(this);
+            }
+
+            var next = current < 0
+                ? notifications[notifications.Count - 1]
+                : notifications[(current + notifications.Count - 1) % notifications.Count];
+
+            next.Visible = true;
+            pnlDialog.Visible = true;
+            pnlDialog.BringToFront();
+
+            // The control the notification focused when it opened (its main button), else its first one. Before
+            // the others are hidden, so focus doesn't fall out of a hidden one to the main window on the way
+            if (next.ActiveControl == null || !next.ActiveControl.Focus())
+            {
+                next.SelectNextControl(null, true, true, true, false);
+            }
+
+            foreach (var existing in notifications)
+            {
+                existing.Visible = existing == next;
+            }
+            ResizeNotificationByControl(next);
+        }
+
+        /// <summary>
+        /// Hands focus back to where it was before Ctrl-Shift-N
+        /// </summary>
+        /// <param name="answered">The notification that had focus was just answered and is gone</param>
+        /// <returns>True if focus went back</returns>
+        private bool ReturnFromNotification(bool answered = false)
+        {
+            if (returnFromNotification == null) return false;
+            if (!answered && !pnlDialog.ContainsFocus) return false;
+
+            var back = returnFromNotification;
+            returnFromNotification = null;
+            back();
+            return true;
         }
 
         private void btnDialogNextControl_Click(object sender, EventArgs e)
