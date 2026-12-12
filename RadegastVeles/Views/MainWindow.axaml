@@ -330,7 +330,7 @@
             <TabItem AutomationProperties.Name="{Binding Chat.UnreadTabLabel}">
                 <TabItem.Header>
                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
-                        <TextBlock Text="Nearby" VerticalAlignment="Center" />
+                        <TextBlock Text="Chat" VerticalAlignment="Center" />
                         <materialIcons:MaterialIcon Kind="Circle" Width="8" Height="8" Foreground="OrangeRed"
                                    VerticalAlignment="Center"
                                    IsVisible="{Binding Chat.HasUnread}"
