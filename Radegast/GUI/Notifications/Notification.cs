@@ -20,6 +20,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using LibreMetaverse;
@@ -88,11 +89,14 @@ namespace Radegast
                     {
                         if (firstButton == null) firstButton = btn;
 
+                        // Without the mnemonic's '&', which screen readers would read out ("and Yes")
+                        var label = WithoutMnemonic(btn.Text);
+
                         if (string.IsNullOrEmpty(btn.AccessibleName))
-                            btn.AccessibleName = btn.Text ?? string.Empty;
+                            btn.AccessibleName = label;
 
                         if (string.IsNullOrEmpty(btn.AccessibleDescription))
-                            btn.AccessibleDescription = $"Press Enter to activate {btn.Text}";
+                            btn.AccessibleDescription = $"Press Enter to activate {label}";
 
                         // Do not attach a MouseDown disabling handler — that can prevent Click handlers from firing
                         // Duplicate click protection is handled in NotificationEventArgs.Notification_Click.
@@ -107,6 +111,11 @@ namespace Radegast
                 }
             }
             catch { }
+        }
+
+        private static string WithoutMnemonic(string text)
+        {
+            return Regex.Replace(text ?? string.Empty, "&(.)", "$1");
         }
 
         protected static IEnumerable<Button> GetAllButtons(Control root)
@@ -182,9 +191,18 @@ namespace Radegast
 
         private void UpdateAccessiblePropertiesAsync()
         {
-            // Use BeginInvoke for non-blocking UI updates
-            if (!IsHandleCreated || IsDisposed) return;
+            if (IsDisposed) return;
 
+            // Notifications set these in their constructors, before the handle exists: apply them directly,
+            // there's nothing to marshal to yet
+            if (!IsHandleCreated)
+            {
+                base.AccessibleDescription = accessibleDescription;
+                base.AccessibleName = accessibleName;
+                return;
+            }
+
+            // Use BeginInvoke for non-blocking UI updates
             try
             {
                 BeginInvoke(new Action(() =>
