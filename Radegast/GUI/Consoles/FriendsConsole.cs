@@ -581,8 +581,10 @@ namespace Radegast
 
         private void listFriends_KeyDown(object sender, KeyEventArgs e)
         {
-            if (e.KeyCode == Keys.Apps || (e.Control && e.KeyCode == RadegastContextMenuStrip.ContexMenuKeyCode))
+            if (e.KeyCode == Keys.Apps || (e.Shift && e.KeyCode == Keys.F10)
+                || (e.Control && e.KeyCode == RadegastContextMenuStrip.ContexMenuKeyCode))
             {
+                e.Handled = e.SuppressKeyPress = true;
                 ShowContextMenu();
             }
         }
