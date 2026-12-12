@@ -9,6 +9,33 @@
 
     <Application.Resources>
         <ResourceDictionary>
+            <!-- ── Notification card brushes (#239) ─────────────────────────────
+                 FluentTheme's own NotificationCardBackgroundBrush/etc. (defined
+                 per-variant inside Avalonia.Themes.Fluent's resource dictionaries)
+                 were observed stuck on the dark-theme value in light mode - the
+                 card rendered dark with (correctly light-themed) near-black text,
+                 unreadable. Re-declaring the same keys here, at the app level with
+                 proper ThemeDictionaries scoping, resolves ahead of FluentTheme's
+                 internal ones for any DynamicResource lookup and tracks the active
+                 variant correctly. Values match FluentTheme's own light/dark
+                 defaults - this isn't a redesign, just a reliable re-declaration. -->
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="NotificationCardBackgroundBrush" Color="White" />
+                    <SolidColorBrush x:Key="NotificationCardInformationBackgroundBrush" Color="#0078D4" />
+                    <SolidColorBrush x:Key="NotificationCardSuccessBackgroundBrush" Color="#128B44" />
+                    <SolidColorBrush x:Key="NotificationCardWarningBackgroundBrush" Color="#FFC316" />
+                    <SolidColorBrush x:Key="NotificationCardErrorBackgroundBrush" Color="#F03916" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="NotificationCardBackgroundBrush" Color="#444444" />
+                    <SolidColorBrush x:Key="NotificationCardInformationBackgroundBrush" Color="#007ACC" Opacity="0.75" />
+                    <SolidColorBrush x:Key="NotificationCardSuccessBackgroundBrush" Color="#1F9E45" Opacity="0.75" />
+                    <SolidColorBrush x:Key="NotificationCardWarningBackgroundBrush" Color="#FDB328" Opacity="0.75" />
+                    <SolidColorBrush x:Key="NotificationCardErrorBackgroundBrush" Color="#BD202C" Opacity="0.75" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+
             <!-- ── Semantic foreground brushes ──────────────────────────────────
                  Use VelesMutedForeground instead of Opacity="0.x" on TextBlocks.
                  FluentTheme supplies SystemBaseMediumColor for dark / light /

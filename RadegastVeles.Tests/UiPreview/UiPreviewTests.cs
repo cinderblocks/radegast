@@ -318,6 +318,71 @@ public sealed class UiPreviewTests
         }
     }
 
+    // #239: notification toasts reportedly rendered dark-on-dark in light mode. Verifies
+    // VelesNotificationService.Show() actually tracks RequestedThemeVariant in both directions.
+    [AvaloniaTest]
+    public void NotificationCard_Renders_In_Both_Themes()
+    {
+        try
+        {
+            var preview = new PreviewSession();
+            var window = new MainWindow(preview.Session);
+            window.Show();
+            VelesNotificationService.Initialize(window);
+
+            Application.Current!.RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Light;
+            Dispatcher.UIThread.RunJobs();
+            VelesNotificationService.Show("Light mode", "This card should be light with dark text.");
+            Dispatcher.UIThread.RunJobs();
+            System.Threading.Thread.Sleep(600); // let the entrance animation finish
+            Dispatcher.UIThread.RunJobs();
+            Capture(window, "Notification_Light.png");
+
+            Application.Current!.RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Dark;
+            Dispatcher.UIThread.RunJobs();
+            VelesNotificationService.Show("Dark mode", "This card should be dark with light text.");
+            Dispatcher.UIThread.RunJobs();
+            System.Threading.Thread.Sleep(600);
+            Dispatcher.UIThread.RunJobs();
+            Capture(window, "Notification_Dark.png");
+
+            window.Close();
+        }
+        finally
+        {
+            if (Application.Current != null)
+                Application.Current.RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Dark;
+        }
+    }
+
+    // #239: the actionable "notices" overlay (friendship offers, group notices, teleport
+    // requests) is a hard-coded dark card - its message body had no explicit Foreground and
+    // just inherited the ambient theme color, rendering black-on-dark-navy in light mode.
+    [AvaloniaTest]
+    public void ScriptDialogOverlay_Renders_In_Both_Themes()
+    {
+        try
+        {
+            var preview = new PreviewSession();
+            var window = new MainWindow(preview.Session);
+            window.Show();
+
+            Application.Current!.RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Light;
+            Dispatcher.UIThread.RunJobs();
+            preview.ViewModel.Notifications.Add(NotificationViewModel.ForGenericMessage(
+                "Test Notice", "This message body should be readable in light mode too."));
+            Dispatcher.UIThread.RunJobs();
+            Capture(window, "ScriptDialogOverlay_Light.png");
+
+            window.Close();
+        }
+        finally
+        {
+            if (Application.Current != null)
+                Application.Current.RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Dark;
+        }
+    }
+
     // Same question for Theme, which uses Application.RequestedThemeVariant - a first-class
     // Avalonia API, not a resource dictionary swap at all.
     [AvaloniaTest]
