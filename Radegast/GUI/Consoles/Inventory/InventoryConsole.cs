@@ -594,7 +594,7 @@ namespace Radegast
                         }
                         else
                         {
-                            currentNode.Text = ItemLabel(newObject, false);
+                            SetNodeLabel(currentNode, ItemLabel(newObject, false));
                         }
                         currentNode.Name = newObject.Name;
                     }
@@ -790,7 +790,7 @@ namespace Radegast
                         return;
                     }
 
-                    node.Text = ItemLabel((InventoryBase)node.Tag, false);
+                    SetNodeLabel(node, ItemLabel((InventoryBase)node.Tag, false));
                 }
             });
         }
@@ -1406,6 +1406,19 @@ namespace Radegast
             return (from attachment in attachments
                     where attachment.Key == point
                     select attachment.Value.First()).FirstOrDefault();
+        }
+
+        /// <summary>
+        /// Sets a node's label only if it changed. Assigning TreeNode.Text makes the whole tree redraw even when
+        /// the text is the same, which takes noticeable time in a large inventory, and every teleport refreshes
+        /// the current outfit's items.
+        /// </summary>
+        private static void SetNodeLabel(TreeNode node, string label)
+        {
+            if (node.Text != label)
+            {
+                node.Text = label;
+            }
         }
 
         /// <summary>
@@ -2531,7 +2544,7 @@ namespace Radegast
                 TreeNode itemNode = FindNodeForItem(assertId);
                 if (itemNode != null)
                 {
-                    itemNode.Text = ItemLabel((InventoryBase)itemNode.Tag, false);
+                    SetNodeLabel(itemNode, ItemLabel((InventoryBase)itemNode.Tag, false));
                 }
 
                 List<InventoryNode> links = Client.Inventory.Store.FindAllLinks(assertId);
@@ -2552,7 +2565,7 @@ namespace Radegast
                             }
                             else
                             {
-                                linkNode.Text = ItemLabel((InventoryBase)linkNode.Tag, false);
+                                SetNodeLabel(linkNode, ItemLabel((InventoryBase)linkNode.Tag, false));
                             }
                         }
                     }
