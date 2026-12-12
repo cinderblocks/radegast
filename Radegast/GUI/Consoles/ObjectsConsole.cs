@@ -40,6 +40,7 @@ namespace Radegast
 
         // UI debounce timer to batch redraws when many updates arrive
         private readonly System.Windows.Forms.Timer uiUpdateTimer;
+        private int uiRefreshPending;
 
         private readonly RadegastInstanceForms instance;
         private GridClient client => instance.Client;
@@ -54,6 +55,11 @@ namespace Radegast
 
         public Primitive CurrentPrim { get; private set; } = new Primitive();
 
+        // The object chosen in the list. The virtual list only keeps a selected index, so when the list is sorted
+        // again or objects come and go, the selection is moved back onto this object (KeepSelection)
+        private UUID selectedPrimID = UUID.Zero;
+        private bool keepingSelection;
+
         public ObjectsConsole(RadegastInstanceForms instance)
         {
             InitializeComponent();
@@ -67,12 +73,14 @@ namespace Radegast
             uiUpdateTimer.Tick += (s, a) =>
             {
                 uiUpdateTimer.Stop();
+                uiRefreshPending = 0;
                 try
                 {
                     lock (Prims)
                     {
-                        lstPrims.VirtualListSize = Prims.Count;
+                        SetListSize();
                     }
+                    KeepSelection();
                     lstPrims.Invalidate();
                 }
                 catch { }
@@ -253,10 +261,11 @@ namespace Radegast
                     }
 
                     Prims.Sort(PrimSorter);
-                    lstPrims.VirtualListSize = Prims.Count;
+                    SetListSize();
                 }
 
                 lock (displayNameCache) { displayNameCache.Clear(); }
+                KeepSelection();
                 lstPrims.Invalidate();
                 lblStatus.Text = $"Tracking {Prims.Count} objects.";
             }
@@ -287,12 +296,25 @@ namespace Radegast
 
         private void ScheduleUIRefresh()
         {
-            // If already pending, ensure timer is running; timer tick will perform the refresh on UI thread
-            if (!uiUpdateTimer.Enabled)
+            // Once per batch: the timer tick does the refresh on the UI thread
+            if (Interlocked.Exchange(ref uiRefreshPending, 1) == 1) return;
+
+            // The timer has to be started on the UI thread: started from a network thread (object updates) it
+            // never ticks, and the list stopped refreshing from then on
+            if (InvokeRequired)
             {
-                uiUpdateTimer.Start();
+                try
+                {
+                    BeginInvoke(new MethodInvoker(() => uiUpdateTimer.Start()));
+                }
+                catch (InvalidOperationException)
+                {
+                    uiRefreshPending = 0;
+                }
+                return;
             }
 
+            uiUpdateTimer.Start();
         }
 
         private void propRequester_OnTick(int remaining)
@@ -1007,13 +1029,15 @@ namespace Radegast
             {
                 BeginInvoke(new MethodInvoker(() =>
                 {
-                    lstPrims.VirtualListSize = Prims.Count;
+                    SetListSize();
+                    KeepSelection();
                     lstPrims.Invalidate();
                 }));
             }
             else
             {
-                lstPrims.VirtualListSize = Prims.Count;
+                SetListSize();
+                KeepSelection();
                 lstPrims.Invalidate();
             }
         }
@@ -1078,6 +1102,8 @@ namespace Radegast
 
         private void lstPrims_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (keepingSelection) return;
+
             if (lstPrims.SelectedIndices.Count == 1)
             {
                 lock (Prims)
@@ -1085,6 +1111,7 @@ namespace Radegast
                     try
                     {
                         CurrentPrim = Prims[lstPrims.SelectedIndices[0]];
+                        selectedPrimID = CurrentPrim.ID;
                     }
                     catch
                     {
@@ -1107,8 +1134,67 @@ namespace Radegast
             }
             else
             {
+                selectedPrimID = UUID.Zero;
                 lstChildren.Visible = false;
                 gbxInworld.Enabled = false;
+            }
+        }
+
+        /// <summary>
+        /// Moves the list's selection (and its keyboard focus) back onto the chosen object after the list changed,
+        /// so the highlighted row, what a screen reader reads and what the buttons act on stay the same object.
+        /// If the object has left the list, the selection is cleared.
+        /// </summary>
+        private void KeepSelection()
+        {
+            if (selectedPrimID == UUID.Zero) return;
+
+            int index;
+            lock (Prims)
+            {
+                index = Prims.FindIndex(p => p.ID == selectedPrimID);
+            }
+
+            if (index < 0)
+            {
+                keepingSelection = true;
+                try { lstPrims.SelectedIndices.Clear(); }
+                finally { keepingSelection = false; }
+                selectedPrimID = UUID.Zero;
+                lstChildren.Visible = false;
+                gbxInworld.Enabled = false;
+                return;
+            }
+
+            if (lstPrims.SelectedIndices.Count == 1 && lstPrims.SelectedIndices[0] == index) return;
+
+            keepingSelection = true;
+            try
+            {
+                lstPrims.SelectedIndices.Clear();
+                lstPrims.SelectedIndices.Add(index);
+                lstPrims.FocusedItem = lstPrims.Items[index];
+            }
+            finally
+            {
+                keepingSelection = false;
+            }
+        }
+
+        private void SetListSize()
+        {
+            // Shrinking the list can drop the selection, which isn't the user's doing; KeepSelection sorts it out
+            keepingSelection = true;
+            try
+            {
+                lock (Prims)
+                {
+                    lstPrims.VirtualListSize = Prims.Count;
+                }
+            }
+            finally
+            {
+                keepingSelection = false;
             }
         }
 
@@ -1247,6 +1333,7 @@ namespace Radegast
             {
                 PrimSorter.SortByName = false;
                 lock (Prims) Prims.Sort(PrimSorter);
+                KeepSelection();
                 lstPrims.Invalidate();
             }
         }
@@ -1257,6 +1344,7 @@ namespace Radegast
             {
                 PrimSorter.SortByName = true;
                 lock (Prims) Prims.Sort(PrimSorter);
+                KeepSelection();
                 lstPrims.Invalidate();
             }
         }
