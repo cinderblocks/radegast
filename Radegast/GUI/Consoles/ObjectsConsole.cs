@@ -1180,6 +1180,7 @@ namespace Radegast
                 try { lstPrims.SelectedIndices.Clear(); }
                 finally { keepingSelection = false; }
                 selectedPrimID = UUID.Zero;
+                listedPartsOf = 0;
                 lstChildren.Visible = false;
                 gbxInworld.Enabled = false;
                 return;
