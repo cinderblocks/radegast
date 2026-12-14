@@ -228,8 +228,9 @@ namespace Radegast
                 return null;
             }
 
-            // Allow secondlife protocol directly
-            if (lower.StartsWith("secondlife:")) return trimmed;
+            // Allow secondlife protocol directly, also in its bracketed form with a label
+            // ([secondlife:///app/... label]), which ProcessLink and the URI parser expect as it is
+            if (lower.StartsWith("secondlife:") || lower.StartsWith("[secondlife:")) return trimmed;
 
             // Allow http(s)
             if (lower.StartsWith("http://") || lower.StartsWith("https://"))
