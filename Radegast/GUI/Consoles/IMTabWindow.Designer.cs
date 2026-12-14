@@ -99,6 +99,7 @@ namespace Radegast
             // 
             // toolStrip1
             // 
+            this.toolStrip1.AccessibleName = "Typing status";
             this.toolStrip1.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
             this.toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.tsLblTyping});

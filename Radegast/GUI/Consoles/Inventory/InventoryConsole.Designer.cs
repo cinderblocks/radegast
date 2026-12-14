@@ -171,6 +171,7 @@ namespace Radegast
             // 
             // invTree
             // 
+            this.invTree.AccessibleName = "Inventory";
             this.invTree.AllowDrop = true;
             this.invTree.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(62)))), ((int)(((byte)(62)))), ((int)(((byte)(62)))));
             this.invTree.ContextMenuStrip = this.ctxInv;
@@ -201,6 +202,7 @@ namespace Radegast
             // 
             // tstripInventory
             // 
+            this.tstripInventory.AccessibleName = "Inventory toolbar";
             this.tstripInventory.GripMargin = new System.Windows.Forms.Padding(0);
             this.tstripInventory.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
             this.tstripInventory.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {

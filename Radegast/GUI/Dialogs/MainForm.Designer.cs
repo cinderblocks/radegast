@@ -173,6 +173,7 @@ namespace Radegast
             // 
             // toolStrip1
             // 
+            this.toolStrip1.AccessibleName = "Main toolbar";
             this.toolStrip1.Dock = System.Windows.Forms.DockStyle.None;
             this.toolStrip1.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
             this.toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -778,6 +779,7 @@ namespace Radegast
             // 
             // statusStrip1
             // 
+            this.statusStrip1.AccessibleName = "Status";
             this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.tlblLoginName,
             this.tlblMoneyBalance,
