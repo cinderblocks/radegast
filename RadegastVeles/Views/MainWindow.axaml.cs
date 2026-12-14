@@ -135,6 +135,13 @@ public partial class MainWindow : Window
         _pluginManagerWindow?.Close();
         _pluginManagerWindow = null;
 
+        // A disconnect earlier in this session may have left a reconnect countdown running
+        // independently of this window. Logging out (or any other force-close) must stop it -
+        // otherwise it keeps a live reference to this session's NetCom/GridClient and can fire
+        // an untracked Login() well after the session was torn down (#249).
+        _reconnectWindow?.Close();
+        _reconnectWindow = null;
+
         // Re-dock any detached panels so their controls are released properly. The app is
         // shutting down, so suppress Scene Viewer's usual "reopen docked" reaction to its
         // floating window closing.

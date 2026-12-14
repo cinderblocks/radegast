@@ -49,4 +49,14 @@ public partial class ReconnectWindow : Window
         ReturnToLoginRequested?.Invoke(this, EventArgs.Empty);
         Close();
     }
+
+    // Stops the countdown no matter how this window closes - including the owning MainWindow
+    // force-closing it on logout, which is this window's own Close() call, not a user action
+    // routed through Reconnect()/ReturnToLogin()/CancelAutoReconnect() above. Without this the
+    // timer survives the close and fires Login() later against an already-disposed session.
+    protected override void OnClosed(EventArgs e)
+    {
+        (DataContext as ReconnectViewModel)?.Cancel();
+        base.OnClosed(e);
+    }
 }

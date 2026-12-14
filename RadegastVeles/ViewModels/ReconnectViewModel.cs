@@ -137,6 +137,19 @@ public partial class ReconnectViewModel : ObservableObject
         _instance.GlobalSettings["auto_reconnect"] = OSD.FromBoolean(false);
     }
 
+    /// <summary>
+    /// Stops the countdown/reconnect attempt and detaches from NetCom, without touching the
+    /// auto_reconnect setting. Must be called whenever this window is torn down from outside
+    /// (e.g. the owning session logged out) - otherwise the countdown timer keeps running
+    /// against a NetCom/GridClient whose session was already disposed, and eventually fires an
+    /// untracked Login() call that nothing is listening for (a silent, orphaned duplicate login).
+    /// </summary>
+    public void Cancel()
+    {
+        StopCountdown();
+        Cleanup();
+    }
+
     private void NetCom_ClientLoginStatus(object? sender, LoginProgressEventArgs e)
     {
         // FailReason can still read "mfa_challenge" on later progress events of the token retry,
