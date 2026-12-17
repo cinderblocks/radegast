@@ -26,8 +26,11 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Input;
+using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
+using Avalonia.VisualTree;
 using LibreMetaverse;
+using Radegast.Veles.Controls;
 using Radegast.Veles.Core;
 using Radegast.Veles.Plugins;
 using Radegast.Veles.PluginApi;
@@ -426,6 +429,32 @@ public partial class MainWindow : Window
             return;
         }
 
+        // Ctrl+Shift+1 — Land Info (Legacy parity, fixes #136: the editor already exists,
+        // it just had no keyboard shortcut like Legacy's Region/Parcel console does)
+        if (key == Key.D1 && mod == (KeyModifiers.Control | KeyModifiers.Shift))
+        {
+            _session.Instance.ShowLandProfile();
+            e.Handled = true;
+            return;
+        }
+
+        // Ctrl+Shift+N — jump to the waiting notification, if any (Legacy parity)
+        if (key == Key.N && mod == (KeyModifiers.Control | KeyModifiers.Shift))
+        {
+            FocusNotificationOverlay();
+            e.Handled = true;
+            return;
+        }
+
+        // Ctrl+G — teleport/map to a SLURL on the clipboard, or the map at your current
+        // position if the clipboard doesn't hold one (Legacy parity)
+        if (key == Key.G && mod == KeyModifiers.Control)
+        {
+            _ = GotoClipboardSlurlOrCurrentLocationAsync();
+            e.Handled = true;
+            return;
+        }
+
         // Alt+1-7 — Legacy's tab-switch shortcuts (#234). Legacy's Alt+8/Alt+9 (Media/Voice)
         // have no equivalent tab in Veles and are intentionally left unbound.
         if (mod == KeyModifiers.Alt)
@@ -478,6 +507,26 @@ public partial class MainWindow : Window
     private void OnHideClick(object? sender, RoutedEventArgs e)
     {
         Hide();
+    }
+
+    private void FocusNotificationOverlay()
+    {
+        if (!_vm.Notifications.IsVisible) return;
+        this.GetVisualDescendants().OfType<ScriptDialogOverlay>().FirstOrDefault()?.FocusNotification();
+    }
+
+    private async System.Threading.Tasks.Task GotoClipboardSlurlOrCurrentLocationAsync()
+    {
+        var text = Clipboard != null ? await Clipboard.TryGetTextAsync() : null;
+        if (!string.IsNullOrWhiteSpace(text) && SlUriParser.UrlRegex.IsMatch(text))
+        {
+            ChatLinkHelper.ExecuteLink(text.Trim(), _session.Instance);
+        }
+        else
+        {
+            _vm.ShowTab(2); // World Map
+            _vm.Map.GoToMyPositionCommand.Execute(null);
+        }
     }
 
     private void OnClientDisconnected(object? sender, DisconnectedEventArgs e)

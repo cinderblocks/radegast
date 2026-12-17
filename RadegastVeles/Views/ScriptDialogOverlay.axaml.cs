@@ -27,4 +27,11 @@ public partial class ScriptDialogOverlay : UserControl
     {
         InitializeComponent();
     }
+
+    /// <summary>
+    /// Moves keyboard focus onto the notification card itself (Ctrl+Shift+N), reading its full
+    /// title/subtitle/message via <c>NotificationRoot</c>'s AutomationProperties.Name, same as
+    /// Legacy's Ctrl+Shift+N - then Tab proceeds naturally into its buttons from there.
+    /// </summary>
+    public void FocusNotification() => NotificationRoot.Focus();
 }
