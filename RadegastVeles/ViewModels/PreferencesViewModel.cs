@@ -530,6 +530,9 @@ public partial class PreferencesViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     private bool _accessibilityAnnounceNotifications = true;
 
+    [ObservableProperty]
+    private bool _accessibilityAnnounceTextEditing = true;
+
     /// <summary>What the screen-reader backend plugin registry currently reports, for display
     /// only - re-evaluated each time the Preferences window asks, not kept in sync live.</summary>
     public string ScreenReaderBackendStatus
@@ -871,6 +874,7 @@ public partial class PreferencesViewModel : ObservableObject, IDisposable
         AccessibilityAnnounceIms = s["accessibility_announce_ims"].Type != OSDType.Unknown ? s["accessibility_announce_ims"].AsBoolean() : true;
         AccessibilityAnnounceGroupIms = s["accessibility_announce_group_ims"].Type != OSDType.Unknown ? s["accessibility_announce_group_ims"].AsBoolean() : true;
         AccessibilityAnnounceNotifications = s["accessibility_announce_notifications"].Type != OSDType.Unknown ? s["accessibility_announce_notifications"].AsBoolean() : true;
+        AccessibilityAnnounceTextEditing = s["accessibility_announce_text_editing"].Type != OSDType.Unknown ? s["accessibility_announce_text_editing"].AsBoolean() : true;
 
         // Local notifications
         FriendsNotificationHighlight = s["friends_notification_highlight"].Type != OSDType.Unknown ? s["friends_notification_highlight"].AsBoolean() : true;
@@ -1067,6 +1071,7 @@ public partial class PreferencesViewModel : ObservableObject, IDisposable
         s["accessibility_announce_ims"] = OSD.FromBoolean(AccessibilityAnnounceIms);
         s["accessibility_announce_group_ims"] = OSD.FromBoolean(AccessibilityAnnounceGroupIms);
         s["accessibility_announce_notifications"] = OSD.FromBoolean(AccessibilityAnnounceNotifications);
+        s["accessibility_announce_text_editing"] = OSD.FromBoolean(AccessibilityAnnounceTextEditing);
 
         // Local notifications
         s["friends_notification_highlight"] = OSD.FromBoolean(FriendsNotificationHighlight);

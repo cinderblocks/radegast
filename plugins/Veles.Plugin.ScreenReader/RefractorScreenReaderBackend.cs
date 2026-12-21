@@ -79,7 +79,7 @@ internal sealed class RefractorScreenReaderBackend : IScreenReaderBackend, IDisp
             bool interrupt = priority == AnnouncementPriority.Urgent;
             try
             {
-                _current.Output(text, interrupt);
+                Deliver(_current, text, kind, interrupt);
             }
             catch (PrismException ex)
             {
@@ -91,7 +91,7 @@ internal sealed class RefractorScreenReaderBackend : IScreenReaderBackend, IDisp
 
                 try
                 {
-                    _current.Output(text, interrupt);
+                    Deliver(_current, text, kind, interrupt);
                 }
                 catch (PrismException retryEx)
                 {
@@ -100,6 +100,14 @@ internal sealed class RefractorScreenReaderBackend : IScreenReaderBackend, IDisp
                 }
             }
         }
+    }
+
+    // Output is speech and braille together. As a braille message, each character moved over would
+    // cover the text box the display is showing, so those are only spoken.
+    private static void Deliver(Backend backend, string text, AnnouncementKind kind, bool interrupt)
+    {
+        if (kind == AnnouncementKind.TextEditing) backend.Speak(text, interrupt);
+        else backend.Output(text, interrupt);
     }
 
     // Must be called with _gate held. Never throws - a failed resolve just leaves _current null,
