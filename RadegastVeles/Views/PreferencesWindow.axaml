@@ -256,6 +256,10 @@
                                   IsChecked="{Binding AccessibilityAnnounceNotifications}"
                                   IsEnabled="{Binding AccessibilityAnnounceToScreenReader}"
                                   AutomationProperties.Name="Announce notifications" />
+                        <CheckBox Content="Letters, words and lines as I move through a text box"
+                                  IsChecked="{Binding AccessibilityAnnounceTextEditing}"
+                                  IsEnabled="{Binding AccessibilityAnnounceToScreenReader}"
+                                  AutomationProperties.Name="Announce letters, words and lines as I move through a text box" />
                         <TextBlock Text="{Binding ScreenReaderBackendStatus}"
                                    Foreground="{DynamicResource VelesMutedForeground}" FontStyle="Italic"
                                    Margin="{DynamicResource GutterTop6}" />

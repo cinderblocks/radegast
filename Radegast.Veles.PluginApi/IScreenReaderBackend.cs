@@ -19,8 +19,9 @@
 
 namespace Radegast.Veles.PluginApi;
 
-/// <summary>What kind of event an announcement came from.</summary>
-public enum AnnouncementKind { Chat, PersonalIM, GroupIM, ConferenceIM, Notification }
+/// <summary>What kind of event an announcement came from. <see cref="TextEditing"/> is what the caret
+/// landed on in a text box: best spoken only, since a braille display is showing the text box.</summary>
+public enum AnnouncementKind { Chat, PersonalIM, GroupIM, ConferenceIM, Notification, TextEditing }
 
 /// <summary>How urgently an announcement should be delivered.</summary>
 public enum AnnouncementPriority { Normal, Urgent }

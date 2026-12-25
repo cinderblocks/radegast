@@ -121,7 +121,8 @@ windows and panels:
 **Grids**, and **Advanced**. General covers chat logging, auto-reconnect,
 look-at privacy, and radar history. Accessibility controls whether
 incoming nearby chat, personal IMs, group and conference IMs, and
-notifications are read out through your screen reader (this needs the
+notifications are read out through your screen reader, and letters,
+words and lines as you move through a text box (this needs the
 [Screen Reader plugin](PluginCatalog.md#screen-reader)). The rest are
 scoped to what their name suggests. Plugins can add tabs of their own
 after these nine.

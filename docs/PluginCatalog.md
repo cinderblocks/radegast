@@ -318,6 +318,9 @@ Automation on Windows, VoiceOver on macOS, and others where available.
 What gets read out is set in **Preferences → Accessibility**: turn on
 **Read incoming text out through my screen reader**, then choose any of
 nearby chat, personal IMs, group and conference IMs, and notifications.
+There, too, is the setting for hearing letters, words and lines as you
+move through a text box with the arrow keys, which screen readers can't
+read there by themselves yet.
 That tab also shows which backend is in use.
 
 The plugin adds its own **Preferences → Screen Reader** tab, which shows

@@ -37,12 +37,16 @@ public sealed class ScreenReaderAnnouncer : IDisposable
 {
     private readonly RadegastInstanceAvalonia _instance;
     private readonly PluginManager _pluginManager;
+    private readonly TextBoxEcho _textBoxEcho;
 
     public ScreenReaderAnnouncer(RadegastInstanceAvalonia instance, PluginManager pluginManager)
     {
         _instance = instance;
         _pluginManager = pluginManager;
         _instance.NotificationReceived += Instance_NotificationReceived;
+        // Each one interrupts the last, so holding an arrow key down doesn't build a queue.
+        _textBoxEcho = new TextBoxEcho(() => IsEnabled("accessibility_announce_text_editing"),
+            text => Deliver(text, AnnouncementKind.TextEditing, AnnouncementPriority.Urgent));
     }
 
     /// <summary>Call after a line has passed all display filtering and is about to be shown
@@ -117,11 +121,14 @@ public sealed class ScreenReaderAnnouncer : IDisposable
 
     private void Dispatch(string text, AnnouncementKind kind, AnnouncementPriority priority)
     {
+        // Links are read the way the chat shows them (Legacy's #213 did the same with SpeakableText).
+        Deliver(ChatLinkHelper.ToSpeakableText(text, _instance), kind, priority);
+    }
+
+    private void Deliver(string text, AnnouncementKind kind, AnnouncementPriority priority)
+    {
         var backend = _pluginManager.ActiveScreenReaderBackend;
         if (backend == null) return;
-
-        // Links are read the way the chat shows them (Legacy's #213 did the same with SpeakableText).
-        text = ChatLinkHelper.ToSpeakableText(text, _instance);
 
         try { backend.Announce(text, kind, priority); }
         catch (Exception ex) { Logger.Debug($"Screen-reader backend '{backend.Name}' threw while announcing.", ex); }
@@ -130,5 +137,6 @@ public sealed class ScreenReaderAnnouncer : IDisposable
     public void Dispose()
     {
         _instance.NotificationReceived -= Instance_NotificationReceived;
+        _textBoxEcho.Dispose();
     }
 }
