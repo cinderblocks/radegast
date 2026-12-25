@@ -22,7 +22,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="12.2.0">
+    <PackageReference Include="Avalonia" Version="12.2.2">
       <Private>false</Private>
       <ExcludeAssets>runtime</ExcludeAssets>
     </PackageReference>
