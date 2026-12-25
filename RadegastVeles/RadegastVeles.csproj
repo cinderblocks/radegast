@@ -71,7 +71,7 @@
     <PackageReference Include="CoreJ2K.Avalonia" Version="2.4.2.112" />
     <PackageReference Include="BCnEncoder.Net" Version="2.3.0" />
     <PackageReference Include="NVorbis" Version="0.10.5" />
-    <PackageReference Include="Refractor" Version="0.1.0" />
+    <PackageReference Include="Refractor" Version="0.2.0" />
     <PackageReference Include="SharpCompress" Version="1.0.0" />
     <PackageReference Include="Silk.NET.Vulkan" Version="2.23.0" />
     <PackageReference Include="Silk.NET.Vulkan.Extensions.KHR" Version="2.23.0" />

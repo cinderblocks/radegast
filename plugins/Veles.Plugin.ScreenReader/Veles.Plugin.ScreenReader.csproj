@@ -18,7 +18,7 @@
     <PackageReference Include="Avalonia" Version="12.2.0">
       <ExcludeAssets>runtime</ExcludeAssets>
     </PackageReference>
-    <PackageReference Include="Refractor" Version="0.1.0">
+    <PackageReference Include="Refractor" Version="0.2.0">
       <ExcludeAssets>runtime</ExcludeAssets>
     </PackageReference>
     <ProjectReference Include="..\..\Radegast.Veles.PluginApi\Radegast.Veles.PluginApi.csproj">
