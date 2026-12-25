@@ -61,13 +61,13 @@
     <PackageReference Include="Material.Icons.Avalonia" Version="3.0.2" />
     <PackageReference Include="NetSparkleUpdater.SparkleUpdater" Version="3.1.0" />
     <PackageReference Include="NetSparkleUpdater.UI.Avalonia" Version="3.1.0" />
-    <PackageReference Include="org.k2fsa.sherpa.onnx" Version="2.0.3" />
-    <PackageReference Include="org.k2fsa.sherpa.onnx.runtime.win-x64" Version="2.0.3" />
-    <PackageReference Include="org.k2fsa.sherpa.onnx.runtime.win-arm64" Version="2.0.3" />
-    <PackageReference Include="org.k2fsa.sherpa.onnx.runtime.linux-x64" Version="2.0.3" />
-    <PackageReference Include="org.k2fsa.sherpa.onnx.runtime.linux-arm64" Version="2.0.3" />
-    <PackageReference Include="org.k2fsa.sherpa.onnx.runtime.osx-x64" Version="2.0.3" />
-    <PackageReference Include="org.k2fsa.sherpa.onnx.runtime.osx-arm64" Version="2.0.3" />
+    <PackageReference Include="org.k2fsa.sherpa.onnx" Version="2.0.4" />
+    <PackageReference Include="org.k2fsa.sherpa.onnx.runtime.win-x64" Version="2.0.4" />
+    <PackageReference Include="org.k2fsa.sherpa.onnx.runtime.win-arm64" Version="2.0.4" />
+    <PackageReference Include="org.k2fsa.sherpa.onnx.runtime.linux-x64" Version="2.0.4" />
+    <PackageReference Include="org.k2fsa.sherpa.onnx.runtime.linux-arm64" Version="2.0.4" />
+    <PackageReference Include="org.k2fsa.sherpa.onnx.runtime.osx-x64" Version="2.0.4" />
+    <PackageReference Include="org.k2fsa.sherpa.onnx.runtime.osx-arm64" Version="2.0.4" />
     <PackageReference Include="CoreJ2K.Avalonia" Version="2.4.2.112" />
     <PackageReference Include="BCnEncoder.Net" Version="2.3.0" />
     <PackageReference Include="NVorbis" Version="0.10.5" />
