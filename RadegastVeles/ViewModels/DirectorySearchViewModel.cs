@@ -870,22 +870,38 @@ public partial class DirectorySearchViewModel : ObservableObject, IDisposable
 public record PersonResult(UUID AgentID, string FirstName, string LastName)
 {
     public string FullName => $"{FirstName} {LastName}";
+
+    /// <summary>Row-level UIA Name, bound onto the ListBoxItem CONTAINER in
+    /// DirectorySearchPanel.axaml (fixes a static "Person name" string read for every row).</summary>
+    public string AccessibleName => FullName;
 }
 
 public record PlaceResult(UUID ParcelID, string Name, float Dwell, bool ForSale)
 {
     public string DwellDisplay => $"Traffic: {(int)Dwell:N0}";
     public string ForSaleDisplay => ForSale ? "For Sale" : string.Empty;
+
+    /// <summary>Row-level UIA Name, bound onto the ListBoxItem CONTAINER in
+    /// DirectorySearchPanel.axaml (fixes static labels read for every row instead of content).</summary>
+    public string AccessibleName => ForSale ? $"{Name}, {DwellDisplay}, {ForSaleDisplay}" : $"{Name}, {DwellDisplay}";
 }
 
 public record GroupResult(UUID GroupID, string Name, int Members)
 {
     public string MembersDisplay => $"{Members:N0} members";
+
+    /// <summary>Row-level UIA Name, bound onto the ListBoxItem CONTAINER in
+    /// DirectorySearchPanel.axaml (fixes static labels read for every row instead of content).</summary>
+    public string AccessibleName => $"{Name}, {MembersDisplay}";
 }
 
 public record EventResult(uint EventID, string Name, string Date, uint UnixTime)
 {
     public string DisplayDate => string.IsNullOrEmpty(Date) ? string.Empty : Date;
+
+    /// <summary>Row-level UIA Name, bound onto the ListBoxItem CONTAINER in
+    /// DirectorySearchPanel.axaml (fixes static labels read for every row instead of content).</summary>
+    public string AccessibleName => string.IsNullOrEmpty(DisplayDate) ? Name : $"{Name}, {DisplayDate}";
 }
 
 public record ClassifiedResult(UUID ClassifiedID, string Name, int Price, DateTime CreationDate)
@@ -894,6 +910,10 @@ public record ClassifiedResult(UUID ClassifiedID, string Name, int Price, DateTi
     public string CreatedDisplay => CreationDate == default
         ? string.Empty
         : $"Posted {CreationDate:MMM d, yyyy}";
+
+    /// <summary>Row-level UIA Name, bound onto the ListBoxItem CONTAINER in
+    /// DirectorySearchPanel.axaml (fixes static labels read for every row instead of content).</summary>
+    public string AccessibleName => $"{Name}, {PriceDisplay}";
 }
 
 public record LandSaleResult(UUID ParcelID, string Name, int ActualArea, int SalePrice, bool Auction)
@@ -903,4 +923,10 @@ public record LandSaleResult(UUID ParcelID, string Name, int ActualArea, int Sal
     public string PricePerMeterDisplay => ActualArea > 0 && !Auction && SalePrice > 0
         ? $"L${(double)SalePrice / ActualArea:F1}/sqm"
         : string.Empty;
+
+    /// <summary>Row-level UIA Name, bound onto the ListBoxItem CONTAINER in
+    /// DirectorySearchPanel.axaml (fixes static labels read for every row instead of content).</summary>
+    public string AccessibleName => string.IsNullOrEmpty(PricePerMeterDisplay)
+        ? $"{Name}, {PriceDisplay}, {AreaDisplay}"
+        : $"{Name}, {PriceDisplay}, {PricePerMeterDisplay}, {AreaDisplay}";
 }

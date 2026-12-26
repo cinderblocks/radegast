@@ -273,6 +273,16 @@
                                 <ListBox ItemsSource="{Binding Roles}"
                                          SelectedItem="{Binding SelectedRole}"
                                          AutomationProperties.Name="Role list">
+                                    <!-- UIA exposes the ListBoxItem CONTAINER as the "list item"
+                                         node a screen reader enumerates; neither TextBlock below
+                                         has a name of its own to fall back on (same fix shape as
+                                         #217/#236). -->
+                                    <ListBox.ItemContainerTheme>
+                                        <ControlTheme TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                                                      x:DataType="vm:GroupRoleEntry">
+                                            <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                                        </ControlTheme>
+                                    </ListBox.ItemContainerTheme>
                                     <ListBox.ItemTemplate>
                                         <DataTemplate x:DataType="vm:GroupRoleEntry">
                                             <StackPanel>
@@ -376,12 +386,20 @@
                         <ListBox ItemsSource="{Binding Notices}"
                                  SelectedItem="{Binding SelectedNotice}"
                                  AutomationProperties.Name="Notice list">
+                            <!-- UIA exposes the ListBoxItem CONTAINER as the "list item" node a
+                                 screen reader enumerates; naming the subject alone named only
+                                 that content, not the container (same fix shape as #217/#236). -->
+                            <ListBox.ItemContainerTheme>
+                                <ControlTheme TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                                              x:DataType="vm:GroupNoticeEntry">
+                                    <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                                </ControlTheme>
+                            </ListBox.ItemContainerTheme>
                             <ListBox.ItemTemplate>
                                 <DataTemplate x:DataType="vm:GroupNoticeEntry">
                                     <StackPanel Margin="{DynamicResource RowInset2}">
                                         <TextBlock Text="{Binding Subject}" FontWeight="SemiBold"
-                                                   TextTrimming="CharacterEllipsis"
-                                                   AutomationProperties.Name="{Binding Subject}" />
+                                                   TextTrimming="CharacterEllipsis" />
                                         <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingS}" Opacity="0.6">
                                             <TextBlock Text="{Binding FromName}" FontSize="10" />
                                             <TextBlock Text="{Binding Date}" FontSize="10" />
@@ -482,11 +500,19 @@
                     <ListBox ItemsSource="{Binding BannedMembers}"
                              SelectedItem="{Binding SelectedBanEntry}"
                              AutomationProperties.Name="Banned members list">
+                        <!-- UIA exposes the ListBoxItem CONTAINER as the "list item" node a
+                             screen reader enumerates; naming the member alone named only that
+                             content, not the container (same fix shape as #217/#236). -->
+                        <ListBox.ItemContainerTheme>
+                            <ControlTheme TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                                          x:DataType="vm:GroupBanEntry">
+                                <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                            </ControlTheme>
+                        </ListBox.ItemContainerTheme>
                         <ListBox.ItemTemplate>
                             <DataTemplate x:DataType="vm:GroupBanEntry">
                                 <Grid ColumnDefinitions="*,80,Auto" Margin="{DynamicResource ListItemMarginTight}">
-                                    <TextBlock Grid.Column="0" Text="{Binding Name}" VerticalAlignment="Center"
-                                               AutomationProperties.Name="{Binding Name}" />
+                                    <TextBlock Grid.Column="0" Text="{Binding Name}" VerticalAlignment="Center" />
                                     <TextBlock Grid.Column="1" Text="{Binding BanDate}" FontSize="11" Opacity="0.6"
                                                VerticalAlignment="Center" />
                                     <Button Grid.Column="2" Content="Unban"

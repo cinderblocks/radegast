@@ -823,11 +823,18 @@ public partial class GroupProfileViewModel : ObservableObject, IDisposable, ICha
 public partial class GroupRoleEntry : ObservableObject
 {
     public UUID RoleID { get; }
+    [NotifyPropertyChangedFor(nameof(AccessibleName))]
     [ObservableProperty] private string _name;
     [ObservableProperty] private string _title;
     [ObservableProperty] private string _description;
     public GroupPowers Powers { get; set; }
+    [NotifyPropertyChangedFor(nameof(AccessibleName))]
     [ObservableProperty] private int _memberCount;
+
+    /// <summary>Row-level UIA Name, bound onto the ListBoxItem CONTAINER in
+    /// GroupProfilePanel.axaml's Roles sub-tab (same fix shape as #217/#236: neither
+    /// TextBlock in that row has a name of its own to fall back on).</summary>
+    public string AccessibleName => $"{Name}, {MemberCount} members";
 
     public GroupRoleEntry(UUID roleId, string name, string title, string description, GroupPowers powers, int memberCount)
     {
@@ -855,6 +862,18 @@ public partial class GroupPowerEntry : ObservableObject
 
 public record GroupTitleEntry(UUID RoleID, string Title, bool IsSelected);
 public record GroupMemberEntry(UUID AgentID, string Name, string Title);
-public record GroupNoticeEntry(UUID NoticeID, string Subject, string FromName, string Date);
-public record GroupBanEntry(UUID Id, string Name, string BanDate);
+public record GroupNoticeEntry(UUID NoticeID, string Subject, string FromName, string Date)
+{
+    /// <summary>Row-level UIA Name, bound onto the ListBoxItem CONTAINER in
+    /// GroupProfilePanel.axaml's Notices sub-tab (same fix shape as #217/#236: naming only
+    /// Subject left a screen reader with no name for FromName/Date).</summary>
+    public string AccessibleName => $"{Subject}, from {FromName}, {Date}";
+}
+public record GroupBanEntry(UUID Id, string Name, string BanDate)
+{
+    /// <summary>Row-level UIA Name, bound onto the ListBoxItem CONTAINER in
+    /// GroupProfilePanel.axaml's Banned sub-tab (same fix shape as #217/#236: naming only
+    /// Name left a screen reader with no name for BanDate).</summary>
+    public string AccessibleName => $"{Name}, banned {BanDate}";
+}
 public record GroupRoleMemberEntry(UUID AgentID, string Name);

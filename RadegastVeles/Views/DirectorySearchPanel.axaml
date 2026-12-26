@@ -79,10 +79,19 @@
                          SelectedItem="{Binding SelectedPerson}"
                          Height="350" Background="Transparent"
                          AutomationProperties.Name="People results">
+                    <!-- The Name below used to be the static literal "Person name" on every
+                         row; bind the real name onto the ListBoxItem CONTAINER instead
+                         (same fix shape as #217/#236). -->
+                    <ListBox.ItemContainerTheme>
+                        <ControlTheme TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                                      x:DataType="vm:PersonResult">
+                            <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                        </ControlTheme>
+                    </ListBox.ItemContainerTheme>
                     <ListBox.ItemTemplate>
                         <DataTemplate x:DataType="vm:PersonResult">
                             <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetL}" Margin="{DynamicResource GutterBottom4}">
-                                <TextBlock Text="{Binding FullName}" AutomationProperties.Name="Person name" />
+                                <TextBlock Text="{Binding FullName}" />
                             </Border>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
@@ -146,19 +155,25 @@
                          SelectedItem="{Binding SelectedPlace}"
                          Height="330" Background="Transparent"
                          AutomationProperties.Name="Places results">
+                    <!-- The Names below used to be static literals on every row; bind the
+                         real content onto the ListBoxItem CONTAINER instead (same fix shape
+                         as #217/#236). -->
+                    <ListBox.ItemContainerTheme>
+                        <ControlTheme TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                                      x:DataType="vm:PlaceResult">
+                            <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                        </ControlTheme>
+                    </ListBox.ItemContainerTheme>
                     <ListBox.ItemTemplate>
                         <DataTemplate x:DataType="vm:PlaceResult">
                             <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetL}" Margin="{DynamicResource GutterBottom4}">
                                 <StackPanel Spacing="{DynamicResource SpacingXXS}">
-                                    <TextBlock Text="{Binding Name}" FontWeight="Bold"
-                                               AutomationProperties.Name="Place name" />
+                                    <TextBlock Text="{Binding Name}" FontWeight="Bold" />
                                     <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingM}">
-                                        <TextBlock Text="{Binding DwellDisplay}" FontSize="11" Opacity="0.7"
-                                                   AutomationProperties.Name="Dwell traffic" />
+                                        <TextBlock Text="{Binding DwellDisplay}" FontSize="11" Opacity="0.7" />
                                         <TextBlock Text="{Binding ForSaleDisplay}" FontSize="11"
                                                    Foreground="Gold"
-                                                   IsVisible="{Binding ForSale}"
-                                                   AutomationProperties.Name="For sale" />
+                                                   IsVisible="{Binding ForSale}" />
                                     </StackPanel>
                                 </StackPanel>
                             </Border>
@@ -219,14 +234,21 @@
                          SelectedItem="{Binding SelectedGroup}"
                          Height="330" Background="Transparent"
                          AutomationProperties.Name="Groups results">
+                    <!-- The Names below used to be static literals on every row; bind the
+                         real content onto the ListBoxItem CONTAINER instead (same fix shape
+                         as #217/#236). -->
+                    <ListBox.ItemContainerTheme>
+                        <ControlTheme TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                                      x:DataType="vm:GroupResult">
+                            <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                        </ControlTheme>
+                    </ListBox.ItemContainerTheme>
                     <ListBox.ItemTemplate>
                         <DataTemplate x:DataType="vm:GroupResult">
                             <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetL}" Margin="{DynamicResource GutterBottom4}">
                                 <StackPanel Spacing="{DynamicResource SpacingXXS}">
-                                    <TextBlock Text="{Binding Name}" FontWeight="Bold"
-                                               AutomationProperties.Name="Group name" />
-                                    <TextBlock Text="{Binding MembersDisplay}" FontSize="11" Opacity="0.7"
-                                               AutomationProperties.Name="Member count" />
+                                    <TextBlock Text="{Binding Name}" FontWeight="Bold" />
+                                    <TextBlock Text="{Binding MembersDisplay}" FontSize="11" Opacity="0.7" />
                                 </StackPanel>
                             </Border>
                         </DataTemplate>
@@ -298,14 +320,21 @@
                          SelectedItem="{Binding SelectedEvent}"
                          Height="300" Background="Transparent"
                          AutomationProperties.Name="Events results">
+                    <!-- The Names below used to be static literals on every row; bind the
+                         real content onto the ListBoxItem CONTAINER instead (same fix shape
+                         as #217/#236). -->
+                    <ListBox.ItemContainerTheme>
+                        <ControlTheme TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                                      x:DataType="vm:EventResult">
+                            <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                        </ControlTheme>
+                    </ListBox.ItemContainerTheme>
                     <ListBox.ItemTemplate>
                         <DataTemplate x:DataType="vm:EventResult">
                             <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetL}" Margin="{DynamicResource GutterBottom4}">
                                 <StackPanel Spacing="{DynamicResource SpacingXXS}">
-                                    <TextBlock Text="{Binding Name}" FontWeight="Bold"
-                                               AutomationProperties.Name="Event name" />
-                                    <TextBlock Text="{Binding DisplayDate}" FontSize="11" Opacity="0.7"
-                                               AutomationProperties.Name="Event date" />
+                                    <TextBlock Text="{Binding Name}" FontWeight="Bold" />
+                                    <TextBlock Text="{Binding DisplayDate}" FontSize="11" Opacity="0.7" />
                                 </StackPanel>
                             </Border>
                         </DataTemplate>
@@ -360,16 +389,23 @@
                          SelectedItem="{Binding SelectedClassified}"
                          Height="330" Background="Transparent"
                          AutomationProperties.Name="Classifieds results">
+                    <!-- The Names below used to be static literals on every row; bind the
+                         real content onto the ListBoxItem CONTAINER instead (same fix shape
+                         as #217/#236). -->
+                    <ListBox.ItemContainerTheme>
+                        <ControlTheme TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                                      x:DataType="vm:ClassifiedResult">
+                            <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                        </ControlTheme>
+                    </ListBox.ItemContainerTheme>
                     <ListBox.ItemTemplate>
                         <DataTemplate x:DataType="vm:ClassifiedResult">
                             <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetL}" Margin="{DynamicResource GutterBottom4}">
                                 <Grid ColumnDefinitions="*,Auto">
-                                    <TextBlock Grid.Column="0" Text="{Binding Name}" FontWeight="Bold"
-                                               AutomationProperties.Name="Classified name" />
+                                    <TextBlock Grid.Column="0" Text="{Binding Name}" FontWeight="Bold" />
                                     <TextBlock Grid.Column="1" Text="{Binding PriceDisplay}"
                                                Foreground="Gold" FontSize="12" HorizontalAlignment="Right"
-                                               VerticalAlignment="Center"
-                                               AutomationProperties.Name="Classified price" />
+                                               VerticalAlignment="Center" />
                                 </Grid>
                             </Border>
                         </DataTemplate>
@@ -452,25 +488,30 @@
                          SelectedItem="{Binding SelectedLandSale}"
                          Height="300" Background="Transparent"
                          AutomationProperties.Name="Land sales results">
+                    <!-- The Names below used to be static literals on every row; bind the
+                         real content onto the ListBoxItem CONTAINER instead (same fix shape
+                         as #217/#236). -->
+                    <ListBox.ItemContainerTheme>
+                        <ControlTheme TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                                      x:DataType="vm:LandSaleResult">
+                            <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                        </ControlTheme>
+                    </ListBox.ItemContainerTheme>
                     <ListBox.ItemTemplate>
                         <DataTemplate x:DataType="vm:LandSaleResult">
                             <Border Background="#18FFFFFF" CornerRadius="6" Padding="{DynamicResource PanelInsetL}" Margin="{DynamicResource GutterBottom4}">
                                 <Grid ColumnDefinitions="*,Auto,Auto">
                                     <TextBlock Grid.Column="0" Text="{Binding Name}" FontWeight="Bold"
-                                               VerticalAlignment="Center"
-                                               AutomationProperties.Name="Parcel name" />
+                                               VerticalAlignment="Center" />
                                     <StackPanel Grid.Column="1" Spacing="{DynamicResource SpacingXXS}" HorizontalAlignment="Right"
                                                 Margin="8,0">
                                         <TextBlock Text="{Binding PriceDisplay}" Foreground="Gold"
-                                                   FontSize="12" HorizontalAlignment="Right"
-                                                   AutomationProperties.Name="Sale price" />
+                                                   FontSize="12" HorizontalAlignment="Right" />
                                         <TextBlock Text="{Binding PricePerMeterDisplay}" Opacity="0.7"
-                                                   FontSize="11" HorizontalAlignment="Right"
-                                                   AutomationProperties.Name="Price per meter" />
+                                                   FontSize="11" HorizontalAlignment="Right" />
                                     </StackPanel>
                                     <TextBlock Grid.Column="2" Text="{Binding AreaDisplay}"
-                                               Opacity="0.7" FontSize="12" VerticalAlignment="Center"
-                                               AutomationProperties.Name="Parcel area" />
+                                               Opacity="0.7" FontSize="12" VerticalAlignment="Center" />
                                 </Grid>
                             </Border>
                         </DataTemplate>
