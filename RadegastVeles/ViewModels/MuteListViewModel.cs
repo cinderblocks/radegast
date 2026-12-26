@@ -28,7 +28,12 @@ using Radegast.Veles.Core;
 
 namespace Radegast.Veles.ViewModels;
 
-public record MuteEntryItem(string TypeLabel, string Name, UUID Id, MuteEntry Entry);
+public record MuteEntryItem(string TypeLabel, string Name, UUID Id, MuteEntry Entry)
+{
+    /// <summary>One coherent string for the whole row's UIA Name, bound onto the ListBoxItem
+    /// CONTAINER in MuteListPanel.axaml's ItemContainerTheme (same fix shape as #217/#236).</summary>
+    public string AccessibleName => $"{TypeLabel} {Name}";
+}
 
 public partial class MuteListViewModel : ObservableObject, IDisposable
 {

@@ -313,6 +313,15 @@ public class ObjectContentItem
         }
     }
 
+    /// <summary>
+    /// One coherent string for the whole row's UIA Name, bound onto the ListBoxItem CONTAINER
+    /// in ObjectContentsPanel.axaml's ItemContainerTheme, not onto any one element inside the
+    /// row (same fix shape as #217/#236: the icon, name and type label were each named on
+    /// their own, and the permission badges control named itself with the static "Item
+    /// permissions" regardless of row, leaving a screen reader with no single name per item).
+    /// </summary>
+    public string AccessibleName => $"{Name}, {TypeName}, {PermissionSummary}";
+
     public ObjectContentItem(InventoryItem item)
     {
         InventoryItem = item;

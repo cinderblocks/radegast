@@ -61,6 +61,15 @@
                          SelectedItem="{Binding SelectedPlugin}"
                          SelectionMode="Single"
                          AutomationProperties.Name="Plugin list">
+                    <!-- UIA exposes the ListBoxItem CONTAINER as the "list item" node a screen
+                         reader enumerates; none of the four TextBlocks below have a name of
+                         their own to fall back on (same fix shape as #217/#236). -->
+                    <ListBox.ItemContainerTheme>
+                        <ControlTheme TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                                      x:DataType="plugins:PluginListItem">
+                            <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                        </ControlTheme>
+                    </ListBox.ItemContainerTheme>
                     <ListBox.ItemTemplate>
                         <DataTemplate x:DataType="plugins:PluginListItem">
                             <Grid ColumnDefinitions="*,80,100,80">

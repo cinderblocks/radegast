@@ -40,8 +40,14 @@ public partial class PluginListItem : ObservableObject
     public string FileName => Path.GetFileName(_plugin.FilePath);
     public DateTime LoadedAt => _plugin.LoadedAt;
 
+    [NotifyPropertyChangedFor(nameof(AccessibleName))]
     [ObservableProperty]
     private string _state;
+
+    /// <summary>One coherent string for the whole row's UIA Name, bound onto the ListBoxItem
+    /// CONTAINER in PluginManagerWindow.axaml's ItemContainerTheme (same fix shape as
+    /// #217/#236).</summary>
+    public string AccessibleName => $"{Name}, version {Version}, by {Author}, {State}";
 
     [ObservableProperty]
     private string? _errorMessage;

@@ -76,6 +76,16 @@
                  IsVisible="{Binding !IsLoading}"
                  DragDrop.AllowDrop="True"
                  AutomationProperties.Name="Object contents list">
+            <!-- UIA exposes the ListBoxItem CONTAINER as the "list item" node a screen reader
+                 enumerates; naming the icon, name, type label and permission badges each on
+                 their own named only that content, not the container (same fix shape as
+                 #217/#236). -->
+            <ListBox.ItemContainerTheme>
+                <ControlTheme TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                              x:DataType="vm:ObjectContentItem">
+                    <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                </ControlTheme>
+            </ListBox.ItemContainerTheme>
             <ListBox.ItemTemplate>
                 <DataTemplate x:DataType="vm:ObjectContentItem">
                     <Grid ColumnDefinitions="28,*,Auto" Margin="2,2">
@@ -83,15 +93,13 @@
                         <!-- Type icon -->
                         <materialIcons:MaterialIcon Grid.Column="0" Kind="{Binding TypeIcon}" Width="16" Height="16"
                                    VerticalAlignment="Center" HorizontalAlignment="Center"
-                                   AutomationProperties.Name="{Binding TypeName}" />
+                                   AutomationProperties.Name="" />
 
                         <!-- Name + type -->
                         <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
                             <TextBlock Text="{Binding Name}" TextWrapping="NoWrap"
-                                       TextTrimming="CharacterEllipsis"
-                                       AutomationProperties.Name="{Binding Name}" />
-                            <TextBlock Text="{Binding TypeName}" FontSize="11" Foreground="{DynamicResource VelesMutedForeground}"
-                                       AutomationProperties.Name="Item type" />
+                                       TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{Binding TypeName}" FontSize="11" Foreground="{DynamicResource VelesMutedForeground}" />
                         </StackPanel>
 
                         <!-- Permission badges -->
@@ -100,7 +108,7 @@
                                      NoCopy="{Binding NoCopy}"
                                      NoTransfer="{Binding NoTransfer}"
                                      VerticalAlignment="Center"
-                                     AutomationProperties.Name="Item permissions" />
+                                     AutomationProperties.Name="" />
 
                     </Grid>
                 </DataTemplate>

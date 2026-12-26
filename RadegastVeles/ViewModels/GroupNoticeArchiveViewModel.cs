@@ -123,4 +123,11 @@ public class ArchivedNoticeItem(ArchivedGroupNotice record)
     public string Date => Record.Timestamp.ToLocalTime().ToString("yyyy-MM-dd HH:mm");
     public bool HasAttachment => Record.HasAttachment;
     public string AttachmentInfo => Record.AttachmentName is { } n ? $"Attachment: {n}" : "Attachment (name not stored)";
+
+    /// <summary>One coherent string for the whole row's UIA Name, bound onto the ListBoxItem
+    /// CONTAINER in GroupNoticeArchivePanel.axaml's ItemContainerTheme (same fix shape as
+    /// #217/#236).</summary>
+    public string AccessibleName => HasAttachment
+        ? $"{Subject}, from {FromName}, {GroupName}, {Date}, {AttachmentInfo}"
+        : $"{Subject}, from {FromName}, {GroupName}, {Date}";
 }

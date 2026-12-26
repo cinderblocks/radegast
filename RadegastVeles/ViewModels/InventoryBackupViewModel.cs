@@ -37,9 +37,19 @@ namespace Radegast.Veles.ViewModels;
 /// </summary>
 public sealed partial class InventoryBackupRow : ObservableObject
 {
+    [NotifyPropertyChangedFor(nameof(AccessibleName))]
     [ObservableProperty] private string _itemName = string.Empty;
+    [NotifyPropertyChangedFor(nameof(AccessibleName))]
     [ObservableProperty] private string _filePath = string.Empty;
+    [NotifyPropertyChangedFor(nameof(AccessibleName))]
     [ObservableProperty] private string _status = string.Empty;
+
+    /// <summary>One coherent string for the whole row's UIA Name, bound onto the ListBoxItem
+    /// CONTAINER in InventoryBackupWindow.axaml's ItemContainerTheme (same fix shape as
+    /// #217/#236).</summary>
+    public string AccessibleName => string.IsNullOrEmpty(FilePath)
+        ? $"{ItemName}, {Status}"
+        : $"{ItemName}, {FilePath}, {Status}";
 }
 
 /// <summary>

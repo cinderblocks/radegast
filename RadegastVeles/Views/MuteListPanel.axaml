@@ -38,13 +38,22 @@
         <!-- Mute list -->
         <ListBox ItemsSource="{Binding MuteEntries}" SelectedItem="{Binding SelectedEntry, Mode=TwoWay}"
                  Margin="{DynamicResource RowInset4}" AutomationProperties.Name="Mute entries list">
+            <!-- UIA exposes the ListBoxItem CONTAINER as the "list item" node a screen reader
+                 enumerates; naming each TextBlock on its own named only that content, not the
+                 container (same fix shape as #217/#236). -->
+            <ListBox.ItemContainerTheme>
+                <ControlTheme TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                              x:DataType="vm:MuteEntryItem">
+                    <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                </ControlTheme>
+            </ListBox.ItemContainerTheme>
             <ListBox.ItemTemplate>
                 <DataTemplate x:DataType="vm:MuteEntryItem">
                     <Grid ColumnDefinitions="80,*">
                         <TextBlock Grid.Column="0" Text="{Binding TypeLabel}" Opacity="0.7" FontSize="11"
-                                   VerticalAlignment="Center" AutomationProperties.Name="{Binding TypeLabel}" />
+                                   VerticalAlignment="Center" />
                         <TextBlock Grid.Column="1" Text="{Binding Name}" TextTrimming="CharacterEllipsis"
-                                   VerticalAlignment="Center" AutomationProperties.Name="{Binding Name}" />
+                                   VerticalAlignment="Center" />
                     </Grid>
                 </DataTemplate>
             </ListBox.ItemTemplate>

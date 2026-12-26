@@ -44,6 +44,14 @@ public class OutfitWornItem
     public UUID ItemId { get; init; }
     public UUID ActualItemId { get; init; }
     public ICommand? RemoveCommand { get; init; }
+
+    /// <summary>
+    /// One coherent string for the whole row's UIA Name, bound onto the ListBoxItem CONTAINER
+    /// in OutfitEditPanel.axaml's ItemContainerTheme, not onto any one element inside the row
+    /// (same fix shape as #217/#236: naming the icon and two separate TextBlocks each on their
+    /// own left a screen reader with no single name for the row as a whole).
+    /// </summary>
+    public string AccessibleName => string.IsNullOrEmpty(SlotLabel) ? Name : $"{Name}, {SlotLabel}";
 }
 
 /// <summary>

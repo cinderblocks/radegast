@@ -20,13 +20,22 @@
             </Grid>
         </Border>
         <ListBox ItemsSource="{Binding WornItems}" AutomationProperties.Name="Currently worn items">
+            <!-- UIA exposes the ListBoxItem CONTAINER as the "list item" node a screen reader
+                 enumerates; naming the icon and each TextBlock individually named only that
+                 content, not the container (same fix shape as #217/#236). -->
+            <ListBox.ItemContainerTheme>
+                <ControlTheme TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                              x:DataType="vm:OutfitWornItem">
+                    <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                </ControlTheme>
+            </ListBox.ItemContainerTheme>
             <ListBox.ItemTemplate>
                 <DataTemplate x:DataType="vm:OutfitWornItem">
                     <Grid ColumnDefinitions="26,*,28" VerticalAlignment="Center" Margin="0,1">
-                        <materialIcons:MaterialIcon Grid.Column="0" Kind="{Binding TypeIcon}" Width="14" Height="14" VerticalAlignment="Center" AutomationProperties.Name="{Binding TypeIcon}" />
+                        <materialIcons:MaterialIcon Grid.Column="0" Kind="{Binding TypeIcon}" Width="14" Height="14" VerticalAlignment="Center" AutomationProperties.Name="" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="{DynamicResource SideInset4}">
-                            <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" AutomationProperties.Name="{Binding Name}" />
-                            <TextBlock Text="{Binding SlotLabel}" FontSize="10" Foreground="{DynamicResource VelesMutedForeground}" AutomationProperties.Name="{Binding SlotLabel}" />
+                            <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{Binding SlotLabel}" FontSize="10" Foreground="{DynamicResource VelesMutedForeground}" />
                         </StackPanel>
                         <Button Grid.Column="2" Content="x" IsVisible="{Binding CanRemove}" Command="{Binding RemoveCommand}" Width="24" Height="24" Padding="0" ToolTip.Tip="Remove from outfit" AutomationProperties.Name="Remove from outfit" />
                     </Grid>

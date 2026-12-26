@@ -64,6 +64,15 @@
                      ItemsSource="{Binding FilteredVoices}"
                      SelectedItem="{Binding SelectedVoice, Mode=TwoWay}"
                      AutomationProperties.Name="Voice list">
+                <!-- UIA exposes the ListBoxItem CONTAINER as the "list item" node a screen
+                     reader enumerates; the two TextBlocks below have no row-level name to
+                     fall back on (same fix shape as #217/#236). -->
+                <ListBox.ItemContainerTheme>
+                    <ControlTheme TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                                  x:DataType="vm:PiperVoiceEntry">
+                        <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                    </ControlTheme>
+                </ListBox.ItemContainerTheme>
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:PiperVoiceEntry">
                         <StackPanel Spacing="{DynamicResource SpacingXXS}">

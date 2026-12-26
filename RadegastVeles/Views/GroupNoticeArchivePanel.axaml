@@ -35,13 +35,21 @@
                      ItemsSource="{Binding Notices}"
                      SelectedItem="{Binding SelectedNotice}"
                      AutomationProperties.Name="Archived notices list">
+                <!-- UIA exposes the ListBoxItem CONTAINER as the "list item" node a screen
+                     reader enumerates; naming the subject alone named only that content, not
+                     the container (same fix shape as #217/#236). -->
+                <ListBox.ItemContainerTheme>
+                    <ControlTheme TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                                  x:DataType="vm:ArchivedNoticeItem">
+                        <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                    </ControlTheme>
+                </ListBox.ItemContainerTheme>
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:ArchivedNoticeItem">
                         <StackPanel Margin="{DynamicResource RowInset2}" Spacing="1">
                             <TextBlock Text="{Binding Subject}"
                                        FontWeight="SemiBold"
-                                       TextTrimming="CharacterEllipsis"
-                                       AutomationProperties.Name="{Binding Subject}" />
+                                       TextTrimming="CharacterEllipsis" />
                             <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingS}" Opacity="0.65">
                                 <TextBlock Text="{Binding GroupName}" FontSize="10"
                                            TextTrimming="CharacterEllipsis" MaxWidth="110" />

@@ -58,6 +58,11 @@ public sealed class PiperVoiceEntry
             return $"{b} B";
         }
     }
+
+    /// <summary>One coherent string for the whole row's UIA Name, bound onto the ListBoxItem
+    /// CONTAINER in PiperVoiceDownloaderWindow.axaml's ItemContainerTheme (same fix shape as
+    /// #217/#236).</summary>
+    public string AccessibleName => $"{DisplayName}, {Language}, {Quality}, {SizeText}";
 }
 
 public sealed partial class PiperVoiceDownloaderViewModel : ObservableObject, IDisposable

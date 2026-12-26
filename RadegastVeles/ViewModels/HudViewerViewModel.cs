@@ -34,7 +34,12 @@ using Radegast.Veles.Rendering;
 namespace Radegast.Veles.ViewModels;
 
 /// <summary>One HUD attachment root prim shown in the list.</summary>
-public sealed record HudEntry(uint LocalId, UUID Id, string Name, string AttachPoint);
+public sealed record HudEntry(uint LocalId, UUID Id, string Name, string AttachPoint)
+{
+    /// <summary>One coherent string for the whole row's UIA Name, bound onto the ListBoxItem
+    /// CONTAINER in HudViewerPanel.axaml's ItemContainerTheme (same fix shape as #217/#236).</summary>
+    public string AccessibleName => string.IsNullOrEmpty(AttachPoint) ? Name : $"{Name}, {AttachPoint}";
+}
 
 /// <summary>
 /// ViewModel for the HUD viewer: lists HUD attachments worn by the current avatar,

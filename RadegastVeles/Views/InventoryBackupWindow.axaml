@@ -63,6 +63,15 @@
         <ListBox ItemsSource="{Binding Rows}"
                  DoubleTapped="OnRowDoubleTapped"
                  AutomationProperties.Name="Backed-up files">
+            <!-- UIA exposes the ListBoxItem CONTAINER as the "list item" node a screen reader
+                 enumerates; none of the three TextBlocks below have a name of their own to
+                 fall back on (same fix shape as #217/#236). -->
+            <ListBox.ItemContainerTheme>
+                <ControlTheme TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                              x:DataType="vm:InventoryBackupRow">
+                    <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                </ControlTheme>
+            </ListBox.ItemContainerTheme>
             <ListBox.ItemTemplate>
                 <DataTemplate x:DataType="vm:InventoryBackupRow">
                     <Grid ColumnDefinitions="220,*,140">
