@@ -60,7 +60,9 @@
             <TextBlock Text="{Binding StatusText}"
                        FontSize="12" Foreground="{DynamicResource VelesMutedForeground}"
                        HorizontalAlignment="Center"
-                       TextWrapping="Wrap" />
+                       TextWrapping="Wrap"
+                       AutomationProperties.Name="Reconnect status"
+                       AutomationProperties.LiveSetting="Polite" />
 
         </StackPanel>
     </Border>

@@ -260,7 +260,9 @@
                                FontSize="12"
                                Foreground="{DynamicResource VelesMutedForeground}"
                                HorizontalAlignment="Center"
-                               TextWrapping="Wrap" />
+                               TextWrapping="Wrap"
+                               AutomationProperties.Name="Login status"
+                               AutomationProperties.LiveSetting="Polite" />
 
                 </StackPanel>
             </Border>

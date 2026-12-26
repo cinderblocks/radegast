@@ -30,7 +30,7 @@
             <Separator />
             <TextBlock Text="Custom amount (L$):" FontSize="11" Foreground="{DynamicResource VelesMutedForeground}" />
             <TextBox x:Name="AmountBox" Text="{Binding AmountText, Mode=TwoWay}" PlaceholderText="Enter amount" AutomationProperties.Name="Custom payment amount" />
-            <TextBlock Text="{Binding StatusText}" Foreground="{DynamicResource VelesWarningForeground}" FontSize="11" IsVisible="{Binding StatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" AutomationProperties.Name="Payment error" />
+            <TextBlock Text="{Binding StatusText}" Foreground="{DynamicResource VelesWarningForeground}" FontSize="11" IsVisible="{Binding StatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" AutomationProperties.Name="Payment error" AutomationProperties.LiveSetting="Polite" />
             <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingM}" HorizontalAlignment="Right" Margin="{DynamicResource GutterTop4}">
                 <Button Content="Pay" Command="{Binding PayCommand}" MinWidth="80" AutomationProperties.Name="Confirm payment" />
                 <Button Content="Cancel" Command="{Binding CancelCommand}" MinWidth="80" AutomationProperties.Name="Cancel payment" />
