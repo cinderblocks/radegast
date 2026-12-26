@@ -130,7 +130,7 @@ public class TextBoxEchoTests
     [AvaloniaTest]
     public void UpAndDown_FollowTheLinesAsWrapped()
     {
-        const string text = "one two three four five six seven eight nine ten";
+        string text = "one two three four five six seven eight nine ten";
         Show(text, multiLine: true, width: 120);
         var lines = Press(Key.Down, times: 2);
         Assert.That(lines, Has.Length.EqualTo(2));
