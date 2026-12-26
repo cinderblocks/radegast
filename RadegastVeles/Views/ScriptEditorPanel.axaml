@@ -34,7 +34,7 @@
                                  Margin="0" />
         <Border Grid.Row="2" IsVisible="{Binding HasCompileOutput}" BorderThickness="0,1,0,0" MaxHeight="120" Padding="{DynamicResource RowInset4}">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <TextBlock Text="{Binding CompileOutput}" FontFamily="Courier New, Consolas, Monospace" TextWrapping="Wrap" AutomationProperties.Name="Compile output" />
+                <TextBlock Text="{Binding CompileOutput}" FontFamily="Courier New, Consolas, Monospace" TextWrapping="Wrap" AutomationProperties.Name="Compile output" AutomationProperties.LiveSetting="Polite" />
             </ScrollViewer>
         </Border>
         <ContentControl Grid.Row="3" Content="{Binding Metadata}">
