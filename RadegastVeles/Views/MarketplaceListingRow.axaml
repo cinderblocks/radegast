@@ -8,23 +8,26 @@
              xmlns:vm="using:Radegast.Veles.ViewModels"
              x:Class="Radegast.Veles.Views.MarketplaceListingRow"
              x:DataType="vm:MarketplaceListingRecord">
+    <!-- AutomationProperties.Name on the row's own CONTAINER (set via ItemContainerTheme in
+         each of MarketplacePanel.axaml's 4 ListBoxes), not on any one element here: naming the
+         status badge and stock count statically on every row, literally, is what #217/#236's
+         fix shape warns against - it overrides whatever a screen reader would otherwise read. -->
     <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="{DynamicResource RowInset2}">
         <!-- Status badge -->
         <materialIcons:MaterialIcon Grid.Column="0" Kind="{Binding StatusBadgeIcon}" Width="10" Height="10"
                    VerticalAlignment="Center" Margin="{DynamicResource GutterRight4}"
-                   AutomationProperties.Name="Status badge" />
+                   AutomationProperties.Name="" />
         <!-- Folder name -->
         <TextBlock Grid.Column="1" Text="{Binding FolderName}" TextTrimming="CharacterEllipsis"
-                   VerticalAlignment="Center" AutomationProperties.Name="{Binding FolderName}" />
+                   VerticalAlignment="Center" />
         <!-- Validation warning dot -->
         <materialIcons:MaterialIcon Grid.Column="2" Kind="Alert" Width="10" Height="10" Foreground="DarkOrange"
                    VerticalAlignment="Center" Margin="{DynamicResource SideInset4}"
                    IsVisible="{Binding HasValidationWarnings}"
                    ToolTip.Tip="{Binding ValidationSummary}"
-                   AutomationProperties.Name="Has validation warnings" />
+                   AutomationProperties.Name="" />
         <!-- Stock count -->
         <TextBlock Grid.Column="3" Text="{Binding LocalStockCount, StringFormat='&#xD7;{0}'}"
-                   FontSize="10" Foreground="{DynamicResource VelesMutedForeground}" VerticalAlignment="Center"
-                   AutomationProperties.Name="Stock count" />
+                   FontSize="10" Foreground="{DynamicResource VelesMutedForeground}" VerticalAlignment="Center" />
     </Grid>
 </UserControl>

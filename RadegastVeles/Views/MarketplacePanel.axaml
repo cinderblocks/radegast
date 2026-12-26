@@ -116,6 +116,12 @@
                      IsVisible="{Binding SelectedFilterIndex, Converter={x:Static vm:MarketplaceFilterConverters.IsAll}}"
                      AutomationProperties.Name="All listings"
                      Margin="{DynamicResource SideInset4}">
+                <ListBox.ItemContainerTheme>
+                    <ControlTheme TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                                  x:DataType="vm:MarketplaceListingRecord">
+                        <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                    </ControlTheme>
+                </ListBox.ItemContainerTheme>
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:MarketplaceListingRecord">
                         <views:MarketplaceListingRow />
@@ -128,6 +134,12 @@
                      IsVisible="{Binding SelectedFilterIndex, Converter={x:Static vm:MarketplaceFilterConverters.IsActive}}"
                      AutomationProperties.Name="Active listings"
                      Margin="{DynamicResource SideInset4}">
+                <ListBox.ItemContainerTheme>
+                    <ControlTheme TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                                  x:DataType="vm:MarketplaceListingRecord">
+                        <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                    </ControlTheme>
+                </ListBox.ItemContainerTheme>
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:MarketplaceListingRecord">
                         <views:MarketplaceListingRow />
@@ -140,6 +152,12 @@
                      IsVisible="{Binding SelectedFilterIndex, Converter={x:Static vm:MarketplaceFilterConverters.IsInactive}}"
                      AutomationProperties.Name="Inactive listings"
                      Margin="{DynamicResource SideInset4}">
+                <ListBox.ItemContainerTheme>
+                    <ControlTheme TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                                  x:DataType="vm:MarketplaceListingRecord">
+                        <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                    </ControlTheme>
+                </ListBox.ItemContainerTheme>
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:MarketplaceListingRecord">
                         <views:MarketplaceListingRow />
@@ -152,6 +170,12 @@
                      IsVisible="{Binding SelectedFilterIndex, Converter={x:Static vm:MarketplaceFilterConverters.IsUnassociated}}"
                      AutomationProperties.Name="Unregistered listings"
                      Margin="{DynamicResource SideInset4}">
+                <ListBox.ItemContainerTheme>
+                    <ControlTheme TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                                  x:DataType="vm:MarketplaceListingRecord">
+                        <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                    </ControlTheme>
+                </ListBox.ItemContainerTheme>
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:MarketplaceListingRecord">
                         <views:MarketplaceListingRow />

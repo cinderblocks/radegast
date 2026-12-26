@@ -36,6 +36,7 @@ public partial class MarketplaceListingRecord : ObservableObject
     public UUID ListingFolderUUID { get; }
 
     /// <summary>Display name of the listing folder from inventory.</summary>
+    [NotifyPropertyChangedFor(nameof(AccessibleName))]
     [ObservableProperty]
     private string _folderName = string.Empty;
 
@@ -56,6 +57,7 @@ public partial class MarketplaceListingRecord : ObservableObject
     [NotifyPropertyChangedFor(nameof(IsListed))]
     [NotifyPropertyChangedFor(nameof(StatusLabel))]
     [NotifyPropertyChangedFor(nameof(StatusBadgeIcon))]
+    [NotifyPropertyChangedFor(nameof(AccessibleName))]
     private MarketplaceListingStatus _status = MarketplaceListingStatus.Unknown;
 
     /// <summary>Stock count as reported by the backend.</summary>
@@ -73,6 +75,7 @@ public partial class MarketplaceListingRecord : ObservableObject
     // ── Local inventory state ─────────────────────────────────────────────────
 
     /// <summary>Locally computed stock count (items inside version folder).</summary>
+    [NotifyPropertyChangedFor(nameof(AccessibleName))]
     [ObservableProperty]
     private int _localStockCount;
 
@@ -80,6 +83,7 @@ public partial class MarketplaceListingRecord : ObservableObject
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasValidationWarnings))]
     [NotifyPropertyChangedFor(nameof(ValidationSummary))]
+    [NotifyPropertyChangedFor(nameof(AccessibleName))]
     private MarketplaceValidationFlags _validationFlags = MarketplaceValidationFlags.Valid;
 
     // ── Pending / dirty state ─────────────────────────────────────────────────
@@ -141,6 +145,14 @@ public partial class MarketplaceListingRecord : ObservableObject
             return string.Join(", ", parts);
         }
     }
+
+    /// <summary>Row-level UIA Name, bound onto the ListBoxItem CONTAINER in MarketplacePanel.axaml's
+    /// ItemContainerTheme (same fix shape as #217/#236: MarketplaceListingRow.axaml named the status
+    /// badge "Status badge" and the stock count "Stock count" on every row, literally, instead of
+    /// their actual values).</summary>
+    public string AccessibleName => HasValidationWarnings
+        ? $"{FolderName}, {StatusLabel}, stock {LocalStockCount}, {ValidationSummary}"
+        : $"{FolderName}, {StatusLabel}, stock {LocalStockCount}";
 
     public MarketplaceListingRecord(UUID listingFolderUUID, string folderName)
     {
