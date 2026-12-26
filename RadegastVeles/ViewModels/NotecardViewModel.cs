@@ -137,10 +137,23 @@ public partial class NotecardViewModel : ObservableObject, IDisposable
         });
     }
 
-    public void HandleDroppedNode(InvTreeNode node)
+    public void HandleDroppedNode(InvTreeNode node) => EmbedItemById(node.ItemId);
+
+    /// <summary>Keyboard/screen-reader path onto the same effect as dragging an inventory item
+    /// onto this panel: opens the same picker used for Share Item, Gesture asset pickers, and
+    /// Group Notice attachments, filtered the same way <see cref="EmbedItemById"/> already is.</summary>
+    [RelayCommand]
+    private void AddEmbeddedItem()
+    {
+        _instance.ShowInventoryPicker("Add item to notecard", null,
+            entry => EmbedItemById(entry.ItemId),
+            item => (item.Permissions.OwnerMask & PermissionMask.Transfer) != 0);
+    }
+
+    private void EmbedItemById(UUID itemId)
     {
         if (Client.Inventory.Store == null ||
-            !Client.Inventory.Store.TryGetValue(node.ItemId, out InventoryBase? invBase) ||
+            !Client.Inventory.Store.TryGetValue(itemId, out InventoryBase? invBase) ||
             invBase is not InventoryItem item)
             return;
 

@@ -32,12 +32,15 @@
             </ContentControl.ContentTemplate>
         </ContentControl>
         <Border DockPanel.Dock="Bottom"
-                IsVisible="{Binding HasEmbeddedItems}"
                 Background="#14FFFFFF" BorderThickness="0,1,0,0" Padding="{DynamicResource ControlPaddingMedium}"
                 AutomationProperties.Name="Embedded items">
             <StackPanel Spacing="{DynamicResource SpacingXS}">
-                <TextBlock Text="Embedded Items" FontSize="11" Foreground="{DynamicResource VelesMutedForeground}" FontWeight="SemiBold" />
-                <ItemsControl ItemsSource="{Binding EmbeddedItems}">
+                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingS}">
+                    <TextBlock Text="Embedded Items" FontSize="11" Foreground="{DynamicResource VelesMutedForeground}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <Button Content="Add Item&#x2026;" Command="{Binding AddEmbeddedItemCommand}" FontSize="11"
+                            AutomationProperties.Name="Open inventory picker to embed an item in this notecard" />
+                </StackPanel>
+                <ItemsControl ItemsSource="{Binding EmbeddedItems}" IsVisible="{Binding HasEmbeddedItems}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="vm:EmbeddedNotecardItem">
                             <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingS}" Margin="{DynamicResource ListItemMarginTight}">

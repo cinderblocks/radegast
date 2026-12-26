@@ -219,14 +219,27 @@ public partial class ObjectContentsViewModel : ObservableObject, IDisposable
     /// Scripts use CopyScriptToTask; all other asset types use UpdateTaskInventory.
     /// The object must be modifiable by the current user.
     /// </summary>
-    public void DropInventoryItem(InvTreeNode node)
+    public void DropInventoryItem(InvTreeNode node) => AddItemById(node.ItemId, node.Name);
+
+    /// <summary>Keyboard/screen-reader path onto the same effect as dragging an inventory item
+    /// onto this panel: opens the same picker used for Share Item, Gesture asset pickers, and
+    /// Group Notice attachments. Unlike those, giving an item to your own object isn't gated on
+    /// transfer permission - it's your object and your item either way - so no itemFilter here,
+    /// matching what <see cref="AddItemById"/> already allows via drag-and-drop.</summary>
+    [RelayCommand]
+    private void AddItem()
+    {
+        _instance.ShowInventoryPicker("Add item to object", null, entry => AddItemById(entry.ItemId, entry.Name));
+    }
+
+    private void AddItemById(UUID itemId, string name)
     {
         var sim = Client.Network.CurrentSim;
         if (sim == null) return;
 
-        if (!Client.Inventory.Store!.TryGetValue<InventoryItem>(node.ItemId, out var item) || item == null)
+        if (!Client.Inventory.Store!.TryGetValue<InventoryItem>(itemId, out var item) || item == null)
         {
-            StatusText = $"Could not find '{node.Name}' in inventory.";
+            StatusText = $"Could not find '{name}' in inventory.";
             return;
         }
 

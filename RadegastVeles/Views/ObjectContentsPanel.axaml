@@ -21,6 +21,14 @@
                 <materialIcons:MaterialIcon Kind="Package" VerticalAlignment="Center" Margin="{DynamicResource GutterRight4}" Width="14" Height="14" />
                 <TextBlock Text="{Binding ObjectName}" FontWeight="SemiBold" VerticalAlignment="Center"
                            Margin="{DynamicResource GutterRight12}" AutomationProperties.Name="Object name" />
+                <Button Command="{Binding AddItemCommand}"
+                        Margin="{DynamicResource GutterRight4}" MinWidth="110"
+                        AutomationProperties.Name="Open inventory picker to add an item to this object">
+                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}">
+                        <materialIcons:MaterialIcon Kind="PackageVariantPlus" Width="14" Height="14" VerticalAlignment="Center" />
+                        <TextBlock Text="Add Item" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
                 <Button Command="{Binding CopyToInventoryCommand}"
                         IsEnabled="{Binding CanCopySelected}"
                         Margin="{DynamicResource GutterRight4}" MinWidth="140"
