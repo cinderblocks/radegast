@@ -18,6 +18,7 @@
  */
 
 using System;
+using System.ComponentModel;
 using Avalonia.Controls;
 using Radegast.Veles.ViewModels;
 
@@ -36,6 +37,25 @@ public partial class ReconnectWindow : Window
         DataContext = vm;
         vm.ReconnectSucceeded += OnReconnectSucceeded;
         vm.ReturnToLoginRequested += OnReturnToLoginRequested;
+        vm.PropertyChanged += OnViewModelPropertyChanged;
+        Opened += (_, _) => FocusMostUrgentControl();
+    }
+
+    // This dialog can appear unannounced mid-session; whatever a keyboard/screen-reader user
+    // most likely needs to act on immediately (entering a now-required MFA code, or cancelling
+    // an unwanted auto-reconnect countdown - the exact scenario #249 was about) should already
+    // have focus, rather than making them Tab around a dialog they didn't ask for.
+    private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName is nameof(ReconnectViewModel.IsMfaRequired) or nameof(ReconnectViewModel.IsCountingDown))
+            FocusMostUrgentControl();
+    }
+
+    private void FocusMostUrgentControl()
+    {
+        if (DataContext is not ReconnectViewModel vm) return;
+        if (vm.IsMfaRequired) MfaTokenBox.Focus();
+        else if (vm.IsCountingDown) CancelAutoReconnectButton.Focus();
     }
 
     private void OnReconnectSucceeded(object? sender, EventArgs e)

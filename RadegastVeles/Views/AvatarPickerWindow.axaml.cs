@@ -47,7 +47,10 @@ public partial class AvatarPickerWindow : Window
 
         var searchBox = this.FindControl<TextBox>("SearchBox");
         if (searchBox != null)
+        {
             searchBox.KeyDown += OnSearchBoxKeyDown;
+            searchBox.Focus();
+        }
     }
 
     private void OnListDoubleTapped(object? sender, TappedEventArgs e)

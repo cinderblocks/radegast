@@ -22,7 +22,8 @@
                        TextWrapping="Wrap" />
 
             <TextBlock Text="Authenticator Code" IsVisible="{Binding IsMfaRequired}" />
-            <TextBox Text="{Binding MfaToken}"
+            <TextBox x:Name="MfaTokenBox"
+                     Text="{Binding MfaToken}"
                      PlaceholderText="6-digit code"
                      IsVisible="{Binding IsMfaRequired}"
                      IsEnabled="{Binding !IsReconnecting}"
@@ -46,7 +47,8 @@
                         HorizontalAlignment="Stretch" />
             </Grid>
 
-            <Button Content="Cancel Auto-Reconnect"
+            <Button x:Name="CancelAutoReconnectButton"
+                    Content="Cancel Auto-Reconnect"
                     Command="{Binding CancelAutoReconnectCommand}"
                     IsVisible="{Binding IsCountingDown}"
                     HorizontalAlignment="Stretch" />

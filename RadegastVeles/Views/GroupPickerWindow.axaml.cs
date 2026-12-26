@@ -32,7 +32,10 @@ public partial class GroupPickerWindow : Window
         {
             var list = this.FindControl<ListBox>("GroupList");
             if (list != null)
+            {
                 list.DoubleTapped += OnListDoubleTapped;
+                list.Focus();
+            }
         };
     }
 
