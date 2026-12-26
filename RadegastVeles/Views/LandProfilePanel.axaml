@@ -602,9 +602,19 @@
                                 <TextBlock Text="Object Owners" FontWeight="SemiBold" FontSize="13" Opacity="0.7" />
                                 <TextBlock Text="No objects found on this parcel." FontStyle="Italic" Opacity="0.6"
                                            IsVisible="{Binding !IsObjectsLoading}" />
-                                <ItemsControl ItemsSource="{Binding PrimOwners}"
-                                              AutomationProperties.Name="Object owners list">
-                                    <ItemsControl.ItemTemplate>
+                                <ListBox ItemsSource="{Binding PrimOwners}"
+                                         AutomationProperties.Name="Object owners list"
+                                         ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                                    <!-- UIA exposes the ListBoxItem CONTAINER as the "list item" node a
+                                         screen reader enumerates; naming content inside the ItemTemplate
+                                         names that content, not the container (same fix shape as #217/#236). -->
+                                    <ListBox.ItemContainerTheme>
+                                        <ControlTheme TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}"
+                                                      x:DataType="vm:ParcelPrimOwnerEntry">
+                                            <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                                        </ControlTheme>
+                                    </ListBox.ItemContainerTheme>
+                                    <ListBox.ItemTemplate>
                                         <DataTemplate x:DataType="vm:ParcelPrimOwnerEntry">
                                             <Border BorderThickness="0,0,0,1" BorderBrush="#20FFFFFF" Padding="4,6">
                                                 <Grid ColumnDefinitions="60,*,60,90,Auto">
@@ -626,8 +636,8 @@
                                                 </Grid>
                                             </Border>
                                         </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
                             </StackPanel>
                         </Border>
 

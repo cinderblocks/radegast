@@ -854,11 +854,22 @@ public partial class ExperienceEntryViewModel : ObservableObject
 public partial class ParcelPrimOwnerEntry : ObservableObject
 {
     public UUID OwnerId { get; }
+    [NotifyPropertyChangedFor(nameof(AccessibleName))]
     [ObservableProperty] private string _ownerName;
     public bool IsGroupOwned { get; }
     public int Count { get; }
     public string TypeLabel => IsGroupOwned ? "Group" : "Resident";
     public string NewestPrimDate { get; }
+
+    /// <summary>
+    /// One coherent string for the whole row's UIA Name, bound onto the ListBoxItem CONTAINER
+    /// in LandProfilePanel.axaml's ItemContainerTheme, not onto any one TextBlock inside the
+    /// row (same fix shape as #217/#236: a plain ItemsControl gives a screen reader nothing to
+    /// enumerate as "the list item", so each column was read as a disconnected text leaf).
+    /// </summary>
+    public string AccessibleName => NewestPrimDate.Length > 0
+        ? $"{TypeLabel} {OwnerName}, {Count} prims, newest {NewestPrimDate}"
+        : $"{TypeLabel} {OwnerName}, {Count} prims";
 
     public ParcelPrimOwnerEntry(UUID ownerId, string ownerName, bool isGroupOwned, int count, DateTime newestPrim)
     {
