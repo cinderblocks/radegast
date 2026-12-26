@@ -110,7 +110,9 @@
                         <Run Text="Loaded: " FontWeight="SemiBold" /><Run Text="{Binding LoadedAt}" />
                     </TextBlock>
                     <TextBlock IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
-                               Foreground="Red">
+                               Foreground="Red"
+                               AutomationProperties.Name="{Binding ErrorMessage, StringFormat='Error: {0}'}"
+                               AutomationProperties.LiveSetting="Polite">
                         <Run Text="Error: " FontWeight="SemiBold" /><Run Text="{Binding ErrorMessage}" />
                     </TextBlock>
                 </StackPanel>

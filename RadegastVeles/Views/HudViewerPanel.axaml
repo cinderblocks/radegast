@@ -194,7 +194,8 @@
                     Background="#CC0000" Padding="{DynamicResource ControlPaddingWide}" Margin="{DynamicResource GutterBottom2}">
                 <TextBlock Text="{Binding ErrorText}"
                            Foreground="White" TextWrapping="Wrap"
-                           AutomationProperties.Name="Error message" />
+                           AutomationProperties.Name="Error message"
+                           AutomationProperties.LiveSetting="Polite" />
             </Border>
 
             <!-- 3-D viewport: constructed in code-behind, GL or Vulkan, since XAML can't
