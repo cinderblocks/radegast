@@ -24,7 +24,7 @@
                          IsVisible="{Binding IsDownloading}"
                          AutomationProperties.Name="Download progress" />
             <TextBlock Text="{Binding StatusText}" FontSize="11" Foreground="{DynamicResource VelesMutedForeground}"
-                       TextWrapping="Wrap" AutomationProperties.Name="Status text" />
+                       TextWrapping="Wrap" AutomationProperties.Name="Status text" AutomationProperties.LiveSetting="Polite" />
             <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingS}" HorizontalAlignment="Right">
                 <Button Content="Fetch Voices"
                         Command="{Binding FetchVoicesCommand}"

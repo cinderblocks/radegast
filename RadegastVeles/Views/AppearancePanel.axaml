@@ -61,6 +61,7 @@
                                VerticalAlignment="Center" Margin="{DynamicResource GutterLeft8}"
                                FontSize="11" Foreground="{DynamicResource VelesMutedForeground}"
                                TextTrimming="CharacterEllipsis"
+                               AutomationProperties.LiveSetting="Polite"
                                AutomationProperties.Name="Appearance status" />
                 </Grid>
             </StackPanel>

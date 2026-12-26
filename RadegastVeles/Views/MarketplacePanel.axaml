@@ -20,7 +20,7 @@
                     Command="{Binding SyncListingsCommand}"
                     AutomationProperties.Name="Sync marketplace listings" />
             <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center"
-                       AutomationProperties.Name="Marketplace status" />
+                       AutomationProperties.Name="Marketplace status" AutomationProperties.LiveSetting="Polite" />
         </StackPanel>
 
         <!-- Detail panel for selected listing -->

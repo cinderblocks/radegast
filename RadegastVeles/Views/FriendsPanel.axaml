@@ -18,7 +18,7 @@
             <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="{DynamicResource RowInset4}" Spacing="{DynamicResource SpacingXS}">
                 <Button Content="Refresh" Command="{Binding RefreshCommand}" AutomationProperties.Name="Refresh friends list" />
             </StackPanel>
-            <TextBlock DockPanel.Dock="Bottom" Text="{Binding StatusText}" Margin="{DynamicResource RowInset4}" AutomationProperties.Name="Friends status" />
+            <TextBlock DockPanel.Dock="Bottom" Text="{Binding StatusText}" Margin="{DynamicResource RowInset4}" AutomationProperties.Name="Friends status" AutomationProperties.LiveSetting="Polite" />
             <ListBox ItemsSource="{Binding Friends}" SelectedItem="{Binding SelectedFriend}" AutomationProperties.Name="Friends list" Margin="{DynamicResource SideInset4}">
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:FriendEntry">

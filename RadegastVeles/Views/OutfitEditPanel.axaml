@@ -16,7 +16,7 @@
             <Grid ColumnDefinitions="Auto,Auto,*">
                 <Button Grid.Column="0" x:Name="BtnSaveAs" Content="Save As..." Margin="{DynamicResource GutterRight4}" AutomationProperties.Name="Save current outfit as new outfit" />
                 <Button Grid.Column="1" Content="Refresh" Command="{Binding RefreshCommand}" AutomationProperties.Name="Refresh current outfit" />
-                <TextBlock Grid.Column="2" Text="{Binding StatusText}" VerticalAlignment="Center" Margin="{DynamicResource GutterLeft8}" FontSize="11" Foreground="{DynamicResource VelesMutedForeground}" TextTrimming="CharacterEllipsis" AutomationProperties.Name="Outfit status" />
+                <TextBlock Grid.Column="2" Text="{Binding StatusText}" VerticalAlignment="Center" Margin="{DynamicResource GutterLeft8}" FontSize="11" Foreground="{DynamicResource VelesMutedForeground}" TextTrimming="CharacterEllipsis" AutomationProperties.Name="Outfit status" AutomationProperties.LiveSetting="Polite" />
             </Grid>
         </Border>
         <ListBox ItemsSource="{Binding WornItems}" AutomationProperties.Name="Currently worn items">

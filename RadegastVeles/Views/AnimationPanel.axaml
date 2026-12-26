@@ -59,7 +59,7 @@
         <!-- Status bar -->
         <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto" Margin="{DynamicResource ControlPaddingTight}">
             <TextBlock Grid.Column="0" Text="{Binding StatusText}" VerticalAlignment="Center"
-                       AutomationProperties.Name="Animation status" />
+                       AutomationProperties.Name="Animation status" AutomationProperties.LiveSetting="Polite" />
             <ProgressBar Grid.Column="1" IsVisible="{Binding IsLoading}" IsIndeterminate="True"
                          Width="80" Height="8" VerticalAlignment="Center"
                          AutomationProperties.Name="Loading indicator" />

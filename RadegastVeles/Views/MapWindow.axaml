@@ -33,7 +33,7 @@
         <DockPanel Grid.Column="2">
             <!-- Status and progress at bottom -->
             <StackPanel DockPanel.Dock="Bottom" Spacing="{DynamicResource SpacingXS}" Margin="{DynamicResource RowInset4}">
-                <TextBlock Text="{Binding StatusText}" TextWrapping="Wrap" FontSize="11" AutomationProperties.Name="Map status" />
+                <TextBlock Text="{Binding StatusText}" TextWrapping="Wrap" FontSize="11" AutomationProperties.Name="Map status" AutomationProperties.LiveSetting="Polite" />
                 <ProgressBar IsIndeterminate="{Binding IsTeleporting}" IsVisible="{Binding IsTeleporting}" Height="8" AutomationProperties.Name="Teleport progress" />
             </StackPanel>
 

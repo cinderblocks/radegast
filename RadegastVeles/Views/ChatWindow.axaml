@@ -22,7 +22,7 @@
         <Border DockPanel.Dock="Bottom" Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}" Padding="{DynamicResource ControlPaddingWide}" AutomationProperties.Name="Status bar">
             <Grid ColumnDefinitions="*,Auto">
                 <TextBlock Grid.Column="0" Text="{Binding LocationText}" VerticalAlignment="Center" AutomationProperties.Name="Current location" />
-                <TextBlock Grid.Column="1" Text="{Binding StatusText}" VerticalAlignment="Center" AutomationProperties.Name="Connection status" />
+                <TextBlock Grid.Column="1" Text="{Binding StatusText}" VerticalAlignment="Center" AutomationProperties.Name="Connection status" AutomationProperties.LiveSetting="Polite" />
             </Grid>
         </Border>
 

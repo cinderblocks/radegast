@@ -48,7 +48,8 @@
             <TextBlock Text="{Binding StatusText}"
                        FontSize="11" Opacity="0.6"
                        IsVisible="{Binding !IsLoading}"
-                       AutomationProperties.Name="Item count" />
+                       AutomationProperties.Name="Item count"
+                       AutomationProperties.LiveSetting="Polite" />
         </StackPanel>
 
         <!-- Filtered item list -->

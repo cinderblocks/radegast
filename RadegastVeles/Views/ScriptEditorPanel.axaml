@@ -48,7 +48,8 @@
             <TextBlock Grid.Column="0"
                        Text="{Binding StatusText}"
                        VerticalAlignment="Center"
-                       AutomationProperties.Name="Script editor status" />
+                       AutomationProperties.Name="Script editor status"
+                       AutomationProperties.LiveSetting="Polite" />
             <ProgressBar Grid.Column="1"
                          IsVisible="{Binding IsLoading}"
                          IsIndeterminate="True"

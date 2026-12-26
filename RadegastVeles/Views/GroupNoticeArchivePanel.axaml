@@ -24,7 +24,9 @@
             <Button Content="Refresh" Command="{Binding RefreshCommand}"
                     AutomationProperties.Name="Refresh archive" />
             <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center"
-                       Opacity="0.6" FontSize="11" />
+                       Opacity="0.6" FontSize="11"
+                       AutomationProperties.Name="Notice archive status"
+                       AutomationProperties.LiveSetting="Polite" />
         </StackPanel>
 
         <!-- List + detail -->

@@ -178,7 +178,8 @@
                     <TextBlock Grid.Column="0"
                                Text="{Binding StatusText}"
                                VerticalAlignment="Center"
-                               AutomationProperties.Name="Status" />
+                               AutomationProperties.Name="Status"
+                               AutomationProperties.LiveSetting="Polite" />
                     <ProgressBar Grid.Column="1"
                                  IsVisible="{Binding IsLoading}"
                                  IsIndeterminate="True"

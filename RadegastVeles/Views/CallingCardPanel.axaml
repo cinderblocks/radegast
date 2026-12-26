@@ -16,7 +16,7 @@
             </WrapPanel>
         </Border>
         <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto" Margin="{DynamicResource ControlPaddingTight}">
-            <TextBlock Grid.Column="0" Text="{Binding StatusText}" VerticalAlignment="Center" AutomationProperties.Name="Status" />
+            <TextBlock Grid.Column="0" Text="{Binding StatusText}" VerticalAlignment="Center" AutomationProperties.Name="Status" AutomationProperties.LiveSetting="Polite" />
             <ProgressBar Grid.Column="1" IsVisible="{Binding IsLoading}" IsIndeterminate="True" Width="80" Height="8" VerticalAlignment="Center" AutomationProperties.Name="Loading indicator" />
         </Grid>
         <ContentControl DockPanel.Dock="Bottom" Content="{Binding Metadata}">

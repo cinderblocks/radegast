@@ -16,7 +16,7 @@
                 <Button Content="Refresh" Command="{Binding RefreshCommand}" AutomationProperties.Name="Refresh groups list" />
                 <TextBlock Text="{Binding GroupCountText}" VerticalAlignment="Center" Margin="{DynamicResource GutterLeft8}" />
             </StackPanel>
-            <TextBlock DockPanel.Dock="Bottom" Text="{Binding StatusText}" Margin="{DynamicResource RowInset4}" AutomationProperties.Name="Groups status" />
+            <TextBlock DockPanel.Dock="Bottom" Text="{Binding StatusText}" Margin="{DynamicResource RowInset4}" AutomationProperties.Name="Groups status" AutomationProperties.LiveSetting="Polite" />
             <ListBox x:Name="GroupListBox" ItemsSource="{Binding Groups}" SelectedItem="{Binding SelectedGroup}" AutomationProperties.Name="Groups list" Margin="{DynamicResource SideInset4}"
                      ContextRequested="GroupListBox_ContextRequested">
                 <ListBox.ItemTemplate>

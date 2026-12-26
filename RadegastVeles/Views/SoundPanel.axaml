@@ -15,7 +15,7 @@
                 <Button x:Name="BtnClose" Margin="{DynamicResource GutterRight4}" MinWidth="64" AutomationProperties.Name="Close sound player" ><StackPanel Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}"><materialIcons:MaterialIcon Kind="Close" Width="10" Height="10" VerticalAlignment="Center" /><TextBlock Text="Close" VerticalAlignment="Center" /></StackPanel></Button>
             </WrapPanel>
         </Border>
-        <TextBlock DockPanel.Dock="Bottom" Text="{Binding StatusText}" Margin="{DynamicResource ControlPaddingThin}" VerticalAlignment="Center" AutomationProperties.Name="Sound status" />
+        <TextBlock DockPanel.Dock="Bottom" Text="{Binding StatusText}" Margin="{DynamicResource ControlPaddingThin}" VerticalAlignment="Center" AutomationProperties.Name="Sound status" AutomationProperties.LiveSetting="Polite" />
         <ContentControl DockPanel.Dock="Bottom" Content="{Binding Metadata}">
             <ContentControl.ContentTemplate>
                 <DataTemplate x:DataType="vm:ItemMetadataViewModel">

@@ -34,7 +34,7 @@
 
         <!-- Status bar -->
         <TextBlock DockPanel.Dock="Bottom" Text="{Binding StatusText}" Margin="{DynamicResource ControlPaddingThin}"
-                   VerticalAlignment="Center" AutomationProperties.Name="Object status" />
+                   VerticalAlignment="Center" AutomationProperties.Name="Object status" AutomationProperties.LiveSetting="Polite" />
 
         <!-- Metadata panel (creator, UUIDs, etc.) -->
         <ContentControl DockPanel.Dock="Bottom" Content="{Binding Metadata}">

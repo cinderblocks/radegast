@@ -16,7 +16,7 @@
         <!-- Left: Session list -->
         <DockPanel Grid.Column="0">
             <TextBlock DockPanel.Dock="Top" Text="Conversations" FontWeight="SemiBold" Margin="{DynamicResource RowInset4}" />
-            <TextBlock DockPanel.Dock="Bottom" Text="{Binding StatusText}" Margin="{DynamicResource RowInset4}" FontSize="11" Opacity="0.7" AutomationProperties.Name="IM status" />
+            <TextBlock DockPanel.Dock="Bottom" Text="{Binding StatusText}" Margin="{DynamicResource RowInset4}" FontSize="11" Opacity="0.7" AutomationProperties.Name="IM status" AutomationProperties.LiveSetting="Polite" />
 
             <ListBox x:Name="SessionListBox"
                      ItemsSource="{Binding Sessions}"

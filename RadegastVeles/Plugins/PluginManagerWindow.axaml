@@ -16,7 +16,7 @@
 
         <!-- Bottom status bar -->
         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,6,0,0">
-            <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" />
+            <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" AutomationProperties.Name="Plugin manager status" AutomationProperties.LiveSetting="Polite" />
             <TextBlock Text=" | " VerticalAlignment="Center" />
             <TextBlock Text="{Binding PluginDirectory}" Foreground="Gray" VerticalAlignment="Center" />
         </StackPanel>

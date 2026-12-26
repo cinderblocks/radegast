@@ -131,7 +131,8 @@
                 <TextBlock Grid.Column="0"
                            Text="{Binding StatusText}"
                            VerticalAlignment="Center"
-                           AutomationProperties.Name="Status" />
+                           AutomationProperties.Name="Status"
+                           AutomationProperties.LiveSetting="Polite" />
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="{DynamicResource SpacingXS}"
                             Margin="{DynamicResource GutterLeft8}" VerticalAlignment="Center"
                             IsVisible="{Binding LocalComplexityText, Converter={x:Static sconv:StringConverters.IsNotNullOrEmpty}}"
