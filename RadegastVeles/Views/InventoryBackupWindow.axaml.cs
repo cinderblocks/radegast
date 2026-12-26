@@ -46,7 +46,16 @@ public partial class InventoryBackupWindow : Window
         await vm.StartBackupCommand.ExecuteAsync(folder.Path.LocalPath);
     }
 
-    private void OnRowDoubleTapped(object? sender, TappedEventArgs e)
+    private void OnRowDoubleTapped(object? sender, TappedEventArgs e) => OpenSelectedRow(sender);
+
+    private void OnRowKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter) return;
+        OpenSelectedRow(sender);
+        e.Handled = true;
+    }
+
+    private static void OpenSelectedRow(object? sender)
     {
         if (sender is not ListBox { SelectedItem: InventoryBackupRow row }) return;
         if (row.Status != "Saved") return;

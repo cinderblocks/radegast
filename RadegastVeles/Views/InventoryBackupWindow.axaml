@@ -62,6 +62,7 @@
         <!-- Saved-file list -->
         <ListBox ItemsSource="{Binding Rows}"
                  DoubleTapped="OnRowDoubleTapped"
+                 KeyDown="OnRowKeyDown"
                  AutomationProperties.Name="Backed-up files">
             <!-- UIA exposes the ListBoxItem CONTAINER as the "list item" node a screen reader
                  enumerates; none of the three TextBlocks below have a name of their own to
