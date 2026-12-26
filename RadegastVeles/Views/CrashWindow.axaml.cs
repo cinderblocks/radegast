@@ -43,7 +43,11 @@ public partial class CrashWindow : Window
         txt?.Text = _text;
 
         var btnClose = this.FindControl<Button>("BtnClose");
-        if (btnClose != null) btnClose.Click += (_, _) => Close();
+        if (btnClose != null)
+        {
+            btnClose.Click += (_, _) => Close();
+            btnClose.Focus();
+        }
 
         var btnCopy = this.FindControl<Button>("BtnCopy");
         if (btnCopy != null)

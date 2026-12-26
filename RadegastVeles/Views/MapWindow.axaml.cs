@@ -69,6 +69,7 @@ public partial class MapWindow : Window
         if (searchBox != null)
         {
             searchBox.KeyDown += SearchBox_KeyDown;
+            searchBox.Focus();
         }
 
         // Refresh online friends when window opens
