@@ -23,6 +23,7 @@
             <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="{DynamicResource SpacingM}">
                     <Button Content="Select" Command="{Binding SelectCommand}" MinWidth="80"
+                            IsDefault="True"
                             AutomationProperties.Name="Select group" />
                     <Button Content="Cancel" Command="{Binding CancelCommand}" MinWidth="80"
                             IsCancel="True"

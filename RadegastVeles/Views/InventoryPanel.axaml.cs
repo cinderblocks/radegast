@@ -88,6 +88,7 @@ public partial class InventoryPanel : UserControl
         if (searchList != null)
         {
             searchList.DoubleTapped += SearchResultsList_DoubleTapped;
+            searchList.KeyDown          += SearchResultsList_KeyDown;
             searchList.ContextRequested += SearchResultsList_ContextRequested;
             searchList.PointerPressed   += InvTree_PointerPressed;
             searchList.PointerMoved     += InvTree_PointerMoved;
@@ -159,6 +160,7 @@ public partial class InventoryPanel : UserControl
         if (searchList != null)
         {
             searchList.DoubleTapped -= SearchResultsList_DoubleTapped;
+            searchList.KeyDown          -= SearchResultsList_KeyDown;
             searchList.ContextRequested -= SearchResultsList_ContextRequested;
             searchList.PointerPressed   -= InvTree_PointerPressed;
             searchList.PointerMoved     -= InvTree_PointerMoved;
@@ -187,6 +189,10 @@ public partial class InventoryPanel : UserControl
 
         switch (e.Key)
         {
+            case Key.Enter when node != null:
+                _vm!.ExecuteDefaultAction();
+                e.Handled = true;
+                break;
             case Key.F2 when !isLibrary:
                 _ = BeginRenameAsync();
                 e.Handled = true;
@@ -327,7 +333,17 @@ public partial class InventoryPanel : UserControl
 
     // ── Search results event handlers ────────────────────────────────────────
 
-    private void SearchResultsList_DoubleTapped(object? sender, RoutedEventArgs e)
+    private void SearchResultsList_DoubleTapped(object? sender, RoutedEventArgs e) =>
+        ExecuteDefaultActionOnSelectedSearchResult(sender);
+
+    private void SearchResultsList_KeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter) return;
+        ExecuteDefaultActionOnSelectedSearchResult(sender);
+        e.Handled = true;
+    }
+
+    private void ExecuteDefaultActionOnSelectedSearchResult(object? sender)
     {
         if (_vm == null) return;
         if (sender is ListBox lb && lb.SelectedItem is InventorySearchResult result)
